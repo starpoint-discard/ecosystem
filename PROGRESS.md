@@ -11,7 +11,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 |-------|-------|-------|
 | 0 | Figma pull, design tokens, scaffolding | **done and verified** |
 | 1 | Schema, RLS, storage, navigation | **done and verified** |
-| 2 | Auth end to end | not started |
+| 2 | Auth end to end | **done and verified** |
 | 3 | Request pickup + rider claim | not started |
 | 4 | Fulfilment, tracking, completion | not started |
 | 5 | Payments, subscriptions, event plans | not started |
@@ -243,3 +243,87 @@ exactly one winner, and completing twice pays exactly once.
 3. **`review_rider` never worked.** A `case` over string literals is `text`, and
    Postgres will not coerce that into the `rider_status` enum, so approving a
    rider failed on every call. Fixed with an explicit cast.
+
+---
+
+## Slice 2
+
+Auth end to end in both apps, against the live project.
+
+### What was built
+
+`lib/core/auth/` in each app holds `AuthRepository` (sign up, sign in, code
+verification, resend, password reset, profile load and update, terms acceptance,
+rider registration) and the domain types: `SpdUser`, `UserRole`, `GhanaPhone`
+and `AuthValidators`.
+
+Screens follow the Figma geometry exactly: `SignInPage` (hero photo behind the
+rounded scrim, wordmark at 78,41 sized 205x169, title in 48/900, a 284 wide
+control column), `SignUpPage` (233 high scrim, the three designed fields plus
+the two legal toggles), `ConfirmCodePage`, `SplashPage`, plus `HomePage` built
+from the Home frame's greeting card and six tile grid.
+
+Routing has a single auth gate in `app/router.dart`. No screen navigates itself
+after signing in or out; it changes auth state and the gate decides where that
+lands, which is what keeps the back stack sane and stops two screens racing to
+push the same destination.
+
+### Backend configuration applied
+
+| Setting | Before | After |
+|---|---|---|
+| `mailer_otp_length` | 8 | 6 |
+| `mailer_otp_exp` | 3600s | 900s |
+| `password_min_length` | 6 | 8 |
+| `password_required_characters` | none | lower, upper and digit |
+| `refresh_token_rotation_enabled` | off | on, 10s reuse interval |
+| `site_url` | `http://localhost:3000` | `spd://auth-callback` |
+
+### Deviations from the Figma design, for your review
+
+1. **Email replaces phone as the credential.** The design signs in with a phone
+   number and a 4 digit SMS code. SMS is a carrier cost with no free option, so
+   per your decision the flow is password plus emailed code. Layout, geometry and
+   styling are unchanged; only the field semantics differ. Phone is still
+   collected at sign up as profile data, unverified until an SMS provider exists.
+2. **The code is 6 digits, not 4.** Supabase rejects anything below 6
+   (`mailer_otp_length: Too small: expected number to be >=6`), so the 4 digit
+   design cannot be honoured while using Supabase auth.
+3. **Google sign in is shown but not wired.** OAuth needs a configured provider
+   and redirect. Rather than render a button that silently does nothing, it is
+   dimmed and says so when tapped.
+4. **Extrapolated screens** (no Figma source, built from the designed pieces):
+   `ForgotPasswordPage`, the rider `HomePage` shell beyond its "Welcome" and
+   "Hello, name" greeting, and `ContentPageView`.
+
+### Blocker before launch: custom SMTP
+
+Supabase's built in email is capped at **2 messages per hour** and
+`rate_limit_email_sent` cannot be raised without custom SMTP:
+
+    Custom SMTP required to configure RATE_LIMIT_EMAIL_SENT.
+
+At that rate sign up is effectively broken in production, since every new
+account needs a confirmation email. Three auth tests already skip for this
+reason rather than reporting a false failure. Free or near free options that fit
+the open source preference: self hosted **Postal** or **Mailu**, or a free tier
+from **Brevo** (300 a day) or **Resend** (3000 a month).
+
+### Bug found and fixed
+
+`register_as_rider` could never complete. It promotes the applicant's role from
+`user` to `rider`, but the profile privilege guard refuses a role change from a
+non admin, and `security definer` does not change what `auth.uid()` reports. Every
+application failed after already writing the rider row, leaving the account half
+migrated. Fixed in `0012` with the same system write flag used in `0011`, plus a
+guard so an already reviewed rider cannot reset themselves to pending by
+resubmitting.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite (`npm test` in `starpoint_backend`) | 68 tests, 65 pass, 3 skipped, 0 fail |
+| user app | analyze clean, 53 tests pass |
+| rider app | analyze clean, 53 tests pass |
+| debug APKs | both built |

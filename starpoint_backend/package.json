@@ -9,7 +9,7 @@
     "migrate:status": "node scripts/migrate.mjs status",
     "seed": "node scripts/migrate.mjs seed",
     "reset": "node scripts/migrate.mjs reset",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.mjs\"",
     "test:rls": "node --test tests/rls.test.mjs"
   },
   "engines": { "node": ">=20" }

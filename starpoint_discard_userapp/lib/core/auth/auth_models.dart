@@ -145,9 +145,22 @@ abstract final class AuthValidators {
     return null;
   }
 
-  static String? code(String value, {int length = 4}) {
+  static String? code(String value, {int length = 6}) {
     if (value.isEmpty) return 'Enter the code we sent you';
     if (value.length != length) return 'The code is $length digits';
+    return null;
+  }
+
+  /// Mirrors the password policy configured on the Supabase project: at least
+  /// eight characters with a lower case letter, an upper case letter and a
+  /// digit. Checking it here means the user is told what is wrong before a
+  /// round trip, and the server still enforces it regardless.
+  static String? password(String value) {
+    if (value.isEmpty) return 'Choose a password';
+    if (value.length < 8) return 'Use at least 8 characters';
+    if (!RegExp(r'[a-z]').hasMatch(value)) return 'Include a lower case letter';
+    if (!RegExp(r'[A-Z]').hasMatch(value)) return 'Include an upper case letter';
+    if (!RegExp(r'\d').hasMatch(value)) return 'Include a number';
     return null;
   }
 }
