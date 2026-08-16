@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+/*
+ * The admin has no Figma design of its own: the third canvas in the file is a
+ * single empty frame. So it is built from the same generated tokens as the
+ * mobile apps, which is what makes the three systems read as one product
+ * rather than merely sharing a logo.
+ */
+@theme inline {
+  --color-background: var(--spd-color-background);
+  --color-surface: var(--spd-color-surface);
+  --color-text-primary: var(--spd-color-text-primary);
+  --color-text-secondary: var(--spd-color-text-secondary);
+  --color-text-tertiary: var(--spd-color-text-tertiary);
+  --color-border: var(--spd-color-border);
+  --color-success: var(--spd-color-success);
+  --color-warning: var(--spd-color-warning);
+  --color-danger: var(--spd-color-danger);
+  --color-info: var(--spd-color-info);
+  --color-household: var(--spd-color-category-household);
+  --color-bulky: var(--spd-color-category-bulky);
+  --color-industrial: var(--spd-color-category-industrial);
+  --color-agricultural: var(--spd-color-category-agricultural);
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --radius-card: var(--spd-radius-15);
+  --radius-control: var(--spd-radius-12);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--spd-color-background);
+  color: var(--spd-color-text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A visible focus ring is a requirement, not a preference: this console is
+   operated all day and much of it is faster by keyboard. */
+:focus-visible {
+  outline: 2px solid var(--spd-color-text-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

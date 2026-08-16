@@ -33,7 +33,14 @@ async function signUpViaApp({ email, password, fullName, phone }) {
  */
 function skipIfEmailRateLimited(t, res) {
   const body = JSON.stringify(res.data ?? '');
-  if (res.status === 429 || body.includes('over_email_send_rate_limit')) {
+  // Supabase surfaces this cap under several shapes depending on which limiter
+  // trips first, so matching only one of them makes the suite flaky: it passed
+  // on one run and failed on the next for the same environmental reason.
+  const rateLimited =
+    res.status === 429 ||
+    /rate.?limit|too many requests|email_send/i.test(body);
+
+  if (rateLimited) {
     t.skip(
       'Supabase built in email is capped at 2 per hour. Configure custom SMTP to run this.',
     );

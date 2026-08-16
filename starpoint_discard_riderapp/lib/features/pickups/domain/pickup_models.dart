@@ -302,7 +302,10 @@ class Pickup {
     final wasteType = row['waste_types'] as Map<String, dynamic>?;
     final binSize = row['bin_sizes'] as Map<String, dynamic>?;
     final address = row['addresses'] as Map<String, dynamic>?;
-    final rider = row['rider'] as Map<String, dynamic>?;
+    // rider_id points at rider_profiles, so the operator's name arrives nested
+    // inside that row rather than directly on the embed.
+    final riderProfile = row['rider'] as Map<String, dynamic>?;
+    final rider = riderProfile?['profiles'] as Map<String, dynamic>?;
 
     return Pickup(
       id: row['id'] as String,

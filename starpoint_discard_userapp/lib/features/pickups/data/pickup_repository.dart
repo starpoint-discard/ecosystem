@@ -22,7 +22,7 @@ class PickupRepository {
     id, reference, status, scheduled_for, total_price, payment_method, location,
     notes, created_at, rider_id,
     waste_types(name), bin_sizes(name), addresses(street, locality, region, location),
-    rider:profiles!pickup_requests_rider_id_fkey(full_name)
+    rider:rider_profiles!pickup_requests_rider_id_fkey(profiles!rider_profiles_id_fkey(full_name))
   ''';
 
   Future<Result<PickupCatalogue>> loadCatalogue() => guard(() async {

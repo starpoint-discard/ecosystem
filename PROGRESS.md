@@ -16,7 +16,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 4 | Fulfilment, tracking, completion | **done and verified** |
 | 5 | Payments, subscriptions, event plans | **done and verified** |
 | 6 | Support and content | **done and verified** |
-| 7 | Admin operations | not started |
+| 7 | Admin operations | **done and verified** |
 | 8 | Hardening and release | not started |
 
 ---
@@ -618,3 +618,84 @@ configured in `app_settings`, rather than opening an empty dialler.
 
 Both apps now have a complete navigable surface: every home tile, the bell and
 settings all lead to working screens rather than placeholders.
+
+---
+
+## Slice 7
+
+The admin console, at `starpoint_discard_admin`. Next.js 16, React 19,
+TypeScript, Tailwind 4, Supabase SSR.
+
+### Security model
+
+**Every query runs as the signed in operator, never as the service role.** Row
+level security therefore applies to the console exactly as it does to the mobile
+apps, which means its permissions are tested rather than assumed. An admin
+console that bypasses RLS is a console whose permissions nobody has verified.
+
+`proxy.ts` (Next 16 renamed middleware to proxy) refreshes the session and
+redirects signed out visitors, using `getUser` rather than `getSession` so a
+revoked token is actually rejected instead of trusted because a cookie still
+looks well formed. That redirect is convenience, not the boundary: each page
+re-checks the role, and the database refuses the query regardless.
+
+Signing in is not the same as being allowed in. A customer's credentials are
+valid, so the sign in form checks the role and **drops the session** if it is
+not an administrator.
+
+### Pages
+
+Dashboard (live counts and revenue, latest bookings), Pickups (filterable),
+Riders (approve and reject through `review_rider`), Users (search across name,
+email and phone), Payments (collections plus a two step payout flow), Support
+(issue triage and event plan requests), Content (pricing, legal copy and the
+audit log).
+
+Two deliberate choices: **payouts approve and pay in two steps**, because
+approving says the amount is right while marking paid says the money left, and
+collapsing them would make the record claim a transfer that had not happened.
+**Resolving an issue requires the resolution text**, because the reporter sees
+it, and closing tickets with nothing to show is how a support queue becomes a
+place complaints go to disappear.
+
+### Design
+
+The admin has no Figma design: the third canvas is a single empty frame. It is
+built from the same generated `tokens.css` as the mobile apps, so the three
+systems read as one product rather than merely sharing a logo.
+
+### Bug found, and it was live in the mobile apps too
+
+**`pickup_requests.rider_id` references `rider_profiles`, not `profiles`.** The
+rider name embed was written as a direct join to `profiles`, which PostgREST
+rejects outright. The same broken query was in **both Flutter apps'**
+`PickupRepository`, so the pickup list and rider job list would have failed at
+runtime. Widget tests never caught it because they do not reach the network;
+only running the real query against the real schema did.
+
+Fixing it exposed a second fault: `rider_profiles` has **two** foreign keys to
+`profiles` (`id` and `reviewed_by`), so the nested embed was ambiguous and had
+to name the constraint. Both are now fixed in all four places.
+
+### Test flakiness fixed
+
+The auth suite passed on one run and failed on the next for the same
+environmental reason: Supabase surfaces its email cap under several error shapes
+depending on which limiter trips first, and the skip predicate matched only one.
+Broadened, then confirmed stable across consecutive runs.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite | 152 tests, 149 pass, 3 skipped, 0 fail, stable across runs |
+| admin | typecheck clean, lint clean, 6 tests, production build succeeds |
+| admin routing | `/sign-in` 200, `/` and `/pickups` redirect to sign in with `next` preserved |
+| user app | analyze clean, 77 tests |
+| rider app | analyze clean, 77 tests |
+
+The admin suite runs the console's real selects twice over, once as an
+administrator and once as a customer, so each page's data access is proven on
+both sides. It also asserts that an admin still cannot browse customer mobile
+money numbers, and that **nobody can rewrite the audit log, administrators
+included**.
