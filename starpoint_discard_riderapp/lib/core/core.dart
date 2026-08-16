@@ -13,6 +13,7 @@ export 'core/env.dart';
 export 'core/result.dart';
 export 'data/supabase_bootstrap.dart';
 export 'design/assets.g.dart';
+export 'design/map.dart';
 export 'design/motion.dart';
 export 'design/theme.dart';
 export 'design/tokens.g.dart';

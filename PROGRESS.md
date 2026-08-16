@@ -12,7 +12,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 0 | Figma pull, design tokens, scaffolding | **done and verified** |
 | 1 | Schema, RLS, storage, navigation | **done and verified** |
 | 2 | Auth end to end | **done and verified** |
-| 3 | Request pickup + rider claim | not started |
+| 3 | Request pickup + rider claim | **done and verified** |
 | 4 | Fulfilment, tracking, completion | not started |
 | 5 | Payments, subscriptions, event plans | not started |
 | 6 | Support and content | not started |
@@ -327,3 +327,82 @@ resubmitting.
 | user app | analyze clean, 53 tests pass |
 | rider app | analyze clean, 53 tests pass |
 | debug APKs | both built |
+
+---
+
+## Slice 3
+
+Booking in the customer app, matching and claiming in the rider app.
+
+### What was built
+
+`features/pickups/` in both apps: domain models, a `PickupRepository` covering
+the catalogue, quoting, addresses, booking, listing, cancelling, the rider feed,
+claiming, status advance, completion and position reporting.
+
+`RequestPickupPage` follows the Figma frame (node 21:104, 360x1574): search bar
+at 38,73 sized 280x52, the map at 38,148 sized 280x392 with radius 43, the
+resolved address below it, then Waste type, Pickup Time/Date and Bin Size as 284
+wide dropdowns, the Pick and Wash option, the payment choices, and the Request
+button that stays greyed until the form is complete, as designed.
+
+`AvailableJobsPage` in the rider app lists open jobs nearest first with a real
+PostGIS distance on each card.
+
+### Mapping, entirely free and open source
+
+`SpdMap` wraps `flutter_map` over OpenFreeMap tiles: no API key, no quota, no
+billing, self hostable. OpenStreetMap's attribution requirement is met on every
+map, which is a licence condition rather than a nicety. Zoom and recentre
+controls follow the 43x108 pill in the Figma map frame, at 44 square touch
+targets rather than the narrower drawn size.
+
+### Design decisions worth noting
+
+- **Price is never computed on the client.** The screen calls `quote_pickup` and
+  displays the result; `create_pickup` prices it again on submit. A test asserts
+  the two agree, because a quote that differs from the receipt would be the worst
+  bug this flow could have.
+- **Quoting is debounced** by 250ms, so changing a dropdown twice does not fire
+  two requests.
+- **An empty rider feed names its reason.** `nearby_pickups` returns nothing
+  unless the rider is approved, online and has reported a position, so the screen
+  says which of those is missing rather than showing a blank list.
+- **Losing a claim race is ordinary**, not an error state: the message is plain
+  and the feed refreshes.
+
+### Bug found and fixed
+
+**A rider could never release a job.** The status machine deliberately allows
+`claimed -> pending` so a rider who cannot finish can hand the job back, and the
+trigger implements that by clearing `rider_id`. But the update policy's
+`with check` only sees the new row and demanded the caller still be the customer,
+the assigned rider or an admin. Once the trigger cleared `rider_id` the row
+satisfied none of those, so the write was rejected and the job stayed stuck on a
+rider who had already given up on it. Fixed in `0013` by allowing exactly the
+release shape: a rider may only produce a row that is unassigned and back to
+pending.
+
+### Test infrastructure fixed
+
+Running the three suites in parallel exhausted Supabase's auth rate limits and
+produced failures that had nothing to do with the code. `rate_limit_verify` and
+`rate_limit_token_refresh` were raised on the project, and the runner now uses
+`--test-concurrency=1` so the suites do not compete for the same budget.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite | 86 tests, 83 pass, 3 skipped, 0 fail |
+| user app | analyze clean, 53 tests, debug APK built |
+| rider app | analyze clean, 53 tests, debug APK built |
+
+The pickup flow suite proves the journey end to end: quote matches booked price,
+the add on is recorded at its booked price, bin size multipliers scale correctly,
+the pickup carries its own location so a later address edit cannot move a live
+job, a nearby rider sees it with a real distance, the radius genuinely excludes
+distant jobs, an offline rider sees nothing, a claimed job leaves the pool, the
+full claim to complete walk records all six status events, earnings are net of
+the configured commission, the rider can see the address only while the job is
+live, and completing straight from `claimed` is refused.

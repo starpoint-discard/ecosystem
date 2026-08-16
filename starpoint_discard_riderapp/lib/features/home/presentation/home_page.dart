@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
 import '../../../core/core.dart';
 import '../../auth/presentation/auth_controller.dart';
 
@@ -101,6 +104,11 @@ class HomePage extends ConsumerWidget {
                   body: error is Failure ? error.message : 'Pull down to try again.',
                 ),
                 data: (row) => _VerificationState(row: row),
+              ),
+              const SizedBox(height: SpdSpacing.s24),
+              SpdPrimaryButton(
+                label: 'Available Pickups',
+                onPressed: () => context.push(Routes.availableJobs),
               ),
               const SizedBox(height: SpdSpacing.s32),
               Center(

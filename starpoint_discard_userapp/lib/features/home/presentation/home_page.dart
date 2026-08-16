@@ -176,12 +176,14 @@ class _Avatar extends StatelessWidget {
 class _ActionGrid extends StatelessWidget {
   const _ActionGrid();
 
+  /// Label, icon, and where it goes. A null route means the feature lands in a
+  /// later slice and the tile says so rather than opening an empty screen.
   static const _actions = <(String, IconData, String?)>[
-    ('Request Pickup', Symbols.add_task, null),
+    ('Request Pickup', Symbols.add_task, Routes.requestPickup),
     ('Manage Pickups', Symbols.task_alt, null),
     ('SPD Subscription', Symbols.workspace_premium, null),
     ('Event Plan', Symbols.stadium, null),
-    ('Learn More', Symbols.developer_guide, 'learn_more'),
+    ('Learn More', Symbols.developer_guide, '${Routes.legal}?slug=learn_more'),
     ('Request History', Symbols.history, null),
   ];
 
@@ -195,10 +197,10 @@ class _ActionGrid extends StatelessWidget {
       crossAxisSpacing: SpdSpacing.s16,
       childAspectRatio: 67.73 / 84.44,
       children: [
-        for (final (index, (label, icon, contentSlug)) in _actions.indexed)
+        for (final (index, (label, icon, route)) in _actions.indexed)
           SpdFadeIn(
             delay: SpdMotion.stagger(index),
-            child: _ActionTile(label: label, icon: icon, contentSlug: contentSlug),
+            child: _ActionTile(label: label, icon: icon, route: route),
           ),
       ],
     );
@@ -206,11 +208,11 @@ class _ActionGrid extends StatelessWidget {
 }
 
 class _ActionTile extends StatelessWidget {
-  const _ActionTile({required this.label, required this.icon, this.contentSlug});
+  const _ActionTile({required this.label, required this.icon, this.route});
 
   final String label;
   final IconData icon;
-  final String? contentSlug;
+  final String? route;
 
   @override
   Widget build(BuildContext context) {
@@ -220,8 +222,8 @@ class _ActionTile extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(SpdRadius.r12),
         onTap: () {
-          if (contentSlug != null) {
-            context.push('${Routes.legal}?slug=$contentSlug');
+          if (route != null) {
+            context.push(route!);
           } else {
             showSpdError(context, '$label opens in the next build.');
           }

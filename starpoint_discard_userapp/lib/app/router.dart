@@ -9,6 +9,7 @@ import '../features/auth/presentation/sign_in_page.dart';
 import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/content/presentation/content_page_view.dart';
+import '../features/pickups/presentation/request_pickup_page.dart';
 import '../features/design_system/presentation/design_system_page.dart';
 import '../features/home/presentation/home_page.dart';
 
@@ -22,6 +23,7 @@ abstract final class Routes {
   static const forgotPassword = '/forgot-password';
   static const legal = '/legal';
   static const home = '/home';
+  static const requestPickup = '/request-pickup';
   static const designSystem = '/design-system';
 }
 
@@ -107,6 +109,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.home,
         name: 'home',
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.requestPickup,
+        name: 'requestPickup',
+        builder: (context, state) => const RequestPickupPage(),
       ),
       GoRoute(
         path: Routes.designSystem,
