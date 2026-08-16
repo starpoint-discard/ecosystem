@@ -1,0 +1,145 @@
+{
+  "app": "riderapp",
+  "slug": "ongoing_pickups",
+  "name": "Ongoing Pickups",
+  "id": "828:808",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "828:808",
+    "name": "Ongoing Pickups",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "828:809",
+        "name": "Ongoing Pickups",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 144,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Ongoing Pickups",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:810",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "828:811",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "828:855",
+        "name": "No Ongoing pickup available",
+        "type": "TEXT",
+        "x": 66,
+        "y": 473,
+        "w": 229,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#cccccc"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": " No Ongoing pickup available ",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "892:276",
+        "name": "Rectangle 52",
+        "type": "RECTANGLE",
+        "x": 66,
+        "y": 227,
+        "w": 229,
+        "h": 203,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "ea79af9051708b1bc1ed42de43819d8fa2dd8064",
+            "scaleMode": "FIT"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

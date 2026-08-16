@@ -1,0 +1,211 @@
+{
+  "app": "riderapp",
+  "slug": "approval",
+  "name": "Approval",
+  "id": "975:87",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "975:87",
+    "name": "Approval",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "975:127",
+        "name": "Union",
+        "type": "VECTOR",
+        "x": 33,
+        "y": 220,
+        "w": 293,
+        "h": 247,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "975:100",
+        "name": "Approval",
+        "type": "TEXT",
+        "x": 106,
+        "y": 336,
+        "w": 147,
+        "h": 39,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Approval",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 32,
+            "lineHeight": 38.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "975:101",
+        "name": "confirm that pickup job is complete",
+        "type": "TEXT",
+        "x": 63,
+        "y": 386,
+        "w": 236,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "confirm that pickup job is complete",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "975:128",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 135,
+        "y": 235,
+        "w": 90,
+        "h": 90,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "975:90",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 197,
+        "y": 568,
+        "w": 117,
+        "h": 44,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 18
+      },
+      {
+        "id": "975:91",
+        "name": "Rectangle 25",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 570,
+        "w": 117,
+        "h": 44,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 18
+      },
+      {
+        "id": "975:92",
+        "name": "Confirm",
+        "type": "TEXT",
+        "x": 220,
+        "y": 577,
+        "w": 82,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Confirm",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "975:93",
+        "name": "Cancel",
+        "type": "TEXT",
+        "x": 70,
+        "y": 579,
+        "w": 68,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Cancel",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

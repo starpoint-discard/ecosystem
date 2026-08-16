@@ -1,0 +1,244 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_2",
+  "name": "Comfirm payment",
+  "id": "347:461",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "347:461",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "347:462",
+        "name": "cake decoration with art (1) 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 363,
+        "h": 800,
+        "opacity": 0.1,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "2c6d027064fc6af1216c25e942d86fd5026d72f6",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "347:463",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 31,
+        "y": 258,
+        "w": 298,
+        "h": 252,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "347:464",
+        "name": "Rectangle 40",
+        "type": "RECTANGLE",
+        "x": 24,
+        "y": 623,
+        "w": 316,
+        "h": 141,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#312f2f"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "347:465",
+        "name": "Rectangle 41",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 380,
+        "h": 820,
+        "opacity": 0.74,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#111111"
+          }
+        ],
+        "strokeWeight": 1,
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "radius": 13.1
+          }
+        ]
+      },
+      {
+        "id": "347:466",
+        "name": "****",
+        "type": "TEXT",
+        "x": 48,
+        "y": 699,
+        "w": 29,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "****",
+          "font": {
+            "family": "Poppins",
+            "weight": 600,
+            "size": 14,
+            "lineHeight": 21,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:467",
+        "name": "CANCEL",
+        "type": "TEXT",
+        "x": 70,
+        "y": 736,
+        "w": 57,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "CANCEL",
+          "font": {
+            "family": "Poppins",
+            "weight": 700,
+            "size": 14,
+            "lineHeight": 21,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:468",
+        "name": "SEND",
+        "type": "TEXT",
+        "x": 238,
+        "y": 736,
+        "w": 37,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "SEND",
+          "font": {
+            "family": "Poppins",
+            "weight": 700,
+            "size": 14,
+            "lineHeight": 21,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:469",
+        "name": "Authorize payment of 50.00 and tax 0 from your account to SPD for your requested service. Enter MM PIN to Continue",
+        "type": "TEXT",
+        "x": 39,
+        "y": 645,
+        "w": 291,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Authorize payment of  50.00 and tax 0 from your account\nto SPD for your requested service. Enter MM PIN to Continue",
+          "font": {
+            "family": "Poppins",
+            "weight": 300,
+            "size": 10,
+            "lineHeight": 15,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:470",
+        "name": "Line 17",
+        "type": "LINE",
+        "x": 38,
+        "y": 720,
+        "w": 286,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#0b04c7"
+          }
+        ],
+        "strokeWeight": 2
+      }
+    ]
+  }
+}

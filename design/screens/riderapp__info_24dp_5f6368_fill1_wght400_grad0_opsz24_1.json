@@ -1,0 +1,19 @@
+{
+  "app": "riderapp",
+  "slug": "info_24dp_5f6368_fill1_wght400_grad0_opsz24_1",
+  "name": "info_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+  "id": "975:97",
+  "width": 108,
+  "height": 108,
+  "tree": {
+    "id": "975:97",
+    "name": "info_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 108,
+    "h": 108,
+    "strokeWeight": 1,
+    "clip": true
+  }
+}

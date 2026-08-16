@@ -1,0 +1,102 @@
+{
+  "app": "userapp",
+  "slug": "event_plan_4",
+  "name": "Event plan",
+  "id": "444:326",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "444:326",
+    "name": "Event plan",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "444:327",
+        "name": "Event Plan",
+        "type": "TEXT",
+        "x": 61,
+        "y": 60,
+        "w": 103,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Event Plan",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:339",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 29,
+        "y": 64,
+        "w": 8.27,
+        "h": 15.01,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "444:430",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 180,
+        "y": 357,
+        "w": 1,
+        "h": 1,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

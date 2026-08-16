@@ -1,0 +1,929 @@
+{
+  "app": "userapp",
+  "slug": "learn_more_2",
+  "name": "Learn more",
+  "id": "466:543",
+  "width": 360,
+  "height": 1790,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "466:543",
+    "name": "Learn more",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 1790,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "469:620",
+        "name": "spd logo PATTERN 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 1,
+        "w": 360,
+        "h": 799,
+        "opacity": 0.5,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "9d297c3c44beda2cf2b4bc5a5438f5d78e11e2c8",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "466:544",
+        "name": "Refuse Bin SIzes",
+        "type": "TEXT",
+        "x": 64.35,
+        "y": 62,
+        "w": 190,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Refuse Bin SIzes",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "466:617",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 37,
+        "y": 69.4,
+        "w": 8.27,
+        "h": 11.84,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "466:580",
+        "name": "Group 58",
+        "type": "GROUP",
+        "x": 41,
+        "y": 131,
+        "w": 278,
+        "h": 289,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "466:567",
+            "name": "Rectangle 52",
+            "type": "RECTANGLE",
+            "x": 41,
+            "y": 131,
+            "w": 278,
+            "h": 289,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 26
+          },
+          {
+            "id": "466:568",
+            "name": "CW1643-Main_1194x 1",
+            "type": "RECTANGLE",
+            "x": 53,
+            "y": 143,
+            "w": 244,
+            "h": 186,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "74618bc1bd6fd34eb695d97d5112cf01dfe87a1a",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 46
+          },
+          {
+            "id": "466:572",
+            "name": "Typical Weight When Full: 1-2 kg",
+            "type": "TEXT",
+            "x": 70,
+            "y": 373,
+            "w": 175,
+            "h": 13,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Typical Weight When Full: 1-2 kg",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 11,
+                "lineHeight": 13.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:573",
+            "name": "Common Use: Indoor, for bathrooms or offices.",
+            "type": "TEXT",
+            "x": 71,
+            "y": 389,
+            "w": 222,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Common Use: Indoor, for bathrooms or offices.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:570",
+            "name": "Small Household Bins",
+            "type": "TEXT",
+            "x": 71,
+            "y": 334,
+            "w": 174,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Small Household Bins",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:571",
+            "name": "Capacity: 5-10 liters",
+            "type": "TEXT",
+            "x": 71,
+            "y": 353,
+            "w": 142,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Capacity: 5-10 liters",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "466:581",
+        "name": "Group 58",
+        "type": "GROUP",
+        "x": 41,
+        "y": 453,
+        "w": 278,
+        "h": 289,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "466:582",
+            "name": "Rectangle 52",
+            "type": "RECTANGLE",
+            "x": 41,
+            "y": 453,
+            "w": 278,
+            "h": 289,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 26
+          },
+          {
+            "id": "466:583",
+            "name": "CW1643-Main_1194x 1",
+            "type": "RECTANGLE",
+            "x": 82,
+            "y": 464,
+            "w": 186,
+            "h": 189,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "0aff86a4700895785bec11e7ef43a13b179baa3a",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 46
+          },
+          {
+            "id": "466:584",
+            "name": "Typical Weight When Full: 5-8 kg",
+            "type": "TEXT",
+            "x": 70,
+            "y": 695,
+            "w": 177,
+            "h": 13,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Typical Weight When Full: 5-8 kg",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 11,
+                "lineHeight": 13.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:585",
+            "name": "Common Use: Kitchen waste, recyclables.",
+            "type": "TEXT",
+            "x": 71,
+            "y": 711,
+            "w": 199,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Common Use: Kitchen waste, recyclables.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:586",
+            "name": "Medium Household Bins",
+            "type": "TEXT",
+            "x": 71,
+            "y": 656,
+            "w": 194,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Medium Household Bins",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:587",
+            "name": "Capacity: 20-30 liters",
+            "type": "TEXT",
+            "x": 71,
+            "y": 675,
+            "w": 154,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Capacity: 20-30 liters",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "466:588",
+        "name": "Group 58",
+        "type": "GROUP",
+        "x": 41,
+        "y": 775,
+        "w": 278,
+        "h": 289,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "466:589",
+            "name": "Rectangle 52",
+            "type": "RECTANGLE",
+            "x": 41,
+            "y": 775,
+            "w": 278,
+            "h": 289,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 26
+          },
+          {
+            "id": "466:590",
+            "name": "CW1643-Main_1194x 1",
+            "type": "RECTANGLE",
+            "x": 116,
+            "y": 796,
+            "w": 128,
+            "h": 182,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "e9e7d97e73da0d763cd1dabb11ee1073b7dc5b1b",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 46
+          },
+          {
+            "id": "466:591",
+            "name": "Typical Weight When Full: 10-25 kg",
+            "type": "TEXT",
+            "x": 70,
+            "y": 1017,
+            "w": 189,
+            "h": 13,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Typical Weight When Full: 10-25 kg",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 11,
+                "lineHeight": 13.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:592",
+            "name": "Common Use: Residential waste, recyclables.",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1033,
+            "w": 215,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Common Use: Residential waste, recyclables.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:593",
+            "name": "Standard Wheelie Bins",
+            "type": "TEXT",
+            "x": 71,
+            "y": 978,
+            "w": 182,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Standard Wheelie Bins",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:594",
+            "name": "Capacity: 60-120 liters",
+            "type": "TEXT",
+            "x": 71,
+            "y": 997,
+            "w": 161,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Capacity: 60-120 liters",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "466:595",
+        "name": "Group 58",
+        "type": "GROUP",
+        "x": 41,
+        "y": 1097,
+        "w": 278,
+        "h": 289,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "466:596",
+            "name": "Rectangle 52",
+            "type": "RECTANGLE",
+            "x": 41,
+            "y": 1097,
+            "w": 278,
+            "h": 289,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 26
+          },
+          {
+            "id": "466:597",
+            "name": "CW1643-Main_1194x 1",
+            "type": "RECTANGLE",
+            "x": 109,
+            "y": 1112,
+            "w": 150,
+            "h": 173,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "a757afac566e247a70cff8d59384691919d04bbf",
+                "scaleMode": "STRETCH"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 19
+          },
+          {
+            "id": "466:598",
+            "name": "Typical Weight When Full: 35-45 kg",
+            "type": "TEXT",
+            "x": 70,
+            "y": 1329,
+            "w": 192,
+            "h": 13,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Typical Weight When Full: 35-45 kg",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 11,
+                "lineHeight": 13.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:599",
+            "name": "Common Use: General waste, larger homes, or small businesses.",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1345,
+            "w": 245,
+            "h": 10,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Common Use: General waste, larger homes, or small businesses.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 8,
+                "lineHeight": 9.68,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:600",
+            "name": "Large Wheelie Bins",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1290,
+            "w": 154,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Large Wheelie Bins",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:601",
+            "name": "Capacity: 240 liters",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1309,
+            "w": 137,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Capacity: 240 liters",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "466:602",
+        "name": "Group 58",
+        "type": "GROUP",
+        "x": 41,
+        "y": 1419,
+        "w": 278,
+        "h": 289,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "466:603",
+            "name": "Rectangle 52",
+            "type": "RECTANGLE",
+            "x": 41,
+            "y": 1419,
+            "w": 278,
+            "h": 289,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 26
+          },
+          {
+            "id": "466:604",
+            "name": "CW1643-Main_1194x 1",
+            "type": "RECTANGLE",
+            "x": 70,
+            "y": 1437,
+            "w": 220,
+            "h": 181,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "58b2544da48b2e26bd251715ae1da0de6bc931a2",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 46
+          },
+          {
+            "id": "466:605",
+            "name": "Typical Weight When Full: 120-150 kg",
+            "type": "TEXT",
+            "x": 70,
+            "y": 1661,
+            "w": 203,
+            "h": 13,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Typical Weight When Full: 120-150 kg",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 11,
+                "lineHeight": 13.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:606",
+            "name": "Common Use: Large residential buildings,commercial areas.",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1677,
+            "w": 226,
+            "h": 10,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Common Use: Large residential buildings,commercial areas.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 8,
+                "lineHeight": 9.68,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:607",
+            "name": "Extra Large Industrial Bins",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1622,
+            "w": 210,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Extra Large Industrial Bins",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "466:608",
+            "name": "Capacity: 660 liters",
+            "type": "TEXT",
+            "x": 71,
+            "y": 1641,
+            "w": 138,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Capacity: 660 liters",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

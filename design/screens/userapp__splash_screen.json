@@ -1,0 +1,60 @@
+{
+  "app": "userapp",
+  "slug": "splash_screen",
+  "name": "splash screen",
+  "id": "525:342",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#212121"
+    }
+  ],
+  "tree": {
+    "id": "525:342",
+    "name": "splash screen",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#212121"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "219:143",
+        "name": "spd logo 2 FIN 1",
+        "type": "RECTANGLE",
+        "x": 155,
+        "y": 379,
+        "w": 51,
+        "h": 43,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "28e26b8c5fbcbe5faf40341dc1376af31d85364e",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

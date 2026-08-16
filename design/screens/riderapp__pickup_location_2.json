@@ -1,0 +1,253 @@
+{
+  "app": "riderapp",
+  "slug": "pickup_location_2",
+  "name": "Pickup Location",
+  "id": "828:724",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "828:724",
+    "name": "Pickup Location",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "828:725",
+        "name": "Pickup location",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 130,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup location",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:726",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "828:727",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "828:728",
+        "name": "Rectangle 23",
+        "type": "RECTANGLE",
+        "x": 45,
+        "y": 211,
+        "w": 282,
+        "h": 268,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "efdd2fecc839d0c26a61a1f9c294b83804719b4f",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "828:729",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 582,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "828:730",
+        "name": "Rectangle 25",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 653,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "828:731",
+        "name": "Show pickup locatiton",
+        "type": "TEXT",
+        "x": 84,
+        "y": 598,
+        "w": 191,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Show pickup locatiton",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:732",
+        "name": "Complete Request",
+        "type": "TEXT",
+        "x": 101,
+        "y": 669,
+        "w": 159,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Complete Request",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:860",
+        "name": "Pickup ID",
+        "type": "TEXT",
+        "x": 145,
+        "y": 114,
+        "w": 71,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup ID",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:861",
+        "name": "DK101234",
+        "type": "TEXT",
+        "x": 129,
+        "y": 140,
+        "w": 102,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "DK101234",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

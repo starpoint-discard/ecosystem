@@ -1,0 +1,76 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_17",
+  "name": "Comfirm payment",
+  "id": "338:348",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "338:348",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "347:481",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 179,
+        "y": 383,
+        "w": 2,
+        "h": 2,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "347:502",
+        "name": "cake decoration with art (1) 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 363,
+        "h": 800,
+        "opacity": 0.1,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "2c6d027064fc6af1216c25e942d86fd5026d72f6",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

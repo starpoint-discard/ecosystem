@@ -1,0 +1,381 @@
+{
+  "app": "userapp",
+  "slug": "event_plan",
+  "name": "Event plan",
+  "id": "434:328",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "434:328",
+    "name": "Event plan",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "434:335",
+        "name": "Event Plan",
+        "type": "TEXT",
+        "x": 61,
+        "y": 60,
+        "w": 103,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Event Plan",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "434:339",
+        "name": "Group 37",
+        "type": "GROUP",
+        "x": 39,
+        "y": 177,
+        "w": 283,
+        "h": 555,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "434:340",
+            "name": "Rectangle 31",
+            "type": "RECTANGLE",
+            "x": 39,
+            "y": 202,
+            "w": 283,
+            "h": 50,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 2,
+            "radius": 13
+          },
+          {
+            "id": "434:348",
+            "name": "Rectangle 32",
+            "type": "RECTANGLE",
+            "x": 39,
+            "y": 318,
+            "w": 283,
+            "h": 50,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 2,
+            "radius": 13
+          },
+          {
+            "id": "434:350",
+            "name": "Rectangle 32",
+            "type": "RECTANGLE",
+            "x": 39,
+            "y": 428,
+            "w": 283,
+            "h": 50,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 2,
+            "radius": 13
+          },
+          {
+            "id": "444:324",
+            "name": "Rectangle 32",
+            "type": "RECTANGLE",
+            "x": 39,
+            "y": 538,
+            "w": 283,
+            "h": 50,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 2,
+            "radius": 13
+          },
+          {
+            "id": "434:341",
+            "name": "Specify event type",
+            "type": "TEXT",
+            "x": 39,
+            "y": 177,
+            "w": 127,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Specify event type",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "434:349",
+            "name": "Input location",
+            "type": "TEXT",
+            "x": 39,
+            "y": 291,
+            "w": 93,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Input location",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "434:351",
+            "name": "Schedule pickup time",
+            "type": "TEXT",
+            "x": 39,
+            "y": 401,
+            "w": 146,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Schedule pickup time",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:325",
+            "name": "Contact Info.",
+            "type": "TEXT",
+            "x": 39,
+            "y": 511,
+            "w": 88,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Contact Info.",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 14,
+                "lineHeight": 16.94,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "434:352",
+            "name": "Rectangle 30",
+            "type": "RECTANGLE",
+            "x": 54,
+            "y": 680,
+            "w": 253,
+            "h": 52,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff80"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 19
+          },
+          {
+            "id": "434:353",
+            "name": "Book",
+            "type": "TEXT",
+            "x": 155,
+            "y": 691,
+            "w": 51,
+            "h": 30,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#00000080"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Book",
+              "font": {
+                "family": "Poppins",
+                "weight": 600,
+                "size": 20,
+                "lineHeight": 30,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "434:336",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 29,
+        "y": 64,
+        "w": 8.27,
+        "h": 15.01,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "444:417",
+        "name": "Please provide details below",
+        "type": "TEXT",
+        "x": 39,
+        "y": 134,
+        "w": 221,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Please provide details below",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

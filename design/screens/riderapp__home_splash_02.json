@@ -1,0 +1,246 @@
+{
+  "app": "riderapp",
+  "slug": "home_splash_02",
+  "name": "Home splash 02",
+  "id": "766:185",
+  "width": 360,
+  "height": 803,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "766:185",
+    "name": "Home splash 02",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 803,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "766:186",
+        "name": "Rectangle 18",
+        "type": "VECTOR",
+        "x": -29,
+        "y": 2,
+        "w": 389,
+        "h": 982,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          40,
+          119
+        ]
+      },
+      {
+        "id": "766:187",
+        "name": "Welcome",
+        "type": "TEXT",
+        "x": 30,
+        "y": 672,
+        "w": 166,
+        "h": 139,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Welcome",
+          "font": {
+            "family": "Americans Classy",
+            "weight": 400,
+            "size": 60,
+            "lineHeight": 138.98,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "766:189",
+        "name": "spd logo 2 FIN 2",
+        "type": "RECTANGLE",
+        "x": 82,
+        "y": 229,
+        "w": 197,
+        "h": 126,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "28e26b8c5fbcbe5faf40341dc1376af31d85364e",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "766:190",
+        "name": "Group 1",
+        "type": "GROUP",
+        "x": 72,
+        "y": 544,
+        "w": 258,
+        "h": 208,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "766:191",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "x": 72,
+            "y": 544,
+            "w": 236,
+            "h": 98,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 21
+          },
+          {
+            "id": "766:192",
+            "name": "kojo kay",
+            "type": "TEXT",
+            "x": 95.32,
+            "y": 588.21,
+            "w": 145.7,
+            "h": 46.36,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "kojo kay",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 36,
+                "lineHeight": 43.57,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "766:193",
+            "name": "Hello,",
+            "type": "TEXT",
+            "x": 95.97,
+            "y": 563.21,
+            "w": 68.46,
+            "h": 30.11,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Hello,",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "766:194",
+            "name": "Mask group",
+            "type": "GROUP",
+            "x": 220,
+            "y": 642,
+            "w": 110,
+            "h": 110,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "766:195",
+                "name": "Ellipse 1",
+                "type": "ELLIPSE",
+                "x": 220,
+                "y": 642,
+                "w": 110,
+                "h": 110,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1
+              },
+              {
+                "id": "766:196",
+                "name": "IMG_0852 1",
+                "type": "RECTANGLE",
+                "x": 180.71,
+                "y": 631,
+                "w": 190.14,
+                "h": 309.57,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "c855e9658a8b2bc9454ac84f38cf602536f239c4",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

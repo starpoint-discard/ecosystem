@@ -1,0 +1,188 @@
+{
+  "app": "userapp",
+  "slug": "group_60",
+  "name": "Group 60",
+  "id": "823:329",
+  "width": 273,
+  "height": 167,
+  "tree": {
+    "id": "823:329",
+    "name": "Group 60",
+    "type": "GROUP",
+    "x": 0,
+    "y": 0,
+    "w": 273,
+    "h": 167,
+    "strokeWeight": 1,
+    "radius": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "children": [
+      {
+        "id": "300:1114",
+        "name": "Rectangle 36",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 273,
+        "h": 167,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "300:1115",
+        "name": "Small Household Bins (5-10L)",
+        "type": "TEXT",
+        "x": 14,
+        "y": 9,
+        "w": 219,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Small Household Bins (5-10L)",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "300:1116",
+        "name": "Medium Household Bins (20-30L)",
+        "type": "TEXT",
+        "x": 14,
+        "y": 38.35,
+        "w": 247,
+        "h": 21.39,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Medium Household Bins (20-30L)",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "300:1117",
+        "name": "Standard Wheelie Bins (60-120L)",
+        "type": "TEXT",
+        "x": 14,
+        "y": 71.07,
+        "w": 243,
+        "h": 21.39,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Standard Wheelie Bins (60-120L)",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "300:1118",
+        "name": "Large Wheelie Bins (240L)",
+        "type": "TEXT",
+        "x": 14,
+        "y": 103.78,
+        "w": 198,
+        "h": 21.39,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Large Wheelie Bins (240L)",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "300:1119",
+        "name": "Extra Large Industrial Bins (660L)",
+        "type": "TEXT",
+        "x": 16,
+        "y": 132.49,
+        "w": 245,
+        "h": 21.39,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Extra Large Industrial Bins (660L)",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

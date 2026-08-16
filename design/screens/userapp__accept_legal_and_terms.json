@@ -1,0 +1,268 @@
+{
+  "app": "userapp",
+  "slug": "accept_legal_and_terms",
+  "name": "Accept Legal and Terms",
+  "id": "544:254",
+  "width": 360,
+  "height": 2972,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "544:254",
+    "name": "Accept Legal and Terms",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 2972,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "544:262",
+        "name": "Effective Date: 1st October, 2024 These Terms and Conditions govern your access to and use of SPD mobile app, operated by Star Point Discard. By using our services, you agree to comply with and be bound by these Terms. If you do not agree to these Terms, please do not use the App. 1. Definitions User: Any individual or entity who downloads, registers, or uses the App for refuse collection services. Rider: A driver or waste collector employed or contracted by the Company to provide waste collection services. Admin: Authorized personnel who manage operations, service requests, and payments. Service: Refuse collection, disposal, and related services provided by the Company through the App. 2. Acceptance of Terms By registering, accessing, or using the App, you agree to abide by these Terms and any applicable local, state, national, or international laws, regulations, and guidelines. 3. Eligibility To use the App, you must: Be at least 15 years of age or have legal authority to enter into agreements. Provide accurate and complete registration information. Be responsible for maintaining the confidentiality of your account credentials. 4. Service Availability The refuse collection services offered through the App are subject to: Service availability based on geographic location. Changes, suspensions, or terminations at any time without prior notice. Collection schedules as specified by the Company or your subscription plan. 5. Service Use Users must schedule all refuse collection services through the app. Direct engagements with riders outside the app are prohibited and will not be recognized by the company.   6. User Responsibilities You agree to: Use the App and services only for lawful purposes. Ensure the waste provided for collection complies with local waste disposal laws (i.e., no hazardous materials unless specifically permitted). Provide accurate and up-to-date information when scheduling services. Pay for services according to the pricing and payment terms set by the Company. 7. Rider Conduct Riders are only authorized to collect waste that has been scheduled and confirmed through the app. Riders offering services outside the app will be subject to disciplinary action, including termination.   8. Payments and Fees All payments must be made through the App using the available payment methods (e.g., credit/debit card, mobile money, etc.). Service fees will be charged based on the frequency and type of refuse collection selected. Failure to pay may result in service suspension or termination. The Company reserves the right to update service fees, with prior notice provided through the App or via email.   9. Cancellations and Refunds Users may cancel scheduled pickups in accordance with the cancellation policy outlined in the App. Refunds may be granted at the sole discretion of the Company, depending on the timing of the cancellation and the nature of the service. No refunds will be granted for completed services. 10. Service Disruptions While we strive to provide continuous service, there may be instances where refuse collection is delayed or disrupted due to unforeseen circumstances (e.g., inclement weather, rider unavailability, etc.). In such cases: The Company will make reasonable efforts to reschedule or provide alternate service options. The Company is not liable for any direct or indirect damages resulting from service disruptions. 11. Data Privacy Your use of the App is subject to the terms of our Privacy Policy, which outlines how we collect, use, and protect your personal information. By using the App, you consent to the processing of your data as described in the Privacy Policy. 12. Limitation of Liability The Company is not liable for: Any indirect, incidental, special, or consequential damages resulting from the use of the App or the services. Any damage or loss related to the improper disposal of hazardous or prohibited materials. The actions or conduct of any user, rider, or third party in connection with the App. 13. User-Generated Content Users may provide feedback, ratings, or reviews through the App. By doing so, you agree: To provide accurate and non-defamatory content. That the Company may use this content for promotional or other business purposes. 14. Termination We reserve the right to suspend or terminate your access to the App or services at any time, without notice, for any reason, including but not limited to: Violation of these Terms. Fraudulent activity. Failure to pay for services. 15. Intellectual Property The App and all associated content (text, graphics, logos, etc.) are the intellectual property of the Company or its licensors. You may not copy, modify, or distribute any part of the App without prior written consent from the Company. 16. Third-Party Links The App may contain links to third-party websites or services. The Company is not responsible for the content, privacy practices, or terms of use of any third-party services. 17. Amendments We reserve the right to modify these Terms at any time. Any changes will be effective immediately upon posting in the App. Continued use of the App following any amendments constitutes your acceptance of the updated Terms. 18. Governing Law These Terms are governed by the laws of Ghana, without regard to conflict of laws principles. Any disputes arising from these Terms or the use of the App will be resolved through the appropriate legal process in Ghana. 19. Contact Information If you have any questions or concerns about these Terms, please contact us at: Star Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721   By downloading, accessing, or using the App, you acknowledge that you have read, understood, and agreed to these Terms and Conditions.",
+        "type": "TEXT",
+        "x": 31,
+        "y": 171,
+        "w": 300,
+        "h": 2643,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Effective Date: 1st October, 2024\n\nThese Terms and Conditions govern your access to and use of SPD mobile app, operated by Star Point Discard. By using our services, you agree to comply with and be bound by these Terms. If you do not agree to these Terms, please do not use the App.\n\n1. Definitions\nUser: Any individual or entity who downloads, registers, or uses the App for refuse collection services.\nRider: A driver or waste collector employed or contracted by the Company to provide waste collection services.\nAdmin: Authorized personnel who manage operations, service requests, and payments.\nService: Refuse collection, disposal, and related services provided by the Company through the App.\n\n2. Acceptance of Terms\nBy registering, accessing, or using the App, you agree to abide by these Terms and any applicable local, state, national, or international laws, regulations, and guidelines.\n\n3. Eligibility\nTo use the App, you must:\nBe at least 15 years of age or have legal authority to enter into agreements.\nProvide accurate and complete registration information.\nBe responsible for maintaining the confidentiality of your account credentials.\n\n4. Service Availability\nThe refuse collection services offered through the App are subject to:\nService availability based on geographic location.\nChanges, suspensions, or terminations at any time without prior notice.\nCollection schedules as specified by the Company or your subscription plan.\n\n5. Service Use\nUsers must schedule all refuse collection services through the app. Direct engagements with riders outside the app are prohibited and will not be recognized by the company.\n        \n6. User Responsibilities\nYou agree to:\nUse the App and services only for lawful purposes.\nEnsure the waste provided for collection complies with local waste disposal laws (i.e., no hazardous materials unless specifically permitted).\nProvide accurate and up-to-date information when scheduling services.\nPay for services according to the pricing and payment terms set by the Company.\n\n7. Rider Conduct\nRiders are only authorized to collect waste that has been scheduled and confirmed through the app. Riders offering services outside the app will be subject to disciplinary action, including termination.\n        \n\n8. Payments and Fees\nAll payments must be made through the App using the available payment methods (e.g., credit/debit card, mobile money, etc.).\nService fees will be charged based on the frequency and type of refuse collection selected.\nFailure to pay may result in service suspension or termination.\nThe Company reserves the right to update service fees, with prior notice provided through the App or via email.\n \n9. Cancellations and Refunds\nUsers may cancel scheduled pickups in accordance with the cancellation policy outlined in the App.\nRefunds may be granted at the sole discretion of the Company, depending on the timing of the cancellation and the nature of the service.\nNo refunds will be granted for completed services.\n\n10. Service Disruptions\nWhile we strive to provide continuous service, there may be instances where refuse collection is delayed or disrupted due to unforeseen circumstances (e.g., inclement weather, rider unavailability, etc.). In such cases:\nThe Company will make reasonable efforts to reschedule or provide alternate service options.\nThe Company is not liable for any direct or indirect damages resulting from service disruptions.\n\n11. Data Privacy\nYour use of the App is subject to the terms of our Privacy Policy, which outlines how we collect, use, and protect your personal information. By using the App, you consent to the processing of your data as described in the Privacy Policy.\n\n12. Limitation of Liability\nThe Company is not liable for:\nAny indirect, incidental, special, or consequential damages resulting from the use of the App or the services.\nAny damage or loss related to the improper disposal of hazardous or prohibited materials.\nThe actions or conduct of any user, rider, or third party in connection with the App.\n\n13. User-Generated Content\nUsers may provide feedback, ratings, or reviews through the App. By doing so, you agree:\nTo provide accurate and non-defamatory content.\nThat the Company may use this content for promotional or other business purposes.\n\n14. Termination\nWe reserve the right to suspend or terminate your access to the App or services at any time, without notice, for any reason, including but not limited to:\nViolation of these Terms.\nFraudulent activity.\nFailure to pay for services.\n\n15. Intellectual Property\nThe App and all associated content (text, graphics, logos, etc.) are the intellectual property of the Company or its licensors. You may not copy, modify, or distribute any part of the App without prior written consent from the Company.\n\n16. Third-Party Links\nThe App may contain links to third-party websites or services. The Company is not responsible for the content, privacy practices, or terms of use of any third-party services.\n\n17. Amendments\nWe reserve the right to modify these Terms at any time. Any changes will be effective immediately upon posting in the App. Continued use of the App following any amendments constitutes your acceptance of the updated Terms.\n\n18. Governing Law\nThese Terms are governed by the laws of Ghana, without regard to conflict of laws principles. Any disputes arising from these Terms or the use of the App will be resolved through the appropriate legal process in Ghana.\n\n19. Contact Information\nIf you have any questions or concerns about these Terms, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy downloading, accessing, or using the App, you acknowledge that you have read, understood, and agreed to these Terms and Conditions.",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "546:282",
+        "name": "Terms and Conditions for Refuse Collection App",
+        "type": "TEXT",
+        "x": 31,
+        "y": 134,
+        "w": 282,
+        "h": 15,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Terms and Conditions for Refuse Collection App",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "544:264",
+        "name": "Accept Legal and Terms",
+        "type": "TEXT",
+        "x": 62,
+        "y": 72,
+        "w": 236,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Accept Legal and Terms",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "544:265",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 73,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "544:266",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 38.65,
+            "y": 74.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "544:255",
+        "name": "Sign in button",
+        "type": "FRAME",
+        "x": 38,
+        "y": 2859,
+        "w": 284,
+        "h": 54,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "544:256",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 2859,
+            "w": 284,
+            "h": 54,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 15
+          },
+          {
+            "id": "544:257",
+            "name": "Accept",
+            "type": "TEXT",
+            "x": 111,
+            "y": 2875,
+            "w": 138,
+            "h": 21,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Accept",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP",
+                "case": "UPPER"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "546:286",
+        "name": "Line 22",
+        "type": "LINE",
+        "x": 30,
+        "y": 2740,
+        "w": 301,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1.5
+      },
+      {
+        "id": "546:287",
+        "name": "Line 23",
+        "type": "LINE",
+        "x": 29,
+        "y": 158,
+        "w": 302,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1.5
+      },
+      {
+        "id": "546:288",
+        "name": "Line 24",
+        "type": "LINE",
+        "x": 29,
+        "y": 192,
+        "w": 302,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

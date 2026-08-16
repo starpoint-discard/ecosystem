@@ -1,0 +1,135 @@
+{
+  "app": "userapp",
+  "slug": "group_13",
+  "name": "Group 13",
+  "id": "59:112",
+  "width": 360,
+  "height": 53,
+  "tree": {
+    "id": "59:112",
+    "name": "Group 13",
+    "type": "GROUP",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 53,
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "59:113",
+        "name": "Rectangle 10",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#111111"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "59:114",
+        "name": "home_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 39,
+        "y": 11,
+        "w": 25,
+        "h": 26,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff00"
+          }
+        ],
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "59:115",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 43.17,
+            "y": 14.79,
+            "w": 16.67,
+            "h": 18.96,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "59:116",
+        "name": "settings_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 296,
+        "y": 11,
+        "w": 25,
+        "h": 26,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "59:117",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 298.58,
+            "y": 13.17,
+            "w": 19.83,
+            "h": 21.67,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "59:118",
+        "name": "notifications_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 167,
+        "y": 11,
+        "w": 26,
+        "h": 26,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "59:119",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 171.33,
+            "y": 13.17,
+            "w": 17.33,
+            "h": 21.67,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      }
+    ]
+  }
+}

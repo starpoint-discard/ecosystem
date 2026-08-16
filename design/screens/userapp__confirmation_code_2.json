@@ -1,0 +1,254 @@
+{
+  "app": "userapp",
+  "slug": "confirmation_code_2",
+  "name": "confirmation code 2",
+  "id": "167:237",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "167:237",
+    "name": "confirmation code 2",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "167:238",
+        "name": "Sign in button",
+        "type": "FRAME",
+        "x": 38,
+        "y": 663,
+        "w": 284,
+        "h": 54,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "167:239",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 663,
+            "w": 284,
+            "h": 54,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 15
+          },
+          {
+            "id": "167:240",
+            "name": "Send confirmation Code",
+            "type": "TEXT",
+            "x": 59,
+            "y": 680,
+            "w": 243,
+            "h": 20.9,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Send confirmation Code",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 20,
+                "lineHeight": 24.2,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "167:241",
+        "name": "Text box and place holder",
+        "type": "FRAME",
+        "x": 38,
+        "y": 216,
+        "w": 284,
+        "h": 93,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "167:242",
+            "name": "Rectangle 2",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 247,
+            "w": 284,
+            "h": 62,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 3,
+            "radius": 15
+          },
+          {
+            "id": "167:244",
+            "name": "+233XXXXXXXXX",
+            "type": "TEXT",
+            "x": 66,
+            "y": 269,
+            "w": 166,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#fffdfd"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "4 Digit confirmation Pin",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "167:245",
+        "name": "We sent a code via SMS to +233547499601. Enter it below:",
+        "type": "TEXT",
+        "x": 48,
+        "y": 171,
+        "w": 256,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "167:246",
+        "name": "Confirmation Phone Number",
+        "type": "TEXT",
+        "x": 48,
+        "y": 107,
+        "w": 235,
+        "h": 58,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Confirmation Phone\nNumber ",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "167:247",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 73,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "167:248",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 38.65,
+            "y": 74.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      }
+    ]
+  }
+}

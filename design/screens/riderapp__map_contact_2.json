@@ -1,0 +1,321 @@
+{
+  "app": "riderapp",
+  "slug": "map_contact_2",
+  "name": "map/ contact",
+  "id": "828:734",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "image",
+      "imageRef": "8b08c6d4add73a555246cd7d76b0a8bb29cb0b1b",
+      "scaleMode": "FILL"
+    }
+  ],
+  "tree": {
+    "id": "828:734",
+    "name": "map/ contact",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "image",
+        "imageRef": "8b08c6d4add73a555246cd7d76b0a8bb29cb0b1b",
+        "scaleMode": "FILL"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "828:735",
+        "name": "Rectangle 23",
+        "type": "RECTANGLE",
+        "x": 31,
+        "y": 41,
+        "w": 121,
+        "h": 46,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 40
+      },
+      {
+        "id": "828:736",
+        "name": "Map View",
+        "type": "TEXT",
+        "x": 76,
+        "y": 55,
+        "w": 69,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Map View",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:737",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 41,
+        "y": 56,
+        "w": 16,
+        "h": 16,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "828:738",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 41.55,
+            "y": 57.67,
+            "w": 6.97,
+            "h": 12.64,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "828:739",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 656,
+        "w": 360,
+        "h": 144,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": [
+          30,
+          30,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "828:743",
+        "name": "Polygon 1",
+        "type": "REGULAR_POLYGON",
+        "x": 320,
+        "y": 740,
+        "w": 13,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "828:874",
+        "name": "Dansoman, Loso Park",
+        "type": "TEXT",
+        "x": 35,
+        "y": 682,
+        "w": 211,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Dansoman, Loso Park",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:875",
+        "name": "Pickup ID -K101234",
+        "type": "TEXT",
+        "x": 35,
+        "y": 747,
+        "w": 132,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup ID -K101234",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:876",
+        "name": "Kwabena",
+        "type": "TEXT",
+        "x": 35,
+        "y": 728,
+        "w": 72,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Kwabena",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:764",
+        "name": "Group 49",
+        "type": "GROUP",
+        "x": 360,
+        "y": 732,
+        "w": 5.84,
+        "h": 35,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "828:765",
+            "name": "Rectangle 26",
+            "type": "RECTANGLE",
+            "x": 360,
+            "y": 732,
+            "w": 5.84,
+            "h": 35,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": [
+              14,
+              3,
+              14,
+              14
+            ]
+          },
+          {
+            "id": "828:766",
+            "name": "icons8_Messaging_128px_1 1",
+            "type": "RECTANGLE",
+            "x": 363.21,
+            "y": 738,
+            "w": 1.54,
+            "h": 24,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "5566bee76247973ea547c40ca5cf4f3bb7638178",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "828:767",
+            "name": "icons8_Call_128px 1",
+            "type": "RECTANGLE",
+            "x": 360.83,
+            "y": 738,
+            "w": 1.41,
+            "h": 22,
+            "fills": [
+              {
+                "type": "image",
+                "imageRef": "a76d3025f0436675e169f8b4af7b554ceefdc5a0",
+                "scaleMode": "FILL"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "828:768",
+            "name": "Line 3",
+            "type": "LINE",
+            "x": 362.76,
+            "y": 732,
+            "w": 0,
+            "h": 35,
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#7b7b75"
+              }
+            ],
+            "strokeWeight": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "app": "riderapp",
+  "slug": "ellipse_11",
+  "name": "Ellipse 11",
+  "id": "740:159",
+  "width": 25,
+  "height": 25,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "740:159",
+    "name": "Ellipse 11",
+    "type": "ELLIPSE",
+    "x": 0,
+    "y": 0,
+    "w": 25,
+    "h": 25,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "app": "userapp",
+  "slug": "subscription",
+  "name": "subscription",
+  "id": "312:242",
+  "width": 360,
+  "height": 1790,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "312:242",
+    "name": "subscription",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 1790,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "316:303",
+        "name": "sub 1 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 99,
+        "w": 348,
+        "h": 635,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "add9994f609c7a10eb935e8a86d7863fe2c823a0",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "316:337",
+        "name": "sub 1 2",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 639,
+        "w": 348,
+        "h": 635,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "8cd1f72063e09eb4d9f6888e151cebd8d2d5eb3c",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "316:338",
+        "name": "sub 1 3",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 1179,
+        "w": 348,
+        "h": 635,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "0a9c9bb60fec83b0aae60062ee207f2ee9d37a77",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "316:307",
+        "name": "Subscription",
+        "type": "TEXT",
+        "x": 67,
+        "y": 59,
+        "w": 131,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Subscription",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "316:305",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 31,
+        "y": 53,
+        "w": 33,
+        "h": 33,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "316:306",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 32.13,
+            "y": 56.45,
+            "w": 14.37,
+            "h": 26.07,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "312:277",
+        "name": "Group 12",
+        "type": "GROUP",
+        "x": 0,
+        "y": 747,
+        "w": 360,
+        "h": 53,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "312:278",
+            "name": "Rectangle 10",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 747,
+            "w": 360,
+            "h": 53,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "312:279",
+            "name": "home_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 39,
+            "y": 758,
+            "w": 25,
+            "h": 26,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff00"
+              }
+            ],
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "312:280",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 43.17,
+                "y": 761.79,
+                "w": 16.67,
+                "h": 18.96,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "312:281",
+            "name": "settings_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 296,
+            "y": 758,
+            "w": 25,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "312:282",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 298.58,
+                "y": 760.17,
+                "w": 19.83,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "312:283",
+            "name": "notifications_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 167,
+            "y": 758,
+            "w": 26,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "312:284",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 171.33,
+                "y": 760.17,
+                "w": 17.33,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

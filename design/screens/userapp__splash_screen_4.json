@@ -1,0 +1,151 @@
+{
+  "app": "userapp",
+  "slug": "splash_screen_4",
+  "name": "splash screen",
+  "id": "525:345",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#212121"
+    }
+  ],
+  "tree": {
+    "id": "525:345",
+    "name": "splash screen",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#212121"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "219:167",
+        "name": "Powered by",
+        "type": "TEXT",
+        "x": 124,
+        "y": 685,
+        "w": 112,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Powered by",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "219:169",
+        "name": "CreativeDesign",
+        "type": "TEXT",
+        "x": 96,
+        "y": 711,
+        "w": 149,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "CreativeDesign ",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "219:168",
+        "name": "spd logo 2 FIN 2",
+        "type": "RECTANGLE",
+        "x": 61,
+        "y": 301,
+        "w": 239,
+        "h": 199,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "28e26b8c5fbcbe5faf40341dc1376af31d85364e",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "219:170",
+        "name": "CreativeDesign LOGO CIRCLE 1",
+        "type": "RECTANGLE",
+        "x": 245,
+        "y": 709,
+        "w": 32,
+        "h": 32,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "42939bb5127fae2c3909f398096f1ba29280ebd8",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "227:155",
+        "name": "1726603106630 1",
+        "type": "RECTANGLE",
+        "x": -123,
+        "y": 0,
+        "w": 800,
+        "h": 800,
+        "opacity": 0.57,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "919265c8f6f6441c05ce11e72fe8b99ad5a4f3bf",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

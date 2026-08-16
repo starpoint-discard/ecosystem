@@ -1,0 +1,166 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_18",
+  "name": "Comfirm payment",
+  "id": "347:482",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "347:482",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "347:504",
+        "name": "cake decoration with art (1) 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 363,
+        "h": 800,
+        "opacity": 0.1,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "2c6d027064fc6af1216c25e942d86fd5026d72f6",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "347:483",
+        "name": "Rectangle 28",
+        "type": "RECTANGLE",
+        "x": 31,
+        "y": 673,
+        "w": 135,
+        "h": 49,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 14
+      },
+      {
+        "id": "347:506",
+        "name": "Rectangle 29",
+        "type": "RECTANGLE",
+        "x": 194,
+        "y": 673,
+        "w": 135,
+        "h": 49,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 14
+      },
+      {
+        "id": "347:484",
+        "name": "Home",
+        "type": "TEXT",
+        "x": 78,
+        "y": 689,
+        "w": 41,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Home",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:507",
+        "name": "View receipt",
+        "type": "TEXT",
+        "x": 218,
+        "y": 689,
+        "w": 87,
+        "h": 17,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "View receipt",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 14,
+            "lineHeight": 16.94,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:485",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 31,
+        "y": 258,
+        "w": 298,
+        "h": 252,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

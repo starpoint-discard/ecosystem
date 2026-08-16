@@ -1,0 +1,1099 @@
+{
+  "app": "userapp",
+  "slug": "delete_pickup_2",
+  "name": "delete pickup",
+  "id": "248:516",
+  "width": 360,
+  "height": 902,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "248:516",
+    "name": "delete pickup",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 902,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "248:517",
+        "name": "Group 8",
+        "type": "GROUP",
+        "x": 42,
+        "y": 330,
+        "w": 280,
+        "h": 342,
+        "strokeWeight": 1,
+        "radius": 25,
+        "children": [
+          {
+            "id": "248:518",
+            "name": "Rectangle 12",
+            "type": "RECTANGLE",
+            "x": 42,
+            "y": 330,
+            "w": 280,
+            "h": 342,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 25
+          },
+          {
+            "id": "248:519",
+            "name": "Total Charge:",
+            "type": "TEXT",
+            "x": 61,
+            "y": 578,
+            "w": 158,
+            "h": 29,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Total Charge:",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:520",
+            "name": "GHc50.50",
+            "type": "TEXT",
+            "x": 61,
+            "y": 605,
+            "w": 164,
+            "h": 39,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "GHc50.50",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 32,
+                "lineHeight": 38.73,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:521",
+            "name": "Pickup Location:",
+            "type": "TEXT",
+            "x": 61,
+            "y": 375,
+            "w": 117,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Pickup Location:",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:522",
+            "name": "Waste Type:",
+            "type": "TEXT",
+            "x": 61,
+            "y": 438,
+            "w": 88,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Waste Type:",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:523",
+            "name": "Domestic waste",
+            "type": "TEXT",
+            "x": 61,
+            "y": 457,
+            "w": 125,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Domestic waste",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:524",
+            "name": "07:00am - 26/09/2024",
+            "type": "TEXT",
+            "x": 61,
+            "y": 502,
+            "w": 179,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "07:00am - 26/09/2024",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:525",
+            "name": "No",
+            "type": "TEXT",
+            "x": 178,
+            "y": 531,
+            "w": 22,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "No",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:526",
+            "name": "Scheduled Pickup Time and Date:",
+            "type": "TEXT",
+            "x": 61,
+            "y": 483,
+            "w": 239,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Scheduled Pickup Time and Date:",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:527",
+            "name": "Pick and wash:",
+            "type": "TEXT",
+            "x": 61,
+            "y": 532,
+            "w": 111,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Pick  and wash:",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:528",
+            "name": "Dansoman, control",
+            "type": "TEXT",
+            "x": 61,
+            "y": 400,
+            "w": 146,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Dansoman, control",
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:529",
+            "name": "Line 3",
+            "type": "LINE",
+            "x": 64,
+            "y": 426,
+            "w": 238,
+            "h": 0,
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "248:530",
+            "name": "Line 4",
+            "type": "LINE",
+            "x": 63,
+            "y": 479,
+            "w": 238,
+            "h": 0,
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "248:531",
+            "name": "Line 5",
+            "type": "LINE",
+            "x": 63,
+            "y": 525,
+            "w": 238,
+            "h": 0,
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "248:532",
+            "name": "Line 6",
+            "type": "LINE",
+            "x": 61,
+            "y": 557,
+            "w": 238,
+            "h": 0,
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1
+          }
+        ]
+      },
+      {
+        "id": "248:533",
+        "name": "Rectangle 14",
+        "type": "RECTANGLE",
+        "x": 40,
+        "y": 735,
+        "w": 129,
+        "h": 38,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 11
+      },
+      {
+        "id": "248:534",
+        "name": "Rectangle 15",
+        "type": "RECTANGLE",
+        "x": 191,
+        "y": 735,
+        "w": 129,
+        "h": 38,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 11
+      },
+      {
+        "id": "248:535",
+        "name": "Edit",
+        "type": "TEXT",
+        "x": 79,
+        "y": 739,
+        "w": 48,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Edit",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:536",
+        "name": "Delete",
+        "type": "TEXT",
+        "x": 217,
+        "y": 739,
+        "w": 79,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Delete",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:537",
+        "name": "Pickup Status",
+        "type": "TEXT",
+        "x": 117,
+        "y": 158,
+        "w": 134,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup Status",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:538",
+        "name": "Manage pickup Request",
+        "type": "TEXT",
+        "x": 79,
+        "y": 69,
+        "w": 245,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Manage pickup  Request ",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:539",
+        "name": "check_circle_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 57,
+        "y": 205,
+        "w": 32,
+        "h": 32,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "248:540",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 59.67,
+            "y": 207.67,
+            "w": 26.67,
+            "h": 26.67,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "248:541",
+        "name": "check_circle_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 163,
+        "y": 205,
+        "w": 32,
+        "h": 32,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "248:542",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 165.67,
+            "y": 207.67,
+            "w": 26.67,
+            "h": 26.67,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "248:543",
+        "name": "Ellipse 8",
+        "type": "ELLIPSE",
+        "x": 272,
+        "y": 199.8,
+        "w": 26,
+        "h": 24.98,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff00"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 3
+      },
+      {
+        "id": "248:544",
+        "name": "Request Complete",
+        "type": "TEXT",
+        "x": 32,
+        "y": 245,
+        "w": 93,
+        "h": 12,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Request Complete",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 10,
+            "lineHeight": 12.1,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:545",
+        "name": "Awaiting pickup",
+        "type": "TEXT",
+        "x": 144,
+        "y": 245,
+        "w": 82,
+        "h": 12,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Awaiting pickup",
+          "font": {
+            "family": "Inter",
+            "weight": 900,
+            "size": 10,
+            "lineHeight": 12.1,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "248:546",
+        "name": "Line 7",
+        "type": "LINE",
+        "x": 84,
+        "y": 213.25,
+        "w": 82,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2
+      },
+      {
+        "id": "248:547",
+        "name": "Line 8",
+        "type": "LINE",
+        "x": 191,
+        "y": 213.25,
+        "w": 82,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2
+      },
+      {
+        "id": "248:548",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 40,
+        "y": 63,
+        "w": 33,
+        "h": 33,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "248:549",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 41.13,
+            "y": 66.45,
+            "w": 14.37,
+            "h": 26.07,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "248:550",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 902,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#5f6368"
+          }
+        ],
+        "strokeWeight": 1,
+        "effects": [
+          {
+            "type": "BACKGROUND_BLUR",
+            "radius": 6.4
+          }
+        ]
+      },
+      {
+        "id": "248:551",
+        "name": "Group 29",
+        "type": "GROUP",
+        "x": 37,
+        "y": 295,
+        "w": 290,
+        "h": 238,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "248:552",
+            "name": "Rectangle 25",
+            "type": "RECTANGLE",
+            "x": 37,
+            "y": 295,
+            "w": 290,
+            "h": 238,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 35,
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "color": "#00000099",
+                "offset": [
+                  3,
+                  4
+                ],
+                "radius": 7,
+                "spread": 1
+              }
+            ]
+          },
+          {
+            "id": "248:553",
+            "name": "Are you SURE you want to CANCEL waste pickup request",
+            "type": "TEXT",
+            "x": 79,
+            "y": 378,
+            "w": 202,
+            "h": 57,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Are you SURE you want  to\nCANCEL\nwaste pickup request ",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 16,
+                "lineHeight": 19.36,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "248:554",
+            "name": "Group 27",
+            "type": "GROUP",
+            "x": 87,
+            "y": 457,
+            "w": 79,
+            "h": 25,
+            "strokeWeight": 1,
+            "radius": 6,
+            "children": [
+              {
+                "id": "248:555",
+                "name": "Rectangle 26",
+                "type": "RECTANGLE",
+                "x": 87,
+                "y": 457,
+                "w": 79,
+                "h": 25,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 6
+              },
+              {
+                "id": "248:556",
+                "name": "No",
+                "type": "TEXT",
+                "x": 116,
+                "y": 460,
+                "w": 21,
+                "h": 18,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "No",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 800,
+                    "size": 15,
+                    "lineHeight": 18.15,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "248:557",
+            "name": "Group 28",
+            "type": "GROUP",
+            "x": 195,
+            "y": 457,
+            "w": 79,
+            "h": 25,
+            "strokeWeight": 1,
+            "radius": 6,
+            "children": [
+              {
+                "id": "248:558",
+                "name": "Rectangle 26",
+                "type": "RECTANGLE",
+                "x": 195,
+                "y": 457,
+                "w": 79,
+                "h": 25,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#111111"
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 6
+              },
+              {
+                "id": "248:559",
+                "name": "Yes",
+                "type": "TEXT",
+                "x": 222,
+                "y": 460,
+                "w": 27,
+                "h": 18,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Yes",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 800,
+                    "size": 15,
+                    "lineHeight": 18.15,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "248:560",
+        "name": "Group 15",
+        "type": "GROUP",
+        "x": 1,
+        "y": 747,
+        "w": 360,
+        "h": 53,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "248:561",
+            "name": "Rectangle 10",
+            "type": "RECTANGLE",
+            "x": 1,
+            "y": 747,
+            "w": 360,
+            "h": 53,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "248:562",
+            "name": "home_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 40,
+            "y": 758,
+            "w": 25,
+            "h": 26,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff00"
+              }
+            ],
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "248:563",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 44.17,
+                "y": 761.79,
+                "w": 16.67,
+                "h": 18.96,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "248:564",
+            "name": "settings_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 297,
+            "y": 758,
+            "w": 25,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "248:565",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 299.58,
+                "y": 760.17,
+                "w": 19.83,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "248:566",
+            "name": "notifications_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 168,
+            "y": 758,
+            "w": 26,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "248:567",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 172.33,
+                "y": 760.17,
+                "w": 17.33,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

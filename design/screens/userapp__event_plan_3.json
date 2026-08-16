@@ -1,0 +1,392 @@
+{
+  "app": "userapp",
+  "slug": "event_plan_3",
+  "name": "Event plan",
+  "id": "444:375",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "444:375",
+    "name": "Event plan",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "444:376",
+        "name": "Event Plan",
+        "type": "TEXT",
+        "x": 61,
+        "y": 60,
+        "w": 103,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Event Plan",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:391",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 29,
+        "y": 64,
+        "w": 8.27,
+        "h": 15.01,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "444:405",
+        "name": "Rectangle 50",
+        "type": "RECTANGLE",
+        "x": 43,
+        "y": 232,
+        "w": 275,
+        "h": 325,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 24,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#a2a2a233",
+            "offset": [
+              2,
+              4
+            ],
+            "radius": 8.8,
+            "spread": 8
+          }
+        ]
+      },
+      {
+        "id": "444:406",
+        "name": "Event type: Wedding",
+        "type": "TEXT",
+        "x": 60,
+        "y": 280,
+        "w": 161,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Event type: Wedding",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:410",
+        "name": "Contact Info: +233540000000",
+        "type": "TEXT",
+        "x": 60,
+        "y": 436,
+        "w": 241,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Contact Info: +233540000000",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:426",
+        "name": "Rectangle 30",
+        "type": "RECTANGLE",
+        "x": 43,
+        "y": 681,
+        "w": 275,
+        "h": 52,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 19
+      },
+      {
+        "id": "444:427",
+        "name": "Confirm",
+        "type": "TEXT",
+        "x": 122,
+        "y": 692,
+        "w": 116,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Confirm",
+          "font": {
+            "family": "Poppins",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 30,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:409",
+        "name": "PIckup Date:24-09-2024",
+        "type": "TEXT",
+        "x": 60,
+        "y": 397,
+        "w": 195,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "PIckup Date:24-09-2024",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:408",
+        "name": "Pickup time: 5:00pm",
+        "type": "TEXT",
+        "x": 60,
+        "y": 358,
+        "w": 160,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup time: 5:00pm",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:407",
+        "name": "Location: Ridge",
+        "type": "TEXT",
+        "x": 60,
+        "y": 319,
+        "w": 120,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Location: Ridge",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:411",
+        "name": "Line 18",
+        "type": "LINE",
+        "x": 59,
+        "y": 309,
+        "w": 210,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:412",
+        "name": "Line 19",
+        "type": "LINE",
+        "x": 59,
+        "y": 347,
+        "w": 210,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:413",
+        "name": "Line 20",
+        "type": "LINE",
+        "x": 59,
+        "y": 385,
+        "w": 210,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:414",
+        "name": "Line 21",
+        "type": "LINE",
+        "x": 59,
+        "y": 423,
+        "w": 210,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:416",
+        "name": "Please confirm details provided",
+        "type": "TEXT",
+        "x": 60,
+        "y": 185,
+        "w": 244,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Please confirm details provided",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.37,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_4",
+  "name": "Comfirm payment",
+  "id": "95:142",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "95:142",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "95:145",
+        "name": "Select a wallet to pay with",
+        "type": "TEXT",
+        "x": 41,
+        "y": 146,
+        "w": 149,
+        "h": 15,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Select a wallet to pay with",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "95:162",
+        "name": "spd logo 2 FIN 1",
+        "type": "RECTANGLE",
+        "x": 12,
+        "y": 397,
+        "w": 331,
+        "h": 175,
+        "opacity": 0.14,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "28e26b8c5fbcbe5faf40341dc1376af31d85364e",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "103:351",
+        "name": "Make payment",
+        "type": "TEXT",
+        "x": 41,
+        "y": 106,
+        "w": 139,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Make payment",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "103:352",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 59,
+        "w": 33,
+        "h": 33,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "103:353",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 39.13,
+            "y": 62.45,
+            "w": 14.37,
+            "h": 26.07,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "95:163",
+        "name": "Group 14",
+        "type": "GROUP",
+        "x": 0,
+        "y": 746,
+        "w": 360,
+        "h": 53,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "95:164",
+            "name": "Rectangle 10",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 746,
+            "w": 360,
+            "h": 53,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "95:165",
+            "name": "home_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 39,
+            "y": 757,
+            "w": 25,
+            "h": 26,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff00"
+              }
+            ],
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "95:166",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 43.17,
+                "y": 760.79,
+                "w": 16.67,
+                "h": 18.96,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "95:167",
+            "name": "settings_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 296,
+            "y": 757,
+            "w": 25,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "95:168",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 298.58,
+                "y": 759.17,
+                "w": 19.83,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "95:169",
+            "name": "notifications_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 167,
+            "y": 757,
+            "w": 26,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "95:170",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 171.33,
+                "y": 759.17,
+                "w": 17.33,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "103:227",
+        "name": "Group 34",
+        "type": "GROUP",
+        "x": 40,
+        "y": 178,
+        "w": 626,
+        "h": 140,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "101:189",
+            "name": "Group 30",
+            "type": "GROUP",
+            "x": 40,
+            "y": 178,
+            "w": 156,
+            "h": 140,
+            "strokeWeight": 1,
+            "radius": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "children": [
+              {
+                "id": "95:180",
+                "name": "Rectangle 27",
+                "type": "RECTANGLE",
+                "x": 40,
+                "y": 178,
+                "w": 148,
+                "h": 140,
+                "fills": [
+                  {
+                    "type": "gradient",
+                    "kind": "GRADIENT_LINEAR",
+                    "stops": [
+                      {
+                        "position": 0,
+                        "color": "#ffc300"
+                      },
+                      {
+                        "position": 1,
+                        "color": "#d2a100"
+                      }
+                    ]
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 16
+              },
+              {
+                "id": "98:182",
+                "name": "kwabena Nto",
+                "type": "TEXT",
+                "x": 58,
+                "y": 194,
+                "w": 96,
+                "h": 18,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "kwabena Nto",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 15,
+                    "lineHeight": 18.15,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "98:183",
+                "name": "+2335400000",
+                "type": "TEXT",
+                "x": 58,
+                "y": 216,
+                "w": 76,
+                "h": 13,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "+2335400000",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 11,
+                    "lineHeight": 13.31,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "101:184",
+                "name": "mtn 1",
+                "type": "RECTANGLE",
+                "x": 112,
+                "y": 258,
+                "w": 84,
+                "h": 60,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "c6bf74b5dc843b18efcfd8288b32b2a05d2d5bd9",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          },
+          {
+            "id": "101:208",
+            "name": "Group 31",
+            "type": "GROUP",
+            "x": 196,
+            "y": 178,
+            "w": 156,
+            "h": 140,
+            "strokeWeight": 1,
+            "radius": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "children": [
+              {
+                "id": "101:209",
+                "name": "Rectangle 27",
+                "type": "RECTANGLE",
+                "x": 196,
+                "y": 178,
+                "w": 148,
+                "h": 140,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 16
+              },
+              {
+                "id": "101:210",
+                "name": "kwabena Nto",
+                "type": "TEXT",
+                "x": 214,
+                "y": 194,
+                "w": 96,
+                "h": 18,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "kwabena Nto",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 15,
+                    "lineHeight": 18.15,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "101:211",
+                "name": "+2332600000",
+                "type": "TEXT",
+                "x": 214,
+                "y": 216,
+                "w": 76,
+                "h": 13,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "+2332600000",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 11,
+                    "lineHeight": 13.31,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "101:212",
+                "name": "mtn 1",
+                "type": "RECTANGLE",
+                "x": 268,
+                "y": 258,
+                "w": 84,
+                "h": 60,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "5bde3aae4ff078dea9dd2673b598be5709690c6f",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          },
+          {
+            "id": "101:213",
+            "name": "Group 32",
+            "type": "GROUP",
+            "x": 352,
+            "y": 178,
+            "w": 156,
+            "h": 140,
+            "strokeWeight": 1,
+            "radius": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "children": [
+              {
+                "id": "101:214",
+                "name": "Rectangle 27",
+                "type": "RECTANGLE",
+                "x": 352,
+                "y": 178,
+                "w": 148,
+                "h": 140,
+                "fills": [
+                  {
+                    "type": "gradient",
+                    "kind": "GRADIENT_LINEAR",
+                    "stops": [
+                      {
+                        "position": 0,
+                        "color": "#ff0000"
+                      },
+                      {
+                        "position": 1,
+                        "color": "#990000"
+                      }
+                    ]
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 16
+              },
+              {
+                "id": "101:215",
+                "name": "kwabena Nto",
+                "type": "TEXT",
+                "x": 370,
+                "y": 194,
+                "w": 96,
+                "h": 18,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "kwabena Nto",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 15,
+                    "lineHeight": 18.15,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "101:216",
+                "name": "+2332000000",
+                "type": "TEXT",
+                "x": 370,
+                "y": 216,
+                "w": 76,
+                "h": 13,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "+2332000000",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 11,
+                    "lineHeight": 13.31,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "101:217",
+                "name": "mtn 1",
+                "type": "RECTANGLE",
+                "x": 424,
+                "y": 258,
+                "w": 84,
+                "h": 60,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "6f169c8be260d731dd48488089e179d162bf9a8c",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          },
+          {
+            "id": "103:218",
+            "name": "Group 33",
+            "type": "GROUP",
+            "x": 518,
+            "y": 178,
+            "w": 148,
+            "h": 140,
+            "strokeWeight": 1,
+            "radius": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "children": [
+              {
+                "id": "103:219",
+                "name": "Rectangle 27",
+                "type": "RECTANGLE",
+                "x": 518,
+                "y": 178,
+                "w": 148,
+                "h": 140,
+                "fills": [
+                  {
+                    "type": "gradient",
+                    "kind": "GRADIENT_LINEAR",
+                    "stops": [
+                      {
+                        "position": 0,
+                        "color": "#ffffff"
+                      },
+                      {
+                        "position": 1,
+                        "color": "#2121216e"
+                      }
+                    ]
+                  }
+                ],
+                "strokeWeight": 1,
+                "radius": 16
+              },
+              {
+                "id": "103:221",
+                "name": "Add a new mobile money wallet",
+                "type": "TEXT",
+                "x": 536,
+                "y": 245,
+                "w": 110,
+                "h": 26,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#111111"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Add a new\nmobile money wallet",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 11,
+                    "lineHeight": 13.31,
+                    "letterSpacing": 0,
+                    "align": "CENTER",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "103:225",
+                "name": "add_circle_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+                "type": "FRAME",
+                "x": 580,
+                "y": 205,
+                "w": 24,
+                "h": 24,
+                "strokeWeight": 1,
+                "clip": true,
+                "children": [
+                  {
+                    "id": "103:226",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "x": 582,
+                    "y": 207,
+                    "w": 20,
+                    "h": 20,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#212121"
+                      }
+                    ],
+                    "strokeWeight": 0.02500000037252903
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "103:269",
+        "name": "Group 35",
+        "type": "GROUP",
+        "x": 35,
+        "y": 652,
+        "w": 290,
+        "h": 58,
+        "strokeWeight": 1,
+        "radius": 14,
+        "children": [
+          {
+            "id": "103:228",
+            "name": "Rectangle 28",
+            "type": "RECTANGLE",
+            "x": 35,
+            "y": 652,
+            "w": 290,
+            "h": 58,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 14
+          },
+          {
+            "id": "103:229",
+            "name": "Confirm",
+            "type": "TEXT",
+            "x": 134,
+            "y": 666,
+            "w": 92,
+            "h": 29,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#00000069"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Confirm",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

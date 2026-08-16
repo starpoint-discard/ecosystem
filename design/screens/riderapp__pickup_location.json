@@ -1,0 +1,197 @@
+{
+  "app": "riderapp",
+  "slug": "pickup_location",
+  "name": "Pickup Location",
+  "id": "729:18",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "729:18",
+    "name": "Pickup Location",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "729:19",
+        "name": "Pickup location",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 130,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup location",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "729:20",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "729:21",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "729:22",
+        "name": "Rectangle 23",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 144,
+        "w": 267,
+        "h": 343,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 40
+      },
+      {
+        "id": "729:23",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 582,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "729:24",
+        "name": "Rectangle 25",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 653,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "729:25",
+        "name": "Show pickup locatiton",
+        "type": "TEXT",
+        "x": 84,
+        "y": 598,
+        "w": 191,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Show pickup locatiton",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "729:26",
+        "name": "Complete Request",
+        "type": "TEXT",
+        "x": 101,
+        "y": 669,
+        "w": 159,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Complete Request",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_20",
+  "name": "Comfirm payment",
+  "id": "353:320",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "353:320",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "353:322",
+        "name": "Rectangle 28",
+        "type": "RECTANGLE",
+        "x": 48,
+        "y": 664,
+        "w": 264,
+        "h": 49,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 14
+      },
+      {
+        "id": "353:324",
+        "name": "Home",
+        "type": "TEXT",
+        "x": 150,
+        "y": 679,
+        "w": 58,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Home",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

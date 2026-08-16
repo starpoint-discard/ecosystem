@@ -1,0 +1,240 @@
+{
+  "app": "riderapp",
+  "slug": "rif_2",
+  "name": "RIF",
+  "id": "892:307",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "892:307",
+    "name": "RIF",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "892:308",
+        "name": "Report an Issue Form",
+        "type": "TEXT",
+        "x": 66,
+        "y": 66,
+        "w": 207,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Report an Issue Form",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "892:309",
+        "name": "Please use this form to report any issues you are experiencing",
+        "type": "TEXT",
+        "x": 31,
+        "y": 127,
+        "w": 300,
+        "h": 36,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Please use this form to report any issues\nyou are experiencing",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 15,
+            "lineHeight": 18.15,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "892:310",
+        "name": "Please describe the issue you are experiencing:",
+        "type": "TEXT",
+        "x": 31,
+        "y": 410,
+        "w": 299,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Please describe the issue you are experiencing:",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "892:311",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 31,
+        "y": 66,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "892:312",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 31.65,
+            "y": 67.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "892:313",
+        "name": "Rectangle 53",
+        "type": "RECTANGLE",
+        "x": 31,
+        "y": 436,
+        "w": 297,
+        "h": 189,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#7b7b75"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#d9d9d9"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 10
+      },
+      {
+        "id": "892:314",
+        "name": "Rectangle 54",
+        "type": "RECTANGLE",
+        "x": 31,
+        "y": 674,
+        "w": 297,
+        "h": 41,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 10
+      },
+      {
+        "id": "892:315",
+        "name": "Send",
+        "type": "TEXT",
+        "x": 154,
+        "y": 683,
+        "w": 51,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Send",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "904:324",
+        "name": "Rectangle 55",
+        "type": "RECTANGLE",
+        "x": 32,
+        "y": 205,
+        "w": 280,
+        "h": 157,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "5c13ec0e1b2165da0fe04b6cfe9cdcb8986a21a5",
+            "scaleMode": "FIT"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

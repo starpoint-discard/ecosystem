@@ -1,0 +1,488 @@
+{
+  "app": "userapp",
+  "slug": "comfirm_payment_15",
+  "name": "Comfirm payment",
+  "id": "316:537",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "316:537",
+    "name": "Comfirm payment",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "316:538",
+        "name": "Select network",
+        "type": "TEXT",
+        "x": 50,
+        "y": 190,
+        "w": 114,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Select network",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "316:539",
+        "name": "Mobile number",
+        "type": "TEXT",
+        "x": 50,
+        "y": 288,
+        "w": 113,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Mobile number",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "316:540",
+        "name": "Add New mobile money wallet",
+        "type": "TEXT",
+        "x": 41,
+        "y": 106,
+        "w": 287,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Add New mobile money wallet",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "316:541",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 59,
+        "w": 33,
+        "h": 33,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "316:542",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 39.13,
+            "y": 62.45,
+            "w": 14.37,
+            "h": 26.07,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "316:543",
+        "name": "Group 14",
+        "type": "GROUP",
+        "x": 0,
+        "y": 746,
+        "w": 360,
+        "h": 53,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "316:544",
+            "name": "Rectangle 10",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 746,
+            "w": 360,
+            "h": 53,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "316:545",
+            "name": "home_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 39,
+            "y": 757,
+            "w": 25,
+            "h": 26,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff00"
+              }
+            ],
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "316:546",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 43.17,
+                "y": 760.79,
+                "w": 16.67,
+                "h": 18.96,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "316:547",
+            "name": "settings_24dp_FFFF_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 296,
+            "y": 757,
+            "w": 25,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "316:548",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 298.58,
+                "y": 759.17,
+                "w": 19.83,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          },
+          {
+            "id": "316:549",
+            "name": "notifications_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 167,
+            "y": 757,
+            "w": 26,
+            "h": 26,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "316:550",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 171.33,
+                "y": 759.17,
+                "w": 17.33,
+                "h": 21.67,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "316:551",
+        "name": "Group 35",
+        "type": "GROUP",
+        "x": 35,
+        "y": 652,
+        "w": 290,
+        "h": 58,
+        "strokeWeight": 1,
+        "radius": 14,
+        "children": [
+          {
+            "id": "316:552",
+            "name": "Rectangle 28",
+            "type": "RECTANGLE",
+            "x": 35,
+            "y": 652,
+            "w": 290,
+            "h": 58,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 14
+          },
+          {
+            "id": "316:553",
+            "name": "Add",
+            "type": "TEXT",
+            "x": 156,
+            "y": 666,
+            "w": 48,
+            "h": 29,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#000000"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Add",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "316:554",
+        "name": "Rectangle 33",
+        "type": "RECTANGLE",
+        "x": 39,
+        "y": 215,
+        "w": 282,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#6f6f6f"
+          }
+        ],
+        "strokeWeight": 3,
+        "radius": 12
+      },
+      {
+        "id": "316:555",
+        "name": "mtn 1",
+        "type": "RECTANGLE",
+        "x": 64,
+        "y": 222,
+        "w": 54,
+        "h": 39,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "6f169c8be260d731dd48488089e179d162bf9a8c",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "316:556",
+        "name": "telecel",
+        "type": "TEXT",
+        "x": 118,
+        "y": 233,
+        "w": 53,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "telecel",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "316:557",
+        "name": "Rectangle 34",
+        "type": "RECTANGLE",
+        "x": 39,
+        "y": 314,
+        "w": 282,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#212121"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#6f6f6f"
+          }
+        ],
+        "strokeWeight": 3,
+        "radius": 12
+      },
+      {
+        "id": "316:558",
+        "name": "arrow_drop_down_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 270,
+        "y": 222,
+        "w": 40,
+        "h": 40,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "316:559",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 282.83,
+            "y": 238.67,
+            "w": 14.33,
+            "h": 7.83,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "316:560",
+        "name": "+2332000000",
+        "type": "TEXT",
+        "x": 64,
+        "y": 330,
+        "w": 144,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "+2332000000",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

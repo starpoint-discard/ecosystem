@@ -1,0 +1,242 @@
+{
+  "app": "riderapp",
+  "slug": "pending_pickups",
+  "name": "Pending Pickups",
+  "id": "828:841",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "828:841",
+    "name": "Pending Pickups",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "828:842",
+        "name": "Pending Pickups",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 141,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pending Pickups",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:843",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "828:844",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "828:845",
+        "name": "Group 43",
+        "type": "GROUP",
+        "x": 29,
+        "y": 103,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": 11,
+        "children": [
+          {
+            "id": "828:846",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 103,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          }
+        ]
+      },
+      {
+        "id": "828:849",
+        "name": "Dansoman, Loso Park",
+        "type": "TEXT",
+        "x": 66,
+        "y": 136,
+        "w": 167,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Dansoman, Loso Park",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:850",
+        "name": "26/09/2024",
+        "type": "TEXT",
+        "x": 66,
+        "y": 155,
+        "w": 77,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#7b7b75"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "26/09/2024",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:851",
+        "name": "Domestic waste",
+        "type": "TEXT",
+        "x": 66,
+        "y": 116,
+        "w": 128,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Domestic waste",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "828:852",
+        "name": "Domestic waste",
+        "type": "TEXT",
+        "x": 66,
+        "y": 206,
+        "w": 128,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Domestic waste",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

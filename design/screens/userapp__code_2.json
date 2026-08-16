@@ -1,0 +1,282 @@
+{
+  "app": "userapp",
+  "slug": "code_2",
+  "name": "code 2",
+  "id": "168:272",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "168:272",
+    "name": "code 2",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "168:273",
+        "name": "Sign in button",
+        "type": "FRAME",
+        "x": 38,
+        "y": 663,
+        "w": 284,
+        "h": 54,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "168:274",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 663,
+            "w": 284,
+            "h": 54,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 15
+          },
+          {
+            "id": "168:275",
+            "name": "Continue",
+            "type": "TEXT",
+            "x": 128,
+            "y": 676,
+            "w": 138,
+            "h": 21,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Continue",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "168:276",
+        "name": "Text box and place holder",
+        "type": "FRAME",
+        "x": 38,
+        "y": 216,
+        "w": 284,
+        "h": 93,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "168:277",
+            "name": "Rectangle 2",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 247,
+            "w": 284,
+            "h": 62,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#212121"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 3,
+            "radius": 15
+          },
+          {
+            "id": "168:279",
+            "name": "2580",
+            "type": "TEXT",
+            "x": 77,
+            "y": 263,
+            "w": 63,
+            "h": 29,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#fffdfd"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "2580",
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "168:280",
+        "name": "We sent a code via SMS to +233547499601. Enter it below:",
+        "type": "TEXT",
+        "x": 48,
+        "y": 171,
+        "w": 256,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "168:281",
+        "name": "Resend code in 49 seconds",
+        "type": "TEXT",
+        "x": 48,
+        "y": 320,
+        "w": 172,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Resend code in 49 seconds",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "168:282",
+        "name": "Confirmation Phone Number",
+        "type": "TEXT",
+        "x": 48,
+        "y": 107,
+        "w": 235,
+        "h": 58,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Confirmation Phone\nNumber ",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "168:283",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 73,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "168:284",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 38.65,
+            "y": 74.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "app": "riderapp",
+  "slug": "complete_request",
+  "name": "Complete Request",
+  "id": "731:153",
+  "width": 159,
+  "height": 22,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#000000"
+    }
+  ],
+  "tree": {
+    "id": "731:153",
+    "name": "Complete Request",
+    "type": "TEXT",
+    "x": 0,
+    "y": 0,
+    "w": 159,
+    "h": 22,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      }
+    ],
+    "strokeWeight": 1,
+    "text": {
+      "characters": "Complete Request",
+      "font": {
+        "family": "Inter",
+        "weight": 500,
+        "size": 18,
+        "lineHeight": 21.78,
+        "letterSpacing": 0,
+        "align": "LEFT",
+        "valign": "TOP"
+      }
+    }
+  }
+}

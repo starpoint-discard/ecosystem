@@ -1,0 +1,142 @@
+/* GENERATED FILE - do not edit.
+Source: design/tokens.json (produced by tools/figma-sync).
+Run "npm run all" in tools/figma-sync to regenerate. */
+/* Figma file "StarPointDiscard App" version 2317398662228350098. */
+
+:root {
+  --spd-color-background: #111111;
+  --spd-color-surface: #3d3d3d;
+  --spd-color-text-primary: #ffffff;
+  --spd-color-text-secondary: #d9d9d9;
+  --spd-color-text-tertiary: #aeaaaa;
+  --spd-color-border: #ffffff;
+  --spd-color-divider: #ffffff1f;
+  --spd-color-category-household: #d5e7f7;
+  --spd-color-category-bulky: #f0d5f7;
+  --spd-color-category-industrial: #f7f6d5;
+  --spd-color-category-agricultural: #d5f7d5;
+  --spd-color-success: #4ade80;
+  --spd-color-warning: #fbbf24;
+  --spd-color-danger: #f87171;
+  --spd-color-info: #60a5fa;
+
+  --spd-palette-white: #ffffff;
+  --spd-palette-neutral850: #212121;
+  --spd-palette-neutral750: #3d3d3d;
+  --spd-palette-neutral150: #d9d9d9;
+  --spd-palette-neutral950: #111111;
+  --spd-palette-neutral350: #aeaaaa;
+  --spd-palette-black: #000000;
+  --spd-palette-neutral550: #7b7b75;
+  --spd-palette-white-2: #ffffff00;
+  --spd-palette-neutral600: #5f6368;
+  --spd-palette-neutral800: #312f2f;
+  --spd-palette-neutral550-2: #6f6f6f;
+  --spd-palette-red0: #fffdfd;
+  --spd-palette-neutral700: #4a4a4a;
+  --spd-palette-neutral800-2: #34323278;
+  --spd-palette-white-3: #ffffff66;
+  --spd-palette-black-2: #00000069;
+  --spd-palette-black-3: #00000073;
+  --spd-palette-neutral200: #cccccc;
+  --spd-palette-neutral550-3: #6e6e6e;
+  --spd-palette-red950: #100b0b;
+  --spd-palette-neutral900: #1d1919;
+  --spd-palette-red800: #332727;
+  --spd-palette-neutral150-2: #d9d9d900;
+
+  --spd-space-4: 4px;
+  --spd-space-8: 8px;
+  --spd-space-12: 12px;
+  --spd-space-16: 16px;
+  --spd-space-20: 20px;
+  --spd-space-24: 24px;
+  --spd-space-32: 32px;
+  --spd-space-40: 40px;
+  --spd-space-48: 48px;
+  --spd-space-64: 64px;
+
+  --spd-radius-9: 9px;
+  --spd-radius-10: 10px;
+  --spd-radius-11: 11px;
+  --spd-radius-12: 12px;
+  --spd-radius-13: 13px;
+  --spd-radius-14: 14px;
+  --spd-radius-15: 15px;
+  --spd-radius-20: 20px;
+
+  --spd-shadow-1: 0px 4px 6px 1px #00000033;
+  --spd-shadow-2: -4px 5px 6px 1px #00000040;
+  --spd-shadow-3: -1px 3px 12px 4px #111111b2;
+  --spd-shadow-4: 0px 2px 4px 2px #242424b2;
+
+  --spd-font-display-family: 'Inter', system-ui, sans-serif;
+  --spd-font-display-size: 36px;
+  --spd-font-display-weight: 900;
+  --spd-font-display-line-height: 1.222;
+  --spd-font-headline-large-family: 'Inter', system-ui, sans-serif;
+  --spd-font-headline-large-size: 24px;
+  --spd-font-headline-large-weight: 700;
+  --spd-font-headline-large-line-height: 1.208;
+  --spd-font-headline-medium-family: 'Inter', system-ui, sans-serif;
+  --spd-font-headline-medium-size: 20px;
+  --spd-font-headline-medium-weight: 700;
+  --spd-font-headline-medium-line-height: 1.200;
+  --spd-font-headline-small-family: 'Inter', system-ui, sans-serif;
+  --spd-font-headline-small-size: 20px;
+  --spd-font-headline-small-weight: 600;
+  --spd-font-headline-small-line-height: 1.200;
+  --spd-font-title-large-family: 'Inter', system-ui, sans-serif;
+  --spd-font-title-large-size: 20px;
+  --spd-font-title-large-weight: 400;
+  --spd-font-title-large-line-height: 1.200;
+  --spd-font-title-medium-family: 'Inter', system-ui, sans-serif;
+  --spd-font-title-medium-size: 16px;
+  --spd-font-title-medium-weight: 800;
+  --spd-font-title-medium-line-height: 1.188;
+  --spd-font-title-small-family: 'Inter', system-ui, sans-serif;
+  --spd-font-title-small-size: 16px;
+  --spd-font-title-small-weight: 600;
+  --spd-font-title-small-line-height: 1.188;
+  --spd-font-body-large-family: 'Inter', system-ui, sans-serif;
+  --spd-font-body-large-size: 16px;
+  --spd-font-body-large-weight: 400;
+  --spd-font-body-large-line-height: 1.188;
+  --spd-font-body-medium-family: 'Inter', system-ui, sans-serif;
+  --spd-font-body-medium-size: 15px;
+  --spd-font-body-medium-weight: 600;
+  --spd-font-body-medium-line-height: 1.200;
+  --spd-font-body-small-family: 'Inter', system-ui, sans-serif;
+  --spd-font-body-small-size: 15px;
+  --spd-font-body-small-weight: 400;
+  --spd-font-body-small-line-height: 1.200;
+  --spd-font-label-large-family: 'Poppins', system-ui, sans-serif;
+  --spd-font-label-large-size: 14px;
+  --spd-font-label-large-weight: 700;
+  --spd-font-label-large-line-height: 1.500;
+  --spd-font-label-medium-family: 'Inter', system-ui, sans-serif;
+  --spd-font-label-medium-size: 13px;
+  --spd-font-label-medium-weight: 600;
+  --spd-font-label-medium-line-height: 1.231;
+  --spd-font-label-small-family: 'Inter', system-ui, sans-serif;
+  --spd-font-label-small-size: 12px;
+  --spd-font-label-small-weight: 500;
+  --spd-font-label-small-line-height: 1.250;
+}
+
+/* The Figma design is dark themed, so the tokens above are the dark theme and it is
+   the default. Light is the opt-in alternate and reuses every token name, so no
+   component ever has to branch on the active theme. */
+:root[data-theme='light'] {
+  --spd-color-background: #ffffff;
+  --spd-color-surface: #f4f4f5;
+  --spd-color-text-primary: #111111;
+  --spd-color-text-secondary: #3d3d3d;
+  --spd-color-text-tertiary: #6f6f6f;
+  --spd-color-border: #d9d9d9;
+  --spd-color-divider: #0000001f;
+  --spd-color-success: #15803d;
+  --spd-color-warning: #b45309;
+  --spd-color-danger: #b91c1c;
+  --spd-color-info: #1d4ed8;
+}

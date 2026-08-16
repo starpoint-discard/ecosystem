@@ -1,0 +1,165 @@
+{
+  "app": "userapp",
+  "slug": "event_plan_5",
+  "name": "Event plan",
+  "id": "444:431",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "444:431",
+    "name": "Event plan",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "444:448",
+        "name": "spd logo PATTERN 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 1,
+        "w": 360,
+        "h": 799,
+        "opacity": 0.5,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "9d297c3c44beda2cf2b4bc5a5438f5d78e11e2c8",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:432",
+        "name": "Event Plan",
+        "type": "TEXT",
+        "x": 61,
+        "y": 60,
+        "w": 103,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Event Plan",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "444:433",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 29,
+        "y": 64,
+        "w": 8.27,
+        "h": 15.01,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "444:434",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 49,
+        "y": 229,
+        "w": 267,
+        "h": 257,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:443",
+        "name": "Rectangle 30",
+        "type": "RECTANGLE",
+        "x": 49,
+        "y": 672,
+        "w": 267,
+        "h": 52,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 19
+      },
+      {
+        "id": "444:444",
+        "name": "Home",
+        "type": "TEXT",
+        "x": 126,
+        "y": 683,
+        "w": 112,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Home",
+          "font": {
+            "family": "Poppins",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 30,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

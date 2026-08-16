@@ -1,0 +1,31 @@
+{
+  "app": "riderapp",
+  "slug": "rectangle_23",
+  "name": "Rectangle 23",
+  "id": "705:255",
+  "width": 267,
+  "height": 343,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#ffffff"
+    }
+  ],
+  "tree": {
+    "id": "705:255",
+    "name": "Rectangle 23",
+    "type": "RECTANGLE",
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 343,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#ffffff"
+      }
+    ],
+    "strokeWeight": 1,
+    "radius": 40
+  }
+}

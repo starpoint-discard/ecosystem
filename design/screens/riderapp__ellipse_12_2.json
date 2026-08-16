@@ -1,0 +1,30 @@
+{
+  "app": "riderapp",
+  "slug": "ellipse_12_2",
+  "name": "Ellipse 12",
+  "id": "740:160",
+  "width": 36,
+  "height": 36,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#d9d9d9"
+    }
+  ],
+  "tree": {
+    "id": "740:160",
+    "name": "Ellipse 12",
+    "type": "ELLIPSE",
+    "x": 0,
+    "y": 0,
+    "w": 36,
+    "h": 36,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#d9d9d9"
+      }
+    ],
+    "strokeWeight": 1
+  }
+}

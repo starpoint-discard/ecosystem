@@ -1,0 +1,315 @@
+{
+  "app": "riderapp",
+  "slug": "performance",
+  "name": "performance",
+  "id": "985:132",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "985:132",
+    "name": "performance",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "985:133",
+        "name": "Rider Performance",
+        "type": "TEXT",
+        "x": 66,
+        "y": 66,
+        "w": 142,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Rider Performance",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "985:136",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 31,
+        "y": 66,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "985:137",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 31.65,
+            "y": 67.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "985:147",
+        "name": "Component 1",
+        "type": "COMPONENT",
+        "x": 49,
+        "y": 297,
+        "w": 265,
+        "h": 136,
+        "strokeWeight": 1,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#00000080",
+            "offset": [
+              4,
+              6
+            ],
+            "radius": 15.3,
+            "spread": 32
+          }
+        ],
+        "children": [
+          {
+            "id": "985:143",
+            "name": "Rectangle 59",
+            "type": "RECTANGLE",
+            "x": 49,
+            "y": 297,
+            "w": 265,
+            "h": 136,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffffd6"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 28
+          },
+          {
+            "id": "985:145",
+            "name": "GHc",
+            "type": "TEXT",
+            "x": 152,
+            "y": 371,
+            "w": 64,
+            "h": 36,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "GHc",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 30,
+                "lineHeight": 36.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "985:146",
+            "name": "1078",
+            "type": "TEXT",
+            "x": 220,
+            "y": 371,
+            "w": 74,
+            "h": 36,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "1078",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 30,
+                "lineHeight": 36.31,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "985:144",
+            "name": "Total Earnings",
+            "type": "TEXT",
+            "x": 67,
+            "y": 319,
+            "w": 171,
+            "h": 29,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Total Earnings ",
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "985:150",
+        "name": "Rectangle 60",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 511,
+        "w": 265,
+        "h": 167,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#e0e0e0"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 25,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#00000040",
+            "offset": [
+              0,
+              4
+            ],
+            "radius": 4
+          }
+        ]
+      },
+      {
+        "id": "987:72",
+        "name": "Rectangle 61",
+        "type": "RECTANGLE",
+        "x": 52,
+        "y": 466,
+        "w": 255,
+        "h": 254,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "b0666aeed6458d44528f48b62a4e2ff95d5be86e",
+            "scaleMode": "FIT"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 25
+      },
+      {
+        "id": "987:73",
+        "name": "Performance Graph view",
+        "type": "TEXT",
+        "x": 47,
+        "y": 475,
+        "w": 192,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Performance Graph view",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "988:74",
+        "name": "Rectangle 62",
+        "type": "RECTANGLE",
+        "x": 52,
+        "y": 125,
+        "w": 262,
+        "h": 135,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "b3a0216fce91ef1b29c44bd9f74519ac4e2bd294",
+            "scaleMode": "FIT"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

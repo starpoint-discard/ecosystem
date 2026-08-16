@@ -1,0 +1,552 @@
+{
+  "app": "userapp",
+  "slug": "profile_settings",
+  "name": "profile settings",
+  "id": "120:707",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "120:707",
+    "name": "profile settings",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "120:722",
+        "name": "Rectangle 30",
+        "type": "RECTANGLE",
+        "x": 54,
+        "y": 621,
+        "w": 253,
+        "h": 52,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 19
+      },
+      {
+        "id": "120:723",
+        "name": "Edit Profile",
+        "type": "TEXT",
+        "x": 127,
+        "y": 632,
+        "w": 106,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Edit Profile",
+          "font": {
+            "family": "Poppins",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 30,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "120:724",
+        "name": "Line 13",
+        "type": "LINE",
+        "x": 9,
+        "y": 260,
+        "w": 343,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "128:725",
+        "name": "Personal Information",
+        "type": "TEXT",
+        "x": 77,
+        "y": 60,
+        "w": 205,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Personal Information",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "128:726",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 45,
+        "y": 62,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "128:727",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 45.65,
+            "y": 63.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "140:105",
+        "name": "Group 41",
+        "type": "GROUP",
+        "x": 126,
+        "y": 122,
+        "w": 108,
+        "h": 108,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "140:104",
+            "name": "Mask group",
+            "type": "GROUP",
+            "x": 126,
+            "y": 122,
+            "w": 108,
+            "h": 108,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "120:721",
+                "name": "Ellipse 9",
+                "type": "ELLIPSE",
+                "x": 126,
+                "y": 122,
+                "w": 108,
+                "h": 108,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1
+              },
+              {
+                "id": "140:102",
+                "name": "IMG_0852 1",
+                "type": "RECTANGLE",
+                "x": 85,
+                "y": 109,
+                "w": 191,
+                "h": 339,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "99eb5026d7019173eb0f84742e02c844b2298ee9",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          },
+          {
+            "id": "128:729",
+            "name": "Ellipse 10",
+            "type": "ELLIPSE",
+            "x": 197,
+            "y": 193,
+            "w": 37,
+            "h": 37,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "128:730",
+            "name": "add_a_photo_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 205,
+            "y": 199,
+            "w": 24,
+            "h": 24,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "128:731",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 206,
+                "y": 200,
+                "w": 22,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "128:744",
+        "name": "Group 40",
+        "type": "GROUP",
+        "x": 38,
+        "y": 298,
+        "w": 283,
+        "h": 262,
+        "opacity": 0.5,
+        "strokeWeight": 1,
+        "radius": 13,
+        "children": [
+          {
+            "id": "128:735",
+            "name": "Group 37",
+            "type": "GROUP",
+            "x": 38,
+            "y": 298,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "128:732",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 323,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "128:733",
+                "name": "Username",
+                "type": "TEXT",
+                "x": 38,
+                "y": 298,
+                "w": 80,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Username",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "128:734",
+                "name": "Kwabena Nto",
+                "type": "TEXT",
+                "x": 68,
+                "y": 338,
+                "w": 101,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Kwabena Nto",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "128:736",
+            "name": "Group 38",
+            "type": "GROUP",
+            "x": 38,
+            "y": 398,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "128:737",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 423,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "128:738",
+                "name": "Email",
+                "type": "TEXT",
+                "x": 38,
+                "y": 398,
+                "w": 42,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Email",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "128:739",
+                "name": "kwabenanto11@gmail.com",
+                "type": "TEXT",
+                "x": 68,
+                "y": 438,
+                "w": 200,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "kwabenanto11@gmail.com",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "128:740",
+            "name": "Group 39",
+            "type": "GROUP",
+            "x": 38,
+            "y": 485,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "128:741",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 510,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "128:742",
+                "name": "Gender",
+                "type": "TEXT",
+                "x": 38,
+                "y": 485,
+                "w": 58,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Gender",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "128:743",
+                "name": "Male",
+                "type": "TEXT",
+                "x": 68,
+                "y": 525,
+                "w": 37,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Male",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

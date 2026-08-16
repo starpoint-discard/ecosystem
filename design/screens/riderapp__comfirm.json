@@ -1,0 +1,157 @@
+{
+  "app": "riderapp",
+  "slug": "comfirm",
+  "name": "comfirm",
+  "id": "723:260",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "723:260",
+    "name": "comfirm",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "731:139",
+        "name": "5be49a24-30d3-4110-9397-40317b8e1a64 1",
+        "type": "RECTANGLE",
+        "x": -114,
+        "y": -29,
+        "w": 1004,
+        "h": 853,
+        "opacity": 0.7,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "303850cbaf061193d1ea945bb0c43c116a79ba56",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "723:267",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 574,
+        "w": 117,
+        "h": 44,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 18
+      },
+      {
+        "id": "731:136",
+        "name": "Rectangle 25",
+        "type": "RECTANGLE",
+        "x": 197,
+        "y": 574,
+        "w": 117,
+        "h": 44,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 18
+      },
+      {
+        "id": "723:269",
+        "name": "Confirm",
+        "type": "TEXT",
+        "x": 70,
+        "y": 583,
+        "w": 82,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Confirm",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "731:137",
+        "name": "Cancel",
+        "type": "TEXT",
+        "x": 220,
+        "y": 583,
+        "w": 68,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Cancel",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "731:144",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 47,
+        "y": 239,
+        "w": 267,
+        "h": 221,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#4a4a4a"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      }
+    ]
+  }
+}

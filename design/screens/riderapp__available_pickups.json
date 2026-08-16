@@ -1,0 +1,700 @@
+{
+  "app": "riderapp",
+  "slug": "available_pickups",
+  "name": "Available Pickups",
+  "id": "705:181",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "705:181",
+    "name": "Available Pickups",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "705:182",
+        "name": "Available Pickups",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 147,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Available Pickups",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "705:183",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "705:184",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "705:186",
+        "name": "Group 43",
+        "type": "GROUP",
+        "x": 29,
+        "y": 103,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "705:187",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 103,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          },
+          {
+            "id": "705:188",
+            "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 120,
+            "w": 205.23,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:189",
+            "name": "Duis ac neque quis purus blandit cursus.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 148,
+            "w": 200.98,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Duis ac neque quis purus blandit cursus.",
+              "font": {
+                "family": "Inter",
+                "weight": 300,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:191",
+            "name": "more_vert_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 295,
+            "y": 113,
+            "w": 30.84,
+            "h": 29,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "705:192",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 307.85,
+                "y": 117.83,
+                "w": 5.14,
+                "h": 19.33,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#3d3d3d"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "705:194",
+        "name": "Group 44",
+        "type": "GROUP",
+        "x": 29,
+        "y": 187,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "705:195",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 187,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          },
+          {
+            "id": "705:196",
+            "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 204,
+            "w": 205.23,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:197",
+            "name": "Duis ac neque quis purus blandit cursus.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 232,
+            "w": 200.98,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Duis ac neque quis purus blandit cursus.",
+              "font": {
+                "family": "Inter",
+                "weight": 300,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:198",
+            "name": "more_vert_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 295,
+            "y": 197,
+            "w": 30.84,
+            "h": 29,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "705:199",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 307.85,
+                "y": 201.83,
+                "w": 5.14,
+                "h": 19.33,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#3d3d3d"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "705:200",
+        "name": "Group 45",
+        "type": "GROUP",
+        "x": 29,
+        "y": 271,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "705:201",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 271,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          },
+          {
+            "id": "705:202",
+            "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 288,
+            "w": 205.23,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:203",
+            "name": "Duis ac neque quis purus blandit cursus.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 316,
+            "w": 200.98,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Duis ac neque quis purus blandit cursus.",
+              "font": {
+                "family": "Inter",
+                "weight": 300,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:204",
+            "name": "more_vert_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 295,
+            "y": 281,
+            "w": 30.84,
+            "h": 29,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "705:205",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 307.85,
+                "y": 285.83,
+                "w": 5.14,
+                "h": 19.33,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#3d3d3d"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "705:206",
+        "name": "Group 46",
+        "type": "GROUP",
+        "x": 29,
+        "y": 355,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "705:207",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 355,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          },
+          {
+            "id": "705:208",
+            "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 372,
+            "w": 205.23,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:209",
+            "name": "Duis ac neque quis purus blandit cursus.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 400,
+            "w": 200.98,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Duis ac neque quis purus blandit cursus.",
+              "font": {
+                "family": "Inter",
+                "weight": 300,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:210",
+            "name": "more_vert_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 295,
+            "y": 365,
+            "w": 30.84,
+            "h": 29,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "705:211",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 307.85,
+                "y": 369.83,
+                "w": 5.14,
+                "h": 19.33,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#3d3d3d"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "705:212",
+        "name": "Group 47",
+        "type": "GROUP",
+        "x": 29,
+        "y": 439,
+        "w": 302,
+        "h": 81,
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "705:213",
+            "name": "Rectangle 13",
+            "type": "RECTANGLE",
+            "x": 29,
+            "y": 439,
+            "w": 302,
+            "h": 81,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 11
+          },
+          {
+            "id": "705:214",
+            "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 456,
+            "w": 205.23,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:215",
+            "name": "Duis ac neque quis purus blandit cursus.",
+            "type": "TEXT",
+            "x": 39.63,
+            "y": 484,
+            "w": 200.98,
+            "h": 12,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#3d3d3d"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Duis ac neque quis purus blandit cursus.",
+              "font": {
+                "family": "Inter",
+                "weight": 300,
+                "size": 10,
+                "lineHeight": 12.1,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "705:216",
+            "name": "more_vert_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 295,
+            "y": 449,
+            "w": 30.84,
+            "h": 29,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "705:217",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 307.85,
+                "y": 453.83,
+                "w": 5.14,
+                "h": 19.33,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#3d3d3d"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

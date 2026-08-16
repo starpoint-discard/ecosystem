@@ -1,0 +1,36 @@
+{
+  "app": "riderapp",
+  "slug": "rectangle_26",
+  "name": "Rectangle 26",
+  "id": "740:162",
+  "width": 104,
+  "height": 35,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#ffffff"
+    }
+  ],
+  "tree": {
+    "id": "740:162",
+    "name": "Rectangle 26",
+    "type": "RECTANGLE",
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 35,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#ffffff"
+      }
+    ],
+    "strokeWeight": 1,
+    "radius": [
+      14,
+      3,
+      14,
+      14
+    ]
+  }
+}

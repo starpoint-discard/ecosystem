@@ -1,0 +1,2930 @@
+[
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment",
+    "name": "Comfirm payment",
+    "id": "347:414",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "CANCEL",
+      "SEND",
+      "Authorize payment of  50.00 and tax 0 from your account\nto SPD for your requested service. Enter MM PIN to Continue"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_2",
+    "name": "Comfirm payment",
+    "id": "347:461",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "****",
+      "CANCEL",
+      "SEND",
+      "Authorize payment of  50.00 and tax 0 from your account\nto SPD for your requested service. Enter MM PIN to Continue"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_3",
+    "name": "Comfirm payment",
+    "id": "347:396",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "home",
+    "name": "Home",
+    "id": "7:16",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Kwabena Nto",
+      "Hello,",
+      "Request Pickup",
+      "Manage Pickups",
+      "SPD\nSubscription",
+      "Event\nPlan",
+      "Learn\nMore",
+      "Request\nHistory",
+      "Your  Smart Waste Disposal"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "frame_48",
+    "name": "Frame 48",
+    "id": "1027:156",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "splash_screen",
+    "name": "splash screen",
+    "id": "525:342",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "splash_screen_2",
+    "name": "splash screen",
+    "id": "525:343",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "splash_screen_3",
+    "name": "splash screen",
+    "id": "525:344",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "splash_screen_4",
+    "name": "splash screen",
+    "id": "525:345",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Powered by",
+      "CreativeDesign "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signin",
+    "name": "SignIn",
+    "id": "3:6",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Sign in",
+      "Sign In",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Don’t have an account?",
+      "Or continue with",
+      "Sign Up",
+      "Google"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signin_2",
+    "name": "SignIn",
+    "id": "166:121",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Sign in",
+      "Sign In",
+      "Phone Number",
+      "+233547499601",
+      "Don’t have an account?",
+      "Or continue with",
+      "Sign Up",
+      "Google"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signup",
+    "name": "SignUp",
+    "id": "4:15",
+    "size": [
+      360,
+      990
+    ],
+    "text": [
+      "Sign up",
+      "Sign Up",
+      "Username",
+      "eg. mike",
+      "Email",
+      "example@gmail.com",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Sign up with",
+      "Google",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signup_2",
+    "name": "SignUp",
+    "id": "166:147",
+    "size": [
+      360,
+      990
+    ],
+    "text": [
+      "Sign up",
+      "Sign Up",
+      "Username",
+      "Kwabena Nto",
+      "Email",
+      "spd123@gmail.com",
+      "Phone Number",
+      "+233547499601",
+      "Sign up with",
+      "Google",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signup_3",
+    "name": "SignUp",
+    "id": "544:116",
+    "size": [
+      360,
+      990
+    ],
+    "text": [
+      "Sign up",
+      "Sign Up",
+      "Username",
+      "Kwabena Nto",
+      "Email",
+      "spd123@gmail.com",
+      "Phone Number",
+      "+233547499601",
+      "Sign up with",
+      "Google",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "signup_4",
+    "name": "SignUp",
+    "id": "544:156",
+    "size": [
+      360,
+      990
+    ],
+    "text": [
+      "Sign up",
+      "Sign Up",
+      "Username",
+      "Kwabena Nto",
+      "Email",
+      "spd123@gmail.com",
+      "Phone Number",
+      "+233547499601",
+      "Sign up with",
+      "Google",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "confirmation_code",
+    "name": "confirmation code",
+    "id": "166:178",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Send confirmation Code",
+      "4 Digit confirmation Pin",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "code",
+    "name": " code",
+    "id": "168:254",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Continue",
+      "2580",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Resend code in 49 seconds",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "accept_legal_and_terms",
+    "name": "Accept Legal and Terms",
+    "id": "544:254",
+    "size": [
+      360,
+      2972
+    ],
+    "text": [
+      "Effective Date: 1st October, 2024\n\nThese Terms and Conditions govern your access to and use of SPD mobile app, operated by Star Point Discard. By using our services, you agree to comply with and be bound by these Terms. If you do not agree to these Terms, please do not use the App.\n\n1. Definitions\nUser: Any individual or entity who downloads, registers, or uses the App for refuse collection services.\nRider: A driver or waste collector employed or contracted by the Company to provide waste collection services.\nAdmin: Authorized personnel who manage operations, service requests, and payments.\nService: Refuse collection, disposal, and related services provided by the Company through the App.\n\n2. Acceptance of Terms\nBy registering, accessing, or using the App, you agree to abide by these Terms and any applicable local, state, national, or international laws, regulations, and guidelines.\n\n3. Eligibility\nTo use the App, you must:\nBe at least 15 years of age or have legal authority to enter into agreements.\nProvide accurate and complete registration information.\nBe responsible for maintaining the confidentiality of your account credentials.\n\n4. Service Availability\nThe refuse collection services offered through the App are subject to:\nService availability based on geographic location.\nChanges, suspensions, or terminations at any time without prior notice.\nCollection schedules as specified by the Company or your subscription plan.\n\n5. Service Use\nUsers must schedule all refuse collection services through the app. Direct engagements with riders outside the app are prohibited and will not be recognized by the company.\n        \n6. User Responsibilities\nYou agree to:\nUse the App and services only for lawful purposes.\nEnsure the waste provided for collection complies with local waste disposal laws (i.e., no hazardous materials unless specifically permitted).\nProvide accurate and up-to-date information when scheduling services.\nPay for services according to the pricing and payment terms set by the Company.\n\n7. Rider Conduct\nRiders are only authorized to collect waste that has been scheduled and confirmed through the app. Riders offering services outside the app will be subject to disciplinary action, including termination.\n        \n\n8. Payments and Fees\nAll payments must be made through the App using the available payment methods (e.g., credit/debit card, mobile money, etc.).\nService fees will be charged based on the frequency and type of refuse collection selected.\nFailure to pay may result in service suspension or termination.\nThe Company reserves the right to update service fees, with prior notice provided through the App or via email.\n \n9. Cancellations and Refunds\nUsers may cancel scheduled pickups in accordance with the cancellation policy outlined in the App.\nRefunds may be granted at the sole discretion of the Company, depending on the timing of the cancellation and the nature of the service.\nNo refunds will be granted for completed services.\n\n10. Service Disruptions\nWhile we strive to provide continuous service, there may be instances where refuse collection is delayed or disrupted due to unforeseen circumstances (e.g., inclement weather, rider unavailability, etc.). In such cases:\nThe Company will make reasonable efforts to reschedule or provide alternate service options.\nThe Company is not liable for any direct or indirect damages resulting from service disruptions.\n\n11. Data Privacy\nYour use of the App is subject to the terms of our Privacy Policy, which outlines how we collect, use, and protect your personal information. By using the App, you consent to the processing of your data as described in the Privacy Policy.\n\n12. Limitation of Liability\nThe Company is not liable for:\nAny indirect, incidental, special, or consequential damages resulting from the use of the App or the services.\nAny damage or loss related to the improper disposal of hazardous or prohibited materials.\nThe actions or conduct of any user, rider, or third party in connection with the App.\n\n13. User-Generated Content\nUsers may provide feedback, ratings, or reviews through the App. By doing so, you agree:\nTo provide accurate and non-defamatory content.\nThat the Company may use this content for promotional or other business purposes.\n\n14. Termination\nWe reserve the right to suspend or terminate your access to the App or services at any time, without notice, for any reason, including but not limited to:\nViolation of these Terms.\nFraudulent activity.\nFailure to pay for services.\n\n15. Intellectual Property\nThe App and all associated content (text, graphics, logos, etc.) are the intellectual property of the Company or its licensors. You may not copy, modify, or distribute any part of the App without prior written consent from the Company.\n\n16. Third-Party Links\nThe App may contain links to third-party websites or services. The Company is not responsible for the content, privacy practices, or terms of use of any third-party services.\n\n17. Amendments\nWe reserve the right to modify these Terms at any time. Any changes will be effective immediately upon posting in the App. Continued use of the App following any amendments constitutes your acceptance of the updated Terms.\n\n18. Governing Law\nThese Terms are governed by the laws of Ghana, without regard to conflict of laws principles. Any disputes arising from these Terms or the use of the App will be resolved through the appropriate legal process in Ghana.\n\n19. Contact Information\nIf you have any questions or concerns about these Terms, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy downloading, accessing, or using the App, you acknowledge that you have read, understood, and agreed to these Terms and Conditions.",
+      "Terms and Conditions for Refuse Collection App",
+      "Accept Legal and Terms",
+      "Accept"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "legal_and_terms",
+    "name": "Legal and Terms",
+    "id": "548:117",
+    "size": [
+      360,
+      2972
+    ],
+    "text": [
+      "Effective Date: 1st October, 2024\n\nThese Terms and Conditions govern your access to and use of SPD mobile app, operated by Star Point Discard. By using our services, you agree to comply with and be bound by these Terms. If you do not agree to these Terms, please do not use the App.\n\n1. Definitions\nUser: Any individual or entity who downloads, registers, or uses the App for refuse collection services.\nRider: A driver or waste collector employed or contracted by the Company to provide waste collection services.\nAdmin: Authorized personnel who manage operations, service requests, and payments.\nService: Refuse collection, disposal, and related services provided by the Company through the App.\n\n2. Acceptance of Terms\nBy registering, accessing, or using the App, you agree to abide by these Terms and any applicable local, state, national, or international laws, regulations, and guidelines.\n\n3. Eligibility\nTo use the App, you must:\nBe at least 15 years of age or have legal authority to enter into agreements.\nProvide accurate and complete registration information.\nBe responsible for maintaining the confidentiality of your account credentials.\n\n4. Service Availability\nThe refuse collection services offered through the App are subject to:\nService availability based on geographic location.\nChanges, suspensions, or terminations at any time without prior notice.\nCollection schedules as specified by the Company or your subscription plan.\n\n5. Service Use\nUsers must schedule all refuse collection services through the app. Direct engagements with riders outside the app are prohibited and will not be recognized by the company.\n        \n6. User Responsibilities\nYou agree to:\nUse the App and services only for lawful purposes.\nEnsure the waste provided for collection complies with local waste disposal laws (i.e., no hazardous materials unless specifically permitted).\nProvide accurate and up-to-date information when scheduling services.\nPay for services according to the pricing and payment terms set by the Company.\n\n7. Rider Conduct\nRiders are only authorized to collect waste that has been scheduled and confirmed through the app. Riders offering services outside the app will be subject to disciplinary action, including termination.\n        \n\n8. Payments and Fees\nAll payments must be made through the App using the available payment methods (e.g., credit/debit card, mobile money, etc.).\nService fees will be charged based on the frequency and type of refuse collection selected.\nFailure to pay may result in service suspension or termination.\nThe Company reserves the right to update service fees, with prior notice provided through the App or via email.\n \n9. Cancellations and Refunds\nUsers may cancel scheduled pickups in accordance with the cancellation policy outlined in the App.\nRefunds may be granted at the sole discretion of the Company, depending on the timing of the cancellation and the nature of the service.\nNo refunds will be granted for completed services.\n\n10. Service Disruptions\nWhile we strive to provide continuous service, there may be instances where refuse collection is delayed or disrupted due to unforeseen circumstances (e.g., inclement weather, rider unavailability, etc.). In such cases:\nThe Company will make reasonable efforts to reschedule or provide alternate service options.\nThe Company is not liable for any direct or indirect damages resulting from service disruptions.\n\n11. Data Privacy\nYour use of the App is subject to the terms of our Privacy Policy, which outlines how we collect, use, and protect your personal information. By using the App, you consent to the processing of your data as described in the Privacy Policy.\n\n12. Limitation of Liability\nThe Company is not liable for:\nAny indirect, incidental, special, or consequential damages resulting from the use of the App or the services.\nAny damage or loss related to the improper disposal of hazardous or prohibited materials.\nThe actions or conduct of any user, rider, or third party in connection with the App.\n\n13. User-Generated Content\nUsers may provide feedback, ratings, or reviews through the App. By doing so, you agree:\nTo provide accurate and non-defamatory content.\nThat the Company may use this content for promotional or other business purposes.\n\n14. Termination\nWe reserve the right to suspend or terminate your access to the App or services at any time, without notice, for any reason, including but not limited to:\nViolation of these Terms.\nFraudulent activity.\nFailure to pay for services.\n\n15. Intellectual Property\nThe App and all associated content (text, graphics, logos, etc.) are the intellectual property of the Company or its licensors. You may not copy, modify, or distribute any part of the App without prior written consent from the Company.\n\n16. Third-Party Links\nThe App may contain links to third-party websites or services. The Company is not responsible for the content, privacy practices, or terms of use of any third-party services.\n\n17. Amendments\nWe reserve the right to modify these Terms at any time. Any changes will be effective immediately upon posting in the App. Continued use of the App following any amendments constitutes your acceptance of the updated Terms.\n\n18. Governing Law\nThese Terms are governed by the laws of Ghana, without regard to conflict of laws principles. Any disputes arising from these Terms or the use of the App will be resolved through the appropriate legal process in Ghana.\n\n19. Contact Information\nIf you have any questions or concerns about these Terms, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy downloading, accessing, or using the App, you acknowledge that you have read, understood, and agreed to these Terms and Conditions.",
+      "Terms and Conditions for Refuse Collection App",
+      "Legal and Terms"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "security_and_privacy_policy",
+    "name": "Security and Privacy Policy",
+    "id": "546:299",
+    "size": [
+      360,
+      3203
+    ],
+    "text": [
+      "Effective Date: 1st October, 2024 Last Updated: 23rd October, 2024\n\nAt Star Point Discard, your privacy and data security are of utmost importance to us. This Security and Privacy Policy outlines how we collect, use, store, and protect your personal information when you use our refuse collection app (referred to as \"SPD App\").\nBy using the App, you agree to the terms set forth in this policy. If you do not agree with the terms, please discontinue use of the App.\n\n1. Information We Collect\nWe collect various types of information to provide and improve our services:\n\nA. Personal Information\nWhen you register or use the App, we collect personal information, including but not limited to:\nName\nEmail Address\nPhone Number\nHome/Service Address\nPayment Information (e.g., credit card details, mobile money accounts)\nThis information is required to schedule refuse collections, process payments, and communicate with you.\n\nB. Usage Data\nWe may also collect information about how you use the App, such as:\nDevice Information (e.g., device model, operating system)\nApp Interaction Data (e.g., which features you use, service requests, etc.)\nGeolocation Data (used for assigning and tracking riders)\n\nC. Transaction Data\nWe collect and store information related to your transactions, such as:\nCollection requests\nPayment history\nService frequency\n\n\n2. How We Use Your Information\nWe use your information to provide, maintain, and improve the services offered through the App. Specifically, we use it for:\nService Provision: To process service requests, assign riders, and schedule pickups.\nPayment Processing: To facilitate secure payments through our app's payment platform.\nCommunication: To send notifications, confirmations, service updates, and respond to inquiries.\nEnhancement of User Experience: To understand how users interact with the App and improve our services.\nFraud Detection and Security: To protect against fraud, unauthorized access, and maintain the security of our systems.\n\n\n3. Sharing Your Information\nWe respect your privacy and will not share your personal information with third parties except in the following circumstances:\n\nA. Service Providers\nWe may share your information with third-party service providers who help us operate the App (e.g., payment processors, cloud storage providers). These providers are contractually obligated to maintain the confidentiality of your information and use it only for the services they provide.\n\nB. Legal Compliance\nWe may disclose your information if required to do so by law or in response to legal requests (e.g., court orders, subpoenas).\n\nC. Business Transfers\nIn the event of a merger, acquisition, or asset sale, we may transfer your personal information as part of the transaction.\n\n\n4. Data Security\nWe take the security of your data seriously and implement various safeguards to protect your information:\n\nA. Encryption\nAll sensitive data, including payment information, is encrypted using SSL (Secure Socket Layer) technology during transmission to protect it from unauthorized access.\n\nB. Access Control\nAccess to your personal information is restricted to authorized personnel only, and we employ strict controls to ensure that only those with a legitimate need have access.\n\nC. Data Storage\nWe store your information on secure servers and regularly audit our systems for potential security vulnerabilities.\n\nD. Authentication\nWe use multi-factor authentication (where applicable) to ensure that only authorized users can access accounts and perform transactions.\n\n\n5. Retention of Information\nWe retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law.\nTransaction and Service Data: Kept for operational purposes and legal compliance.\nAccount Information: Retained for the duration of your account's active status, or until you request deletion.\n\n\n6. Your Privacy Rights\nYou have the following rights regarding your personal information:\n\nA. Access and Correction\nYou can access and update your personal information through the App. If you need assistance, you can contact us directly at starpointcompany1@gmail.com.\n\nB. Data Deletion\nYou may request the deletion of your personal information by contacting us, though certain data may need to be retained for legal or operational reasons.\n\nC. Opt-out of Communications\nYou can choose to opt out of non-essential communications (e.g., marketing emails) at any time by following the unsubscribe instructions provided in the messages.\n\n\n7. Cookies and Tracking Technologies\nWe may use cookies and similar tracking technologies to enhance your experience on the App. These technologies allow us to:\nSave your preferences\nTrack usage statistics\nImprove service features\nYou can control the use of cookies through your browser settings, though disabling them may affect your experience on the App.\n\n\n8. Children’s Privacy\nOur services are not intended for individuals under the age of 15. We do not knowingly collect personal information from children. If we become aware that a child under 15 has provided us with personal data, we will take steps to delete such information.\n\n\n9. Changes to This Policy\nWe may update this Security and Privacy Policy from time to time. When we make changes, we will notify users by posting the updated policy within the App and updating the “Last Updated” date.\n\n\n10. Contact Us\nIf you have any questions or concerns regarding this Security and Privacy Policy, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy using the App, you agree to this Security and Privacy Policy and consent to the collection and use of your personal information as described.",
+      "Security and Privacy Policy for SPD App",
+      "Security and Privacy Policy",
+      "Accept"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "security_and_privacy_policy_settings",
+    "name": "Security and Privacy Policy- settings",
+    "id": "552:111",
+    "size": [
+      360,
+      3203
+    ],
+    "text": [
+      "Effective Date: 1st October, 2024 Last Updated: 23rd October, 2024\n\nAt Star Point Discard, your privacy and data security are of utmost importance to us. This Security and Privacy Policy outlines how we collect, use, store, and protect your personal information when you use our refuse collection app (referred to as \"SPD App\").\nBy using the App, you agree to the terms set forth in this policy. If you do not agree with the terms, please discontinue use of the App.\n\n1. Information We Collect\nWe collect various types of information to provide and improve our services:\n\nA. Personal Information\nWhen you register or use the App, we collect personal information, including but not limited to:\nName\nEmail Address\nPhone Number\nHome/Service Address\nPayment Information (e.g., credit card details, mobile money accounts)\nThis information is required to schedule refuse collections, process payments, and communicate with you.\n\nB. Usage Data\nWe may also collect information about how you use the App, such as:\nDevice Information (e.g., device model, operating system)\nApp Interaction Data (e.g., which features you use, service requests, etc.)\nGeolocation Data (used for assigning and tracking riders)\n\nC. Transaction Data\nWe collect and store information related to your transactions, such as:\nCollection requests\nPayment history\nService frequency\n\n\n2. How We Use Your Information\nWe use your information to provide, maintain, and improve the services offered through the App. Specifically, we use it for:\nService Provision: To process service requests, assign riders, and schedule pickups.\nPayment Processing: To facilitate secure payments through our app's payment platform.\nCommunication: To send notifications, confirmations, service updates, and respond to inquiries.\nEnhancement of User Experience: To understand how users interact with the App and improve our services.\nFraud Detection and Security: To protect against fraud, unauthorized access, and maintain the security of our systems.\n\n\n3. Sharing Your Information\nWe respect your privacy and will not share your personal information with third parties except in the following circumstances:\n\nA. Service Providers\nWe may share your information with third-party service providers who help us operate the App (e.g., payment processors, cloud storage providers). These providers are contractually obligated to maintain the confidentiality of your information and use it only for the services they provide.\n\nB. Legal Compliance\nWe may disclose your information if required to do so by law or in response to legal requests (e.g., court orders, subpoenas).\n\nC. Business Transfers\nIn the event of a merger, acquisition, or asset sale, we may transfer your personal information as part of the transaction.\n\n\n4. Data Security\nWe take the security of your data seriously and implement various safeguards to protect your information:\n\nA. Encryption\nAll sensitive data, including payment information, is encrypted using SSL (Secure Socket Layer) technology during transmission to protect it from unauthorized access.\n\nB. Access Control\nAccess to your personal information is restricted to authorized personnel only, and we employ strict controls to ensure that only those with a legitimate need have access.\n\nC. Data Storage\nWe store your information on secure servers and regularly audit our systems for potential security vulnerabilities.\n\nD. Authentication\nWe use multi-factor authentication (where applicable) to ensure that only authorized users can access accounts and perform transactions.\n\n\n5. Retention of Information\nWe retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law.\nTransaction and Service Data: Kept for operational purposes and legal compliance.\nAccount Information: Retained for the duration of your account's active status, or until you request deletion.\n\n\n6. Your Privacy Rights\nYou have the following rights regarding your personal information:\n\nA. Access and Correction\nYou can access and update your personal information through the App. If you need assistance, you can contact us directly at starpointcompany1@gmail.com.\n\nB. Data Deletion\nYou may request the deletion of your personal information by contacting us, though certain data may need to be retained for legal or operational reasons.\n\nC. Opt-out of Communications\nYou can choose to opt out of non-essential communications (e.g., marketing emails) at any time by following the unsubscribe instructions provided in the messages.\n\n\n7. Cookies and Tracking Technologies\nWe may use cookies and similar tracking technologies to enhance your experience on the App. These technologies allow us to:\nSave your preferences\nTrack usage statistics\nImprove service features\nYou can control the use of cookies through your browser settings, though disabling them may affect your experience on the App.\n\n\n8. Children’s Privacy\nOur services are not intended for individuals under the age of 15. We do not knowingly collect personal information from children. If we become aware that a child under 15 has provided us with personal data, we will take steps to delete such information.\n\n\n9. Changes to This Policy\nWe may update this Security and Privacy Policy from time to time. When we make changes, we will notify users by posting the updated policy within the App and updating the “Last Updated” date.\n\n\n10. Contact Us\nIf you have any questions or concerns regarding this Security and Privacy Policy, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy using the App, you agree to this Security and Privacy Policy and consent to the collection and use of your personal information as described.",
+      "Security and Privacy Policy for SPD App",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "code_2",
+    "name": "code 2",
+    "id": "168:272",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Continue",
+      "2580",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Resend code in 49 seconds",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "confirmation_code_2",
+    "name": "confirmation code 2",
+    "id": "167:237",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Send confirmation Code",
+      "4 Digit confirmation Pin",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "home_2",
+    "name": "Home 2",
+    "id": "227:156",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Kwabena Nto",
+      "Hello,",
+      "Request Pickup",
+      "Manage Pickups",
+      "SPD\nSubscription",
+      "Learn\nMore",
+      "Request\nHistory",
+      "Your  Smart Waste Disposal",
+      "Event\nPlan"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "home_3",
+    "name": "Home 3",
+    "id": "227:214",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Kwabena Nto",
+      "Hello,",
+      "Request Pickup",
+      "Manage Pickups",
+      "SPD\nSubscription",
+      "Learn\nMore",
+      "Request\nHistory",
+      "Event\nPlan",
+      "Your  Smart Waste Disposal"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup",
+    "name": "Request for Pickup",
+    "id": "21:104",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Select pickup location",
+      "Request",
+      "Pick and Wash",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Select waste type",
+      "00:00am -dd/mm/yyyy",
+      "Bin Size",
+      "Select bin size"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "subscription",
+    "name": "subscription",
+    "id": "312:242",
+    "size": [
+      360,
+      1790
+    ],
+    "text": [
+      "Subscription"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "subscription_2",
+    "name": "subscription",
+    "id": "316:309",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Mobile number",
+      "Location",
+      "Subscription",
+      "Make Payment"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "subscription_3",
+    "name": "subscription",
+    "id": "316:339",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Mobile number",
+      "+2330204578963",
+      "Dansoman, Accra Ga-456-908",
+      "Location",
+      "Subscription",
+      "Make Payment"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_2",
+    "name": "Request for Pickup",
+    "id": "300:937",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "00:00am -dd/mm/yyyy",
+      "Bin Size",
+      "Select bin size",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_3",
+    "name": "Request for Pickup",
+    "id": "300:996",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "06:00am - 09/09/2024",
+      "Bin Size",
+      "Select bin size",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_4",
+    "name": "Request for Pickup",
+    "id": "300:1055",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Select pickup location",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "06:00am - 09/09/2024",
+      "Bin Size",
+      "Small Household Bins (5-10L)",
+      "Medium Household Bins (20-30L)",
+      "Standard Wheelie Bins (60-120L)",
+      "Large Wheelie Bins (240L)",
+      "Extra Large Industrial Bins (660L)"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "group_60",
+    "name": "Group 60",
+    "id": "823:329",
+    "size": [
+      273,
+      167
+    ],
+    "text": [
+      "Small Household Bins (5-10L)",
+      "Medium Household Bins (20-30L)",
+      "Standard Wheelie Bins (60-120L)",
+      "Large Wheelie Bins (240L)",
+      "Extra Large Industrial Bins (660L)"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_5",
+    "name": "Request for Pickup",
+    "id": "300:1131",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "06:00am - 09/09/2024",
+      "Bin Size",
+      "Small Household Bins (5-10L)",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Request",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_6",
+    "name": "Request for Pickup",
+    "id": "303:1258",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "06:00am - 09/09/2024",
+      "Bin Size",
+      "Small Household Bins (5-10L)",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_7",
+    "name": "Request for Pickup",
+    "id": "823:384",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "Household Waste",
+      "06:00am - 09/09/2024",
+      "Bin Size",
+      "Small Household Bins (5-10L)",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "request_for_pickup_8",
+    "name": "Request for Pickup",
+    "id": "300:807",
+    "size": [
+      360,
+      1574
+    ],
+    "text": [
+      "Request",
+      "Pick and Wash",
+      "Location here",
+      "Digital Address",
+      "+\n-",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "00:00am -dd/mm/yyyy",
+      "Bin Size",
+      "Select bin size",
+      "Household Waste",
+      "Bulky Waste",
+      "Industrial Waste",
+      "Agricultural Waste",
+      "Plastic Bottles",
+      "Mobile Money",
+      "Cash on Pick-Up",
+      "Select payment method",
+      "Select pickup location"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "edit_request",
+    "name": "edit request",
+    "id": "248:436",
+    "size": [
+      360,
+      1148
+    ],
+    "text": [
+      "loso park",
+      "Pick and Wash",
+      "Waste type",
+      "Waste type",
+      "Pickup Time/Date",
+      "General Waste",
+      "06:00am -09/09/2024",
+      "Dansoman Loso Park",
+      "Green St. 409-357",
+      "Save Changes",
+      "make changes to your pick up request",
+      "+\n-"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_pickup",
+    "name": "Comfirm Pickup",
+    "id": "26:15",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Confirm Pickup Request",
+      "Please confirm your pickup request ",
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "General Waaste",
+      "06:00am - 09/09/2024",
+      "Yes",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, Loso Park",
+      "Payment"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_pickup_2",
+    "name": "Comfirm Pickup",
+    "id": "821:277",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Make Payment",
+      "Please confirm your pickup request ",
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "General Waaste",
+      "06:00am - 09/09/2024",
+      "Yes",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, Loso Park",
+      "Payment"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_4",
+    "name": "Comfirm payment",
+    "id": "95:142",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet",
+      "Confirm"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_5",
+    "name": "Comfirm payment",
+    "id": "316:369",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet",
+      "Confirm"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_6",
+    "name": "Comfirm payment",
+    "id": "248:333",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "Confirm",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_7",
+    "name": "Comfirm payment",
+    "id": "316:408",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "Confirm",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_8",
+    "name": "Comfirm payment",
+    "id": "248:381",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "Confirm",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_9",
+    "name": "Comfirm payment",
+    "id": "316:447",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select a wallet to pay with",
+      "Make payment",
+      "Confirm",
+      "kwabena Nto",
+      "+2335400000",
+      "kwabena Nto",
+      "+2332600000",
+      "kwabena Nto",
+      "+2332000000",
+      "Add a new\nmobile money wallet"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_10",
+    "name": "Comfirm payment",
+    "id": "281:188",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "eg. +233 xxx xxx xxx",
+      "eg. +233 xxx xxx xxx"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_11",
+    "name": "Comfirm payment",
+    "id": "316:488",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "eg. +233 xxx xxx xxx",
+      "eg. +233 xxx xxx xxx"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_12",
+    "name": "Comfirm payment",
+    "id": "291:397",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "telecel",
+      "eg. +233 xxx xxx xxx"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_13",
+    "name": "Comfirm payment",
+    "id": "316:512",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "telecel",
+      "eg. +233 xxx xxx xxx"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_14",
+    "name": "Comfirm payment",
+    "id": "291:427",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "telecel",
+      "+2332000000"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_15",
+    "name": "Comfirm payment",
+    "id": "316:537",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Mobile number",
+      "Add New mobile money wallet",
+      "Add",
+      "telecel",
+      "+2332000000"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_16",
+    "name": "Comfirm payment",
+    "id": "345:365",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "group_53",
+    "name": "Group 53",
+    "id": "347:411",
+    "size": [
+      298,
+      252
+    ],
+    "text": [
+      "To complete payment, you will receive a prompt to\nenter your mobile money PIN to confirm this transaction",
+      "Approval Required"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_17",
+    "name": "Comfirm payment",
+    "id": "338:348",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_18",
+    "name": "Comfirm payment",
+    "id": "347:482",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Home",
+      "View receipt"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_19",
+    "name": "Comfirm payment",
+    "id": "821:303",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Home",
+      "View  request",
+      "Request Successful"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_20",
+    "name": "Comfirm payment",
+    "id": "353:320",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Home"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_21",
+    "name": "Comfirm payment",
+    "id": "291:328",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Add New mobile money wallet",
+      "Add",
+      "+2332000000",
+      "telecel",
+      "airteltigo",
+      "MTN"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "comfirm_payment_22",
+    "name": "Comfirm payment",
+    "id": "316:562",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Select network",
+      "Add New mobile money wallet",
+      "Add",
+      "+2332000000",
+      "telecel",
+      "airteltigo",
+      "MTN"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "group_13",
+    "name": "Group 13",
+    "id": "59:112",
+    "size": [
+      360,
+      53
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "manage_pickups",
+    "name": "Manage Pickups",
+    "id": "29:16",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search for pickup request",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "historoy",
+    "name": "historoy",
+    "id": "78:65",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups "
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "historoy_2",
+    "name": "historoy",
+    "id": "78:170",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups ",
+      "Delete all",
+      "Sort by",
+      "Delete canceled pickups",
+      "Delete pickups only"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "historoy_3",
+    "name": "historoy",
+    "id": "103:529",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups ",
+      "Type",
+      "Name (A - Z)",
+      "Time (new - old)",
+      "Type",
+      "Delete all",
+      "Sort by",
+      "Delete canceled pickups",
+      "Delete pickups only"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "notifications",
+    "name": "Notifications",
+    "id": "59:144",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "All",
+      "Pickups",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "8/8/24",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Sat",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Thurs",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Sat"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "rif",
+    "name": "RIF",
+    "id": "74:43",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Report an Issue Form",
+      "Please use this form to report any issues\nyou are experiencing",
+      "Please describe the issue you are experiencing:",
+      "Send"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "learn_more",
+    "name": "Learn more",
+    "id": "382:834",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Learn more",
+      "About Us",
+      "Waste Types",
+      "Refuse Bin Sizes"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "learn_more_2",
+    "name": "Learn more",
+    "id": "466:543",
+    "size": [
+      360,
+      1790
+    ],
+    "text": [
+      "Refuse Bin SIzes",
+      "Typical Weight When Full: 1-2 kg",
+      "Common Use: Indoor, for bathrooms or offices.",
+      "Small Household Bins",
+      "Capacity: 5-10 liters",
+      "Typical Weight When Full: 5-8 kg",
+      "Common Use: Kitchen waste, recyclables.",
+      "Medium Household Bins",
+      "Capacity: 20-30 liters",
+      "Typical Weight When Full: 10-25 kg",
+      "Common Use: Residential waste, recyclables.",
+      "Standard Wheelie Bins",
+      "Capacity: 60-120 liters",
+      "Typical Weight When Full: 35-45 kg",
+      "Common Use: General waste, larger homes, or small businesses.",
+      "Large Wheelie Bins",
+      "Capacity: 240 liters",
+      "Typical Weight When Full: 120-150 kg",
+      "Common Use: Large residential buildings,commercial areas.",
+      "Extra Large Industrial Bins",
+      "Capacity: 660 liters"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "waste_types",
+    "name": "Waste types",
+    "id": "462:484",
+    "size": [
+      360,
+      1314
+    ],
+    "text": [
+      "Comprises of everyday waste generated by households, such as food scraps, packaging materials, paper, and other non-hazardous items. It typically includes waste from kitchens, bathrooms, and general living areas.",
+      "These are large items that are not typically collected in regular household waste, like old furniture, appliances, mattresses, or large tree branches. They often require special collection services.",
+      "Waste produced by industrial activities such as manufacturing, construction, and mining. It can include materials like chemicals, scrap metal, and byproducts from production processes. Some of it may be hazardous.",
+      "This waste comes from farming activities and includes items like animal manure, crop residues, pesticide containers, and unused fertilizers. Proper management is essential to avoid environmental pollution.",
+      "Household Waste",
+      "Bulky Waste",
+      "Industrial Waste",
+      "Agricultural Waste",
+      "Waste Types"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "about_us",
+    "name": "About US",
+    "id": "382:854",
+    "size": [
+      360,
+      1286
+    ],
+    "text": [
+      "About Us",
+      "In today's fast-paced world, managing waste effectively is more important than ever. Introducing Star Point Discard, the ultimate waste discard application designed to simplify and revolutionize how you handle waste, ensuring a cleaner environment and a more sustainable future.",
+      "Star Point Discard is a cutting-edge mobile application that connects users with a seamless, efficient, and environmentally responsible waste management service. Whether you're a homeowner, business owner, or community organizer, Star Point Discard makes it easier to discard waste responsibly without any hassle.",
+      "Key Features",
+      "Why Choose Star Point Discard?",
+      "Convenient Waste Scheduling\nSmart Sorting \nEco-Friendly Disposal\nReal-Time Tracking\nRewards and Incentives\nCommunity Impact\nEasy-to-Use Interface",
+      "Star Point Discard is not just another waste management app; it's a movement towards a greener and more sustainable planet. We believe that by empowering individuals and businesses with the right tools, we can collectively make a significant impact on the environment.",
+      "With Star Point Discard, you're not just discarding waste; you're contributing to a cleaner, greener future. Join the Star Point Discard community today and be part of the solution to global waste challenges. Together, let's turn waste into a resource and make the world a better place for future generations.",
+      "Legal and Terms"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "profile_settings",
+    "name": "profile settings",
+    "id": "120:707",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Edit Profile",
+      "Personal Information",
+      "Username",
+      "Kwabena Nto",
+      "Email",
+      "kwabenanto11@gmail.com",
+      "Gender",
+      "Male"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "profile_settings_2",
+    "name": "profile settings",
+    "id": "128:745",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Save Changes",
+      "Personal Information",
+      "Username",
+      "Kwabena Nto",
+      "Email",
+      "kwabenanto11@gmail.com",
+      "Gender",
+      "Male"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "settings",
+    "name": "settings",
+    "id": "103:606",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Settings",
+      "Profile Management",
+      "Security & Privacy",
+      "Help & Support",
+      "Report an issue",
+      "        ",
+      "App Version & Updates",
+      "Log Out"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "check_pickups_staus",
+    "name": "Check Pickups Staus",
+    "id": "42:15",
+    "size": [
+      360,
+      902
+    ],
+    "text": [
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "Domestic waste",
+      "07:00am - 26/09/2024",
+      "No",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, control",
+      "Edit",
+      "Delete",
+      "Pickup Status",
+      "Manage pickup  Request ",
+      "Request Complete",
+      "Awaiting pickup"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "check_pickups_staus_2",
+    "name": "Check Pickups Staus",
+    "id": "353:332",
+    "size": [
+      360,
+      902
+    ],
+    "text": [
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "Domestic waste",
+      "07:00am - 26/09/2024",
+      "No",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, control",
+      "Home",
+      "Request Complete",
+      "Request processed",
+      "Payment complete",
+      "Receipt"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "delete_pickup",
+    "name": "delete pickup",
+    "id": "80:77",
+    "size": [
+      360,
+      902
+    ],
+    "text": [
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "Domestic waste",
+      "07:00am - 26/09/2024",
+      "No",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, control",
+      "Are you SURE you want  to\nCANCEL\nwaste pickup request ",
+      "No",
+      "Yes",
+      "Edit",
+      "Delete",
+      "Pickup Status",
+      "Manage pickup  Request ",
+      "Request Complete",
+      "Awaiting pickup"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "delete_pickup_2",
+    "name": "delete pickup",
+    "id": "248:516",
+    "size": [
+      360,
+      902
+    ],
+    "text": [
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "Domestic waste",
+      "07:00am - 26/09/2024",
+      "No",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Dansoman, control",
+      "Edit",
+      "Delete",
+      "Pickup Status",
+      "Manage pickup  Request ",
+      "Request Complete",
+      "Awaiting pickup",
+      "Are you SURE you want  to\nCANCEL\nwaste pickup request ",
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "arrow_back_ios_24dp_5f6368_fill1_wght400_grad0_opsz24_2",
+    "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+    "id": "382:841",
+    "size": [
+      19,
+      19
+    ],
+    "text": []
+  },
+  {
+    "app": "userapp",
+    "slug": "event_plan",
+    "name": "Event plan",
+    "id": "434:328",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Event Plan",
+      "Specify event type",
+      "Input location",
+      "Schedule pickup time",
+      "Contact Info.",
+      "Book",
+      "Please provide details below"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "event_plan_2",
+    "name": "Event plan",
+    "id": "444:351",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Event Plan",
+      "Please provide details below",
+      "Ridge",
+      "Specify event type",
+      "Wedding",
+      "Input location",
+      "Schedule pickup time",
+      "Contact Info.",
+      "Book",
+      "+233540000000",
+      "05:00pm / 24-09-2024"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "event_plan_3",
+    "name": "Event plan",
+    "id": "444:375",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Event Plan",
+      "Event type: Wedding",
+      "Contact Info: +233540000000",
+      "Confirm",
+      "PIckup Date:24-09-2024",
+      "Pickup time: 5:00pm",
+      "Location: Ridge",
+      "Please confirm details provided"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "event_plan_4",
+    "name": "Event plan",
+    "id": "444:326",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Event Plan"
+    ]
+  },
+  {
+    "app": "userapp",
+    "slug": "event_plan_5",
+    "name": "Event plan",
+    "id": "444:431",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Event Plan",
+      "Home"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "splash01",
+    "name": "splash01",
+    "id": "740:276",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "splash",
+    "name": "splash",
+    "id": "754:332",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "splash02",
+    "name": "splash02",
+    "id": "754:315",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "splash03",
+    "name": "splash03",
+    "id": "754:320",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "splash04",
+    "name": "splash04",
+    "id": "754:328",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "signin_3",
+    "name": "SignIn",
+    "id": "642:110",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Sign in",
+      "Sign In",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Don’t have an account?",
+      "Or continue with",
+      "Sign Up",
+      "Google"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signin_4",
+    "name": "SignIn",
+    "id": "754:340",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Sign in",
+      "Sign In",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Don’t have an account?",
+      "Or continue with",
+      "Sign Up",
+      "Google"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signin_5",
+    "name": "SignIn",
+    "id": "754:361",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Sign in",
+      "Sign In",
+      "Phone Number",
+      "+23354320125",
+      "Don’t have an account?",
+      "Or continue with",
+      "Sign Up",
+      "Google"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_2",
+    "name": "Home",
+    "id": "642:138",
+    "size": [
+      360,
+      803
+    ],
+    "text": [
+      "Welcome",
+      "kojo kay",
+      "Hello,"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_splash_01",
+    "name": "Home splash 01",
+    "id": "766:173",
+    "size": [
+      360,
+      803
+    ],
+    "text": [
+      "Welcome"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_splash_02",
+    "name": "Home splash 02",
+    "id": "766:185",
+    "size": [
+      360,
+      803
+    ],
+    "text": [
+      "Welcome",
+      "kojo kay",
+      "Hello,"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_3",
+    "name": "Home",
+    "id": "705:154",
+    "size": [
+      360,
+      803
+    ],
+    "text": [
+      "Available Pickups",
+      "Ongoing Pickups",
+      "Pending Pickups",
+      "History",
+      "kojo kay",
+      "Hello,",
+      "Performance"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_4",
+    "name": "Home",
+    "id": "653:158",
+    "size": [
+      360,
+      800
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "job_list",
+    "name": "Job List",
+    "id": "647:165",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Job List"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "available_pickups",
+    "name": "Available Pickups",
+    "id": "705:181",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Available Pickups",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus."
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "pick_up_details",
+    "name": "pick up details",
+    "id": "705:218",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Pickup Details",
+      "Pickup ID",
+      "DK101234",
+      "confirm to take pickup",
+      "cancel ",
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "General Waaste",
+      "06:00am - 09/09/2024",
+      "Yes",
+      "Cash on pick-up",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Payment Method:",
+      "Dansoman, Loso Park"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "pick_up_details_2",
+    "name": "pick up details",
+    "id": "828:654",
+    "size": [
+      360,
+      921
+    ],
+    "text": [
+      "confirm to take pickup",
+      "Total Charge:",
+      "GHc50.50",
+      "Pickup Location:",
+      "Waste Type:",
+      "General Waaste",
+      "06:00am - 09/09/2024",
+      "Yes",
+      "Cash on pick-up",
+      "Scheduled Pickup Time and Date:",
+      "Pick  and wash:",
+      "Payment Method:",
+      "Dansoman, Loso Park",
+      "Pickup ID",
+      "DK101234",
+      "Pickup Details"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "billing",
+    "name": "billing ",
+    "id": "892:278",
+    "size": [
+      360,
+      921
+    ],
+    "text": [
+      "Job Complete",
+      "Pickup details",
+      "Payment Status",
+      "Total Charge",
+      "Pickup ID: DK101234",
+      "Pickup Location: Dansoman, Loso Park",
+      "Waste Type: General Waste",
+      "Pickup Time: 06:00am-09/09/2024",
+      "Pick and Wash: Yes",
+      "Payment method: Cash on pick-up",
+      "Not paid / Pending",
+      "GHc50.50",
+      "Job Narration"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "summary",
+    "name": "Summary",
+    "id": "964:72",
+    "size": [
+      360,
+      858
+    ],
+    "text": [
+      "Home",
+      "Pickup details",
+      "Payment Status",
+      "Total Charge",
+      "Pickup ID: DK101234",
+      "Pickup Location: Dansoman, Loso Park",
+      "Waste Type: General Waste",
+      "Pickup Time: 06:00am-09/09/2024",
+      "Pick and Wash: Yes",
+      "Payment method: Cash on pick-up",
+      "Paid",
+      "GHc50.50",
+      "Job Summary"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "rectangle_23",
+    "name": "Rectangle 23",
+    "id": "705:255",
+    "size": [
+      267,
+      343
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "comfirm",
+    "name": "comfirm",
+    "id": "723:260",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Confirm",
+      "Cancel"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "comfirm_2",
+    "name": "comfirm",
+    "id": "828:714",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Confirm",
+      "Cancel"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "approval",
+    "name": "Approval",
+    "id": "975:87",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Approval",
+      "confirm that pickup job is complete",
+      "Confirm",
+      "Cancel"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "pickup_location",
+    "name": "Pickup Location",
+    "id": "729:18",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Pickup location",
+      "Show pickup locatiton",
+      "Complete Request"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "pickup_location_2",
+    "name": "Pickup Location",
+    "id": "828:724",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Pickup location",
+      "Show pickup locatiton",
+      "Complete Request",
+      "Pickup ID",
+      "DK101234"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "billing_details",
+    "name": "Billing Details",
+    "id": "740:182",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Billing Details",
+      "Comfirm"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "map_contact",
+    "name": "map/ contact",
+    "id": "731:145",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Map View",
+      "Dansoman, Loso Park",
+      "Pickup ID -K101234",
+      "Kwabena"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "map_contact_2",
+    "name": "map/ contact",
+    "id": "828:734",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Map View",
+      "Dansoman, Loso Park",
+      "Pickup ID -K101234",
+      "Kwabena"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "rectangle_26",
+    "name": "Rectangle 26",
+    "id": "740:162",
+    "size": [
+      104,
+      35
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_11",
+    "name": "Ellipse 11",
+    "id": "740:159",
+    "size": [
+      25,
+      25
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_12",
+    "name": "Ellipse 12",
+    "id": "740:163",
+    "size": [
+      25,
+      25
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "map_contact_3",
+    "name": "map/ contact",
+    "id": "740:164",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Map View",
+      "Dansoman, Loso Park",
+      "Pickup ID -K101234",
+      "Kwabena"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "map_contact_4",
+    "name": "map/ contact",
+    "id": "828:745",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Map View",
+      "Dansoman, Loso Park",
+      "Pickup ID -K101234",
+      "Kwabena"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_12_2",
+    "name": "Ellipse 12",
+    "id": "740:160",
+    "size": [
+      36,
+      36
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "rectangle_25",
+    "name": "Rectangle 25",
+    "id": "731:151",
+    "size": [
+      267,
+      53
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "complete_request",
+    "name": "Complete Request",
+    "id": "731:153",
+    "size": [
+      159,
+      22
+    ],
+    "text": [
+      "Complete Request"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_5",
+    "name": "SignUp",
+    "id": "702:115",
+    "size": [
+      360,
+      1165
+    ],
+    "text": [
+      "Add Image",
+      "Sign up",
+      "Username",
+      "eg. mike",
+      "Email",
+      "example@gmail.com",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Sign up with",
+      "Google",
+      "Sign Up",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_6",
+    "name": "SignUp",
+    "id": "754:382",
+    "size": [
+      360,
+      1165
+    ],
+    "text": [
+      "Add Image",
+      "Sign up",
+      "Username",
+      "eg. mike",
+      "Email",
+      "example@gmail.com",
+      "Phone Number",
+      "+233XXXXXXXXX",
+      "Sign up with",
+      "Google",
+      "Sign Up",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_7",
+    "name": "SignUp",
+    "id": "765:39",
+    "size": [
+      360,
+      1165
+    ],
+    "text": [
+      "Add Image",
+      "Sign up",
+      "Username",
+      "Kojo Kay",
+      "Email",
+      "kojokay23@gmail.com",
+      "Phone Number",
+      " +23354320125",
+      "Sign up with",
+      "Google",
+      "Sign Up",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_8",
+    "name": "SignUp",
+    "id": "765:81",
+    "size": [
+      360,
+      1165
+    ],
+    "text": [
+      "Add Image",
+      "Sign up",
+      "Username",
+      "Kojo Kay",
+      "Email",
+      "kojokay23@gmail.com",
+      "Phone Number",
+      " +23354320125",
+      "Sign up with",
+      "Google",
+      "Sign Up",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_9",
+    "name": "SignUp",
+    "id": "765:123",
+    "size": [
+      360,
+      1165
+    ],
+    "text": [
+      "Add Image",
+      "Sign up",
+      "Username",
+      "Kojo Kay",
+      "Email",
+      "kojokay23@gmail.com",
+      "Phone Number",
+      " +23354320125",
+      "Sign up with",
+      "Google",
+      "Sign Up",
+      "Accept Legal and Terms",
+      "Security and Privacy Policy"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_1",
+    "name": "Ellipse 1",
+    "id": "702:153",
+    "size": [
+      109,
+      109
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_2",
+    "name": "Ellipse 2",
+    "id": "702:154",
+    "size": [
+      109,
+      109
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_4",
+    "name": "Ellipse 4",
+    "id": "702:156",
+    "size": [
+      109,
+      109
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "ellipse_3",
+    "name": "Ellipse 3",
+    "id": "702:155",
+    "size": [
+      109,
+      109
+    ],
+    "text": []
+  },
+  {
+    "app": "riderapp",
+    "slug": "historoy_4",
+    "name": "historoy",
+    "id": "723:272",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signin_confirmation_code",
+    "name": "signin confirmation code",
+    "id": "740:193",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Send confirmation Code",
+      "4 Digit confirmation Pin",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_confirmation_code",
+    "name": "signUP confirmation code",
+    "id": "754:424",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Send confirmation Code",
+      "4 Digit confirmation Pin",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signin_code",
+    "name": "signin  code",
+    "id": "740:206",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Continue",
+      "2580",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Resend code in 49 seconds",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "signup_code",
+    "name": "signUP  code",
+    "id": "754:437",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Continue",
+      "3054",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Resend code in 49 seconds",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "code_2_2",
+    "name": "code 2",
+    "id": "740:220",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Continue",
+      "2580",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Resend code in 49 seconds",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "confirmation_code_2_2",
+    "name": "confirmation code 2",
+    "id": "740:234",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Send confirmation Code",
+      "4 Digit confirmation Pin",
+      "We sent a code via SMS to +233547499601.\r\nEnter it below:",
+      "Confirmation Phone\nNumber "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "settings_2",
+    "name": "settings",
+    "id": "740:248",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Settings",
+      "Profile Management",
+      "Security & Privacy",
+      "Help & Support",
+      "Report an issue",
+      "        ",
+      "App Version & Updates",
+      "Log Out"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "settings_3",
+    "name": "settings",
+    "id": "892:227",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Profile Management",
+      "Security & Privacy",
+      "Help & Support",
+      "Report an issue",
+      "        ",
+      "App Version & Updates",
+      "Log Out",
+      "Settings"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "home_5",
+    "name": "Home",
+    "id": "800:110",
+    "size": [
+      360,
+      803
+    ],
+    "text": [
+      "Available Pickups",
+      "Ongoing Pickups",
+      "Pending Pickups",
+      "History",
+      "kojo kay",
+      "Hello,",
+      "Performance"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "available_pickups_2",
+    "name": "Available Pickups",
+    "id": "828:618",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Available Pickups",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "26/09/2024",
+      "26/09/2024",
+      "26/09/2024",
+      "Domestic waste",
+      "Domestic waste",
+      "Domestic waste",
+      "Domestic waste"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "available_pickups_3",
+    "name": "Available Pickups",
+    "id": "828:774",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Available Pickups",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "26/09/2024",
+      "26/09/2024",
+      "26/09/2024",
+      "Domestic waste",
+      "Domestic waste",
+      "Domestic waste",
+      "Domestic waste"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "ongoing_pickups",
+    "name": "Ongoing Pickups",
+    "id": "828:808",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Ongoing Pickups",
+      " No Ongoing pickup available "
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "pending_pickups",
+    "name": "Pending Pickups",
+    "id": "828:841",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Pending Pickups",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Domestic waste"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "profile_settings_3",
+    "name": "profile settings",
+    "id": "870:255",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Save Changes",
+      "Personal Information",
+      "Username",
+      "Kojo Kay",
+      "Email",
+      "kojokay23@gmail.com",
+      "Gender",
+      "Male"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "profile_settings_4",
+    "name": "profile settings",
+    "id": "870:312",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Edit Profile",
+      "Personal Information",
+      "Username",
+      "Kojo Kay",
+      "Email",
+      "kojokay23@gmail.com",
+      "Gender",
+      "Male"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "historoy_5",
+    "name": "historoy",
+    "id": "870:344",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups ",
+      "History"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "historoy_02",
+    "name": "historoy 02",
+    "id": "870:577",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups ",
+      "History",
+      "Delete all",
+      "Sort by",
+      "Delete canceled pickups",
+      "Delete pickups only"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "historoy_3",
+    "name": "historoy 3",
+    "id": "870:648",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search here",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "Dansoman, Loso Park",
+      "26/09/2024",
+      "Domestic waste",
+      "for waste pickup on saturday 28th \nAugust 2024 8:00am",
+      "Payment  made for Ghc60.00",
+      "East Lagon, ",
+      "30/08/2024",
+      "Electrical waste",
+      "Darkuman, ",
+      "14/09/2024",
+      "Domestic waste canceled ",
+      "All",
+      "Pickups",
+      "Payment",
+      "Canceled Pickups ",
+      "History",
+      "Type",
+      "Name (A - Z)",
+      "Time (new - old)",
+      "Type",
+      "Delete all",
+      "Sort by",
+      "Delete canceled pickups",
+      "Delete pickups only"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "notifications_2",
+    "name": "Notifications",
+    "id": "870:747",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Search ",
+      "All",
+      "Pickups",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "8/8/24",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Sat",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Thurs",
+      "Lorem ipsum dolor sit amet, consectetur\nadipiscing elit.",
+      "Duis ac neque quis purus blandit cursus.",
+      "Sat",
+      "Notification"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "rif_2",
+    "name": "RIF",
+    "id": "892:307",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Report an Issue Form",
+      "Please use this form to report any issues\nyou are experiencing",
+      "Please describe the issue you are experiencing:",
+      "Send"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "performance",
+    "name": "performance",
+    "id": "985:132",
+    "size": [
+      360,
+      800
+    ],
+    "text": [
+      "Rider Performance",
+      "GHc",
+      "1078",
+      "Total Earnings ",
+      "Performance Graph view"
+    ]
+  },
+  {
+    "app": "riderapp",
+    "slug": "info_24dp_5f6368_fill1_wght400_grad0_opsz24_1",
+    "name": "info_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+    "id": "975:97",
+    "size": [
+      108,
+      108
+    ],
+    "text": []
+  }
+]

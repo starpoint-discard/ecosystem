@@ -1,0 +1,152 @@
+{
+  "app": "riderapp",
+  "slug": "billing_details",
+  "name": "Billing Details",
+  "id": "740:182",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "740:182",
+    "name": "Billing Details",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "740:183",
+        "name": "Billing Details",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 114,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Billing Details",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "740:184",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "740:185",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "740:186",
+        "name": "Rectangle 23",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 144,
+        "w": 267,
+        "h": 343,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 40
+      },
+      {
+        "id": "740:188",
+        "name": "Rectangle 25",
+        "type": "RECTANGLE",
+        "x": 47,
+        "y": 653,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "740:190",
+        "name": "Comfirm",
+        "type": "TEXT",
+        "x": 131,
+        "y": 667,
+        "w": 99,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Comfirm",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

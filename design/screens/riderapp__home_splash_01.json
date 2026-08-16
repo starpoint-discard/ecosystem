@@ -1,0 +1,93 @@
+{
+  "app": "riderapp",
+  "slug": "home_splash_01",
+  "name": "Home splash 01",
+  "id": "766:173",
+  "width": 360,
+  "height": 803,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "766:173",
+    "name": "Home splash 01",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 803,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "766:174",
+        "name": "Rectangle 18",
+        "type": "VECTOR",
+        "x": -29,
+        "y": 2,
+        "w": 389,
+        "h": 1259,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": [
+          0,
+          0,
+          40,
+          119
+        ]
+      },
+      {
+        "id": "766:175",
+        "name": "Welcome",
+        "type": "TEXT",
+        "x": 30,
+        "y": 672,
+        "w": 166,
+        "h": 139,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Welcome",
+          "font": {
+            "family": "Americans Classy",
+            "weight": 400,
+            "size": 60,
+            "lineHeight": 138.98,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

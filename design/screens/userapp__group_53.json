@@ -1,0 +1,144 @@
+{
+  "app": "userapp",
+  "slug": "group_53",
+  "name": "Group 53",
+  "id": "347:411",
+  "width": 298,
+  "height": 252,
+  "tree": {
+    "id": "347:411",
+    "name": "Group 53",
+    "type": "GROUP",
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 252,
+    "strokeWeight": 1,
+    "radius": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "children": [
+      {
+        "id": "347:397",
+        "name": "Ellipse 11",
+        "type": "ELLIPSE",
+        "x": 85,
+        "y": 0,
+        "w": 128,
+        "h": 128,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#5f6368"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "347:398",
+        "name": "Rectangle 39",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 85,
+        "w": 298,
+        "h": 167,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#5f6368"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "347:399",
+        "name": "info_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+        "type": "FRAME",
+        "x": 99,
+        "y": 14,
+        "w": 100,
+        "h": 100,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "347:400",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 107.33,
+            "y": 22.33,
+            "w": 83.33,
+            "h": 83.33,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d9d9d9"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "347:401",
+        "name": "To complete payment, you will receive a prompt to enter your mobile money PIN to confirm this transaction",
+        "type": "TEXT",
+        "x": 17,
+        "y": 162,
+        "w": 264,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "To complete payment, you will receive a prompt to\nenter your mobile money PIN to confirm this transaction",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 10,
+            "lineHeight": 12.1,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "347:402",
+        "name": "Approval Required",
+        "type": "TEXT",
+        "x": 39,
+        "y": 119,
+        "w": 220,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Approval Required",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      }
+    ]
+  }
+}

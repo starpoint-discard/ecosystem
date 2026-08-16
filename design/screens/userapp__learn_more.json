@@ -1,0 +1,260 @@
+{
+  "app": "userapp",
+  "slug": "learn_more",
+  "name": "Learn more",
+  "id": "382:834",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "382:834",
+    "name": "Learn more",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "382:840",
+        "name": "Learn more",
+        "type": "TEXT",
+        "x": 64.35,
+        "y": 62,
+        "w": 130,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Learn more",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "382:850",
+        "name": "Group 56",
+        "type": "GROUP",
+        "x": 30,
+        "y": 131,
+        "w": 299,
+        "h": 58,
+        "strokeWeight": 1,
+        "radius": 10,
+        "children": [
+          {
+            "id": "382:844",
+            "name": "Rectangle 47",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 131,
+            "w": 299,
+            "h": 58,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#312f2f"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 10
+          },
+          {
+            "id": "382:845",
+            "name": "About Us",
+            "type": "TEXT",
+            "x": 83,
+            "y": 151,
+            "w": 66,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "About Us",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "382:849",
+        "name": "Group 55",
+        "type": "GROUP",
+        "x": 30,
+        "y": 206,
+        "w": 299,
+        "h": 58,
+        "strokeWeight": 1,
+        "radius": 10,
+        "children": [
+          {
+            "id": "382:847",
+            "name": "Rectangle 48",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 206,
+            "w": 299,
+            "h": 58,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#312f2f"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 10
+          },
+          {
+            "id": "382:848",
+            "name": "Waste Types",
+            "type": "TEXT",
+            "x": 83,
+            "y": 226,
+            "w": 91,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Waste Types",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "382:851",
+        "name": "Group 57",
+        "type": "GROUP",
+        "x": 30,
+        "y": 281,
+        "w": 299,
+        "h": 58,
+        "strokeWeight": 1,
+        "radius": 10,
+        "children": [
+          {
+            "id": "382:852",
+            "name": "Rectangle 48",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 281,
+            "w": 299,
+            "h": 58,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#312f2f"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 10
+          },
+          {
+            "id": "382:853",
+            "name": "Refuse Bin Sizes",
+            "type": "TEXT",
+            "x": 83,
+            "y": 301,
+            "w": 118,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Refuse Bin Sizes",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "548:112",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 37,
+        "y": 70.38,
+        "w": 9,
+        "h": 13.54,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      }
+    ]
+  }
+}

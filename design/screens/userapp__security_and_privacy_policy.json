@@ -1,0 +1,268 @@
+{
+  "app": "userapp",
+  "slug": "security_and_privacy_policy",
+  "name": "Security and Privacy Policy",
+  "id": "546:299",
+  "width": 360,
+  "height": 3203,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "546:299",
+    "name": "Security and Privacy Policy",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 3203,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "546:300",
+        "name": "Effective Date: 1st October, 2024 Last Updated: 23rd October, 2024 At Star Point Discard, your privacy and data security are of utmost importance to us. This Security and Privacy Policy outlines how we collect, use, store, and protect your personal information when you use our refuse collection app (referred to as \"SPD App\"). By using the App, you agree to the terms set forth in this policy. If you do not agree with the terms, please discontinue use of the App. 1. Information We Collect We collect various types of information to provide and improve our services: A. Personal Information When you register or use the App, we collect personal information, including but not limited to: Name Email Address Phone Number Home/Service Address Payment Information (e.g., credit card details, mobile money accounts) This information is required to schedule refuse collections, process payments, and communicate with you. B. Usage Data We may also collect information about how you use the App, such as: Device Information (e.g., device model, operating system) App Interaction Data (e.g., which features you use, service requests, etc.) Geolocation Data (used for assigning and tracking riders) C. Transaction Data We collect and store information related to your transactions, such as: Collection requests Payment history Service frequency 2. How We Use Your Information We use your information to provide, maintain, and improve the services offered through the App. Specifically, we use it for: Service Provision: To process service requests, assign riders, and schedule pickups. Payment Processing: To facilitate secure payments through our app's payment platform. Communication: To send notifications, confirmations, service updates, and respond to inquiries. Enhancement of User Experience: To understand how users interact with the App and improve our services. Fraud Detection and Security: To protect against fraud, unauthorized access, and maintain the security of our systems. 3. Sharing Your Information We respect your privacy and will not share your personal information with third parties except in the following circumstances: A. Service Providers We may share your information with third-party service providers who help us operate the App (e.g., payment processors, cloud storage providers). These providers are contractually obligated to maintain the confidentiality of your information and use it only for the services they provide. B. Legal Compliance We may disclose your information if required to do so by law or in response to legal requests (e.g., court orders, subpoenas). C. Business Transfers In the event of a merger, acquisition, or asset sale, we may transfer your personal information as part of the transaction. 4. Data Security We take the security of your data seriously and implement various safeguards to protect your information: A. Encryption All sensitive data, including payment information, is encrypted using SSL (Secure Socket Layer) technology during transmission to protect it from unauthorized access. B. Access Control Access to your personal information is restricted to authorized personnel only, and we employ strict controls to ensure that only those with a legitimate need have access. C. Data Storage We store your information on secure servers and regularly audit our systems for potential security vulnerabilities. D. Authentication We use multi-factor authentication (where applicable) to ensure that only authorized users can access accounts and perform transactions. 5. Retention of Information We retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law. Transaction and Service Data: Kept for operational purposes and legal compliance. Account Information: Retained for the duration of your account's active status, or until you request deletion. 6. Your Privacy Rights You have the following rights regarding your personal information: A. Access and Correction You can access and update your personal information through the App. If you need assistance, you can contact us directly at starpointcompany1@gmail.com. B. Data Deletion You may request the deletion of your personal information by contacting us, though certain data may need to be retained for legal or operational reasons. C. Opt-out of Communications You can choose to opt out of non-essential communications (e.g., marketing emails) at any time by following the unsubscribe instructions provided in the messages. 7. Cookies and Tracking Technologies We may use cookies and similar tracking technologies to enhance your experience on the App. These technologies allow us to: Save your preferences Track usage statistics Improve service features You can control the use of cookies through your browser settings, though disabling them may affect your experience on the App. 8. Children’s Privacy Our services are not intended for individuals under the age of 15. We do not knowingly collect personal information from children. If we become aware that a child under 15 has provided us with personal data, we will take steps to delete such information. 9. Changes to This Policy We may update this Security and Privacy Policy from time to time. When we make changes, we will notify users by posting the updated policy within the App and updating the “Last Updated” date. 10. Contact Us If you have any questions or concerns regarding this Security and Privacy Policy, please contact us at: Star Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721   By using the App, you agree to this Security and Privacy Policy and consent to the collection and use of your personal information as described.",
+        "type": "TEXT",
+        "x": 31,
+        "y": 161,
+        "w": 300,
+        "h": 2869,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Effective Date: 1st October, 2024 Last Updated: 23rd October, 2024\n\nAt Star Point Discard, your privacy and data security are of utmost importance to us. This Security and Privacy Policy outlines how we collect, use, store, and protect your personal information when you use our refuse collection app (referred to as \"SPD App\").\nBy using the App, you agree to the terms set forth in this policy. If you do not agree with the terms, please discontinue use of the App.\n\n1. Information We Collect\nWe collect various types of information to provide and improve our services:\n\nA. Personal Information\nWhen you register or use the App, we collect personal information, including but not limited to:\nName\nEmail Address\nPhone Number\nHome/Service Address\nPayment Information (e.g., credit card details, mobile money accounts)\nThis information is required to schedule refuse collections, process payments, and communicate with you.\n\nB. Usage Data\nWe may also collect information about how you use the App, such as:\nDevice Information (e.g., device model, operating system)\nApp Interaction Data (e.g., which features you use, service requests, etc.)\nGeolocation Data (used for assigning and tracking riders)\n\nC. Transaction Data\nWe collect and store information related to your transactions, such as:\nCollection requests\nPayment history\nService frequency\n\n\n2. How We Use Your Information\nWe use your information to provide, maintain, and improve the services offered through the App. Specifically, we use it for:\nService Provision: To process service requests, assign riders, and schedule pickups.\nPayment Processing: To facilitate secure payments through our app's payment platform.\nCommunication: To send notifications, confirmations, service updates, and respond to inquiries.\nEnhancement of User Experience: To understand how users interact with the App and improve our services.\nFraud Detection and Security: To protect against fraud, unauthorized access, and maintain the security of our systems.\n\n\n3. Sharing Your Information\nWe respect your privacy and will not share your personal information with third parties except in the following circumstances:\n\nA. Service Providers\nWe may share your information with third-party service providers who help us operate the App (e.g., payment processors, cloud storage providers). These providers are contractually obligated to maintain the confidentiality of your information and use it only for the services they provide.\n\nB. Legal Compliance\nWe may disclose your information if required to do so by law or in response to legal requests (e.g., court orders, subpoenas).\n\nC. Business Transfers\nIn the event of a merger, acquisition, or asset sale, we may transfer your personal information as part of the transaction.\n\n\n4. Data Security\nWe take the security of your data seriously and implement various safeguards to protect your information:\n\nA. Encryption\nAll sensitive data, including payment information, is encrypted using SSL (Secure Socket Layer) technology during transmission to protect it from unauthorized access.\n\nB. Access Control\nAccess to your personal information is restricted to authorized personnel only, and we employ strict controls to ensure that only those with a legitimate need have access.\n\nC. Data Storage\nWe store your information on secure servers and regularly audit our systems for potential security vulnerabilities.\n\nD. Authentication\nWe use multi-factor authentication (where applicable) to ensure that only authorized users can access accounts and perform transactions.\n\n\n5. Retention of Information\nWe retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law.\nTransaction and Service Data: Kept for operational purposes and legal compliance.\nAccount Information: Retained for the duration of your account's active status, or until you request deletion.\n\n\n6. Your Privacy Rights\nYou have the following rights regarding your personal information:\n\nA. Access and Correction\nYou can access and update your personal information through the App. If you need assistance, you can contact us directly at starpointcompany1@gmail.com.\n\nB. Data Deletion\nYou may request the deletion of your personal information by contacting us, though certain data may need to be retained for legal or operational reasons.\n\nC. Opt-out of Communications\nYou can choose to opt out of non-essential communications (e.g., marketing emails) at any time by following the unsubscribe instructions provided in the messages.\n\n\n7. Cookies and Tracking Technologies\nWe may use cookies and similar tracking technologies to enhance your experience on the App. These technologies allow us to:\nSave your preferences\nTrack usage statistics\nImprove service features\nYou can control the use of cookies through your browser settings, though disabling them may affect your experience on the App.\n\n\n8. Children’s Privacy\nOur services are not intended for individuals under the age of 15. We do not knowingly collect personal information from children. If we become aware that a child under 15 has provided us with personal data, we will take steps to delete such information.\n\n\n9. Changes to This Policy\nWe may update this Security and Privacy Policy from time to time. When we make changes, we will notify users by posting the updated policy within the App and updating the “Last Updated” date.\n\n\n10. Contact Us\nIf you have any questions or concerns regarding this Security and Privacy Policy, please contact us at:\nStar Point Discard Email: starpointcompany1@gmail.com Phone: 233500819721  \nBy using the App, you agree to this Security and Privacy Policy and consent to the collection and use of your personal information as described.",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "546:301",
+        "name": "Security and Privacy Policy for SPD App",
+        "type": "TEXT",
+        "x": 31,
+        "y": 134,
+        "w": 233,
+        "h": 15,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Security and Privacy Policy for SPD App",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 12,
+            "lineHeight": 14.52,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "546:302",
+        "name": "Security and Privacy Policy",
+        "type": "TEXT",
+        "x": 62,
+        "y": 72,
+        "w": 266,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Security and Privacy Policy",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "546:303",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 38,
+        "y": 73,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "546:304",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 38.65,
+            "y": 74.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "546:305",
+        "name": "Sign in button",
+        "type": "FRAME",
+        "x": 38,
+        "y": 3055,
+        "w": 284,
+        "h": 54,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "546:306",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "x": 38,
+            "y": 3055,
+            "w": 284,
+            "h": 54,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 15
+          },
+          {
+            "id": "546:307",
+            "name": "Accept",
+            "type": "TEXT",
+            "x": 111,
+            "y": 3071,
+            "w": 138,
+            "h": 21,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#111111"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Accept",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 24,
+                "lineHeight": 29.05,
+                "letterSpacing": 0,
+                "align": "CENTER",
+                "valign": "TOP",
+                "case": "UPPER"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "546:308",
+        "name": "Line 22",
+        "type": "LINE",
+        "x": 30,
+        "y": 2968,
+        "w": 301,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1.5
+      },
+      {
+        "id": "546:309",
+        "name": "Line 23",
+        "type": "LINE",
+        "x": 29,
+        "y": 158,
+        "w": 302,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1.5
+      },
+      {
+        "id": "546:310",
+        "name": "Line 24",
+        "type": "LINE",
+        "x": 29,
+        "y": 192,
+        "w": 302,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "app": "userapp",
+  "slug": "arrow_back_ios_24dp_5f6368_fill1_wght400_grad0_opsz24_2",
+  "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+  "id": "382:841",
+  "width": 19,
+  "height": 19,
+  "tree": {
+    "id": "382:841",
+    "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 19,
+    "h": 19,
+    "strokeWeight": 1,
+    "clip": true
+  }
+}

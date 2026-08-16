@@ -1,0 +1,557 @@
+{
+  "app": "riderapp",
+  "slug": "profile_settings_3",
+  "name": "profile settings",
+  "id": "870:255",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "870:255",
+    "name": "profile settings",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "870:256",
+        "name": "Rectangle 30",
+        "type": "RECTANGLE",
+        "x": 54,
+        "y": 621,
+        "w": 253,
+        "h": 52,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#3d3d3d"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2,
+        "radius": 19
+      },
+      {
+        "id": "870:257",
+        "name": "Save Changes",
+        "type": "TEXT",
+        "x": 107,
+        "y": 632,
+        "w": 147,
+        "h": 30,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Save Changes",
+          "font": {
+            "family": "Poppins",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 30,
+            "letterSpacing": 0,
+            "align": "CENTER",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "870:258",
+        "name": "Line 13",
+        "type": "LINE",
+        "x": 9,
+        "y": 260,
+        "w": 343,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "870:259",
+        "name": "Personal Information",
+        "type": "TEXT",
+        "x": 77,
+        "y": 60,
+        "w": 205,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Personal Information",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "870:260",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 2",
+        "type": "FRAME",
+        "x": 45,
+        "y": 62,
+        "w": 19,
+        "h": 19,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "870:261",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 45.65,
+            "y": 63.99,
+            "w": 8.27,
+            "h": 15.01,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      },
+      {
+        "id": "870:262",
+        "name": "Group 40",
+        "type": "GROUP",
+        "x": 38,
+        "y": 298,
+        "w": 283,
+        "h": 262,
+        "strokeWeight": 1,
+        "radius": 13,
+        "children": [
+          {
+            "id": "870:263",
+            "name": "Group 37",
+            "type": "GROUP",
+            "x": 38,
+            "y": 298,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "870:264",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 323,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#7b7b75"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "870:265",
+                "name": "Username",
+                "type": "TEXT",
+                "x": 38,
+                "y": 298,
+                "w": 80,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Username",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "870:266",
+                "name": "Kojo Kay",
+                "type": "TEXT",
+                "x": 68,
+                "y": 338,
+                "w": 66,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Kojo Kay",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "870:267",
+            "name": "Group 38",
+            "type": "GROUP",
+            "x": 38,
+            "y": 398,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "870:268",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 423,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#7b7b75"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "870:269",
+                "name": "Email",
+                "type": "TEXT",
+                "x": 38,
+                "y": 398,
+                "w": 42,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Email",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "870:270",
+                "name": "kojokay23@gmail.com",
+                "type": "TEXT",
+                "x": 68,
+                "y": 438,
+                "w": 170,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "kojokay23@gmail.com",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "870:271",
+            "name": "Group 39",
+            "type": "GROUP",
+            "x": 38,
+            "y": 485,
+            "w": 283,
+            "h": 75,
+            "strokeWeight": 1,
+            "radius": 13,
+            "children": [
+              {
+                "id": "870:272",
+                "name": "Rectangle 31",
+                "type": "RECTANGLE",
+                "x": 38,
+                "y": 510,
+                "w": 283,
+                "h": 50,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#7b7b75"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#d9d9d9"
+                  }
+                ],
+                "strokeWeight": 2,
+                "radius": 13
+              },
+              {
+                "id": "870:273",
+                "name": "Gender",
+                "type": "TEXT",
+                "x": 38,
+                "y": 485,
+                "w": 58,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Gender",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 600,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              },
+              {
+                "id": "870:274",
+                "name": "Male",
+                "type": "TEXT",
+                "x": 68,
+                "y": 525,
+                "w": 37,
+                "h": 19,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1,
+                "text": {
+                  "characters": "Male",
+                  "font": {
+                    "family": "Inter",
+                    "weight": 400,
+                    "size": 16,
+                    "lineHeight": 19.36,
+                    "letterSpacing": 0,
+                    "align": "LEFT",
+                    "valign": "TOP"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "870:275",
+        "name": "Group 42",
+        "type": "GROUP",
+        "x": 127,
+        "y": 118,
+        "w": 108,
+        "h": 108,
+        "strokeWeight": 1,
+        "children": [
+          {
+            "id": "870:276",
+            "name": "Mask group",
+            "type": "GROUP",
+            "x": 127,
+            "y": 118,
+            "w": 108,
+            "h": 108,
+            "strokeWeight": 1,
+            "children": [
+              {
+                "id": "870:277",
+                "name": "Ellipse 9",
+                "type": "ELLIPSE",
+                "x": 127,
+                "y": 118,
+                "w": 108,
+                "h": 108,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokeWeight": 1
+              },
+              {
+                "id": "870:278",
+                "name": "IMG_0852 1",
+                "type": "RECTANGLE",
+                "x": 86,
+                "y": 105,
+                "w": 191,
+                "h": 339,
+                "fills": [
+                  {
+                    "type": "image",
+                    "imageRef": "c855e9658a8b2bc9454ac84f38cf602536f239c4",
+                    "scaleMode": "FILL"
+                  }
+                ],
+                "strokeWeight": 1
+              }
+            ]
+          },
+          {
+            "id": "870:279",
+            "name": "Ellipse 10",
+            "type": "ELLIPSE",
+            "x": 198,
+            "y": 189,
+            "w": 37,
+            "h": 37,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#aeaaaa"
+              }
+            ],
+            "strokeWeight": 1
+          },
+          {
+            "id": "870:280",
+            "name": "add_a_photo_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 1",
+            "type": "FRAME",
+            "x": 206,
+            "y": 195,
+            "w": 24,
+            "h": 24,
+            "strokeWeight": 1,
+            "clip": true,
+            "children": [
+              {
+                "id": "870:281",
+                "name": "Vector",
+                "type": "VECTOR",
+                "x": 207,
+                "y": 196,
+                "w": 22,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#212121"
+                  }
+                ],
+                "strokeWeight": 0.02500000037252903
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

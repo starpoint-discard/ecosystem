@@ -1,0 +1,579 @@
+{
+  "app": "riderapp",
+  "slug": "billing",
+  "name": "billing ",
+  "id": "892:278",
+  "width": 360,
+  "height": 921,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "892:278",
+    "name": "billing ",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 921,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "965:85",
+        "name": "Rectangle 57",
+        "type": "RECTANGLE",
+        "x": 57,
+        "y": 759,
+        "w": 138,
+        "h": 34,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#d9d9d900"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 15
+      },
+      {
+        "id": "892:280",
+        "name": "Rectangle 24",
+        "type": "RECTANGLE",
+        "x": 45,
+        "y": 822,
+        "w": 267,
+        "h": 53,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 20
+      },
+      {
+        "id": "892:281",
+        "name": "Job Complete",
+        "type": "TEXT",
+        "x": 119,
+        "y": 838,
+        "w": 121,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#000000"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Job Complete",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "964:100",
+        "name": "Rectangle 56",
+        "type": "RECTANGLE",
+        "x": 58,
+        "y": 102,
+        "w": 261,
+        "h": 268.48,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "257bd2c035af0ea64b89e4e1fa49a54b3c35799b",
+            "scaleMode": "FIT"
+          }
+        ],
+        "strokeWeight": 1,
+        "radius": 40
+      },
+      {
+        "id": "964:101",
+        "name": "Line 14",
+        "type": "LINE",
+        "x": 30,
+        "y": 430,
+        "w": 300,
+        "h": 0,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2
+      },
+      {
+        "id": "964:95",
+        "name": "Pickup details",
+        "type": "TEXT",
+        "x": 53,
+        "y": 471,
+        "w": 111,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup details",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:72",
+        "name": "Payment Status",
+        "type": "TEXT",
+        "x": 53,
+        "y": 664,
+        "w": 124,
+        "h": 19,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Payment Status",
+          "font": {
+            "family": "Inter",
+            "weight": 700,
+            "size": 16,
+            "lineHeight": 19.36,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:73",
+        "name": "Total Charge",
+        "type": "TEXT",
+        "x": 53,
+        "y": 723,
+        "w": 127,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Total Charge",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "964:96",
+        "name": "Pickup ID: DK101234",
+        "type": "TEXT",
+        "x": 66,
+        "y": 504,
+        "w": 128,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup ID: DK101234",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:74",
+        "name": "Pickup Location: Dansoman, Loso Park",
+        "type": "TEXT",
+        "x": 66,
+        "y": 529,
+        "w": 238,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup Location: Dansoman, Loso Park",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:75",
+        "name": "Waste Type: General Waste",
+        "type": "TEXT",
+        "x": 66,
+        "y": 554,
+        "w": 169,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Waste Type: General Waste",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:76",
+        "name": "Pickup Time: 06:00am-09/09/2024",
+        "type": "TEXT",
+        "x": 66,
+        "y": 579,
+        "w": 217,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pickup Time: 06:00am-09/09/2024",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:77",
+        "name": "Pick and Wash: Yes",
+        "type": "TEXT",
+        "x": 66,
+        "y": 604,
+        "w": 119,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Pick and Wash: Yes",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:78",
+        "name": "Payment method: Cash on pick-up",
+        "type": "TEXT",
+        "x": 66,
+        "y": 629,
+        "w": 213,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Payment method: Cash on pick-up",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:79",
+        "name": "Not paid / Pending",
+        "type": "TEXT",
+        "x": 66,
+        "y": 692,
+        "w": 115,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Not paid / Pending",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 13,
+            "lineHeight": 15.73,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "964:79",
+        "name": "GHc50.50",
+        "type": "TEXT",
+        "x": 66,
+        "y": 763,
+        "w": 123,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "GHc50.50",
+          "font": {
+            "family": "Inter",
+            "weight": 800,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "965:80",
+        "name": "Ellipse 13",
+        "type": "ELLIPSE",
+        "x": 30,
+        "y": 474,
+        "w": 13,
+        "h": 13,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "965:81",
+        "name": "Ellipse 14",
+        "type": "ELLIPSE",
+        "x": 30,
+        "y": 667,
+        "w": 13,
+        "h": 13,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "965:83",
+        "name": "Ellipse 15",
+        "type": "ELLIPSE",
+        "x": 30,
+        "y": 727,
+        "w": 13,
+        "h": 13,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "965:82",
+        "name": "Line 15",
+        "type": "LINE",
+        "x": 35,
+        "y": 481,
+        "w": 0,
+        "h": 186,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2
+      },
+      {
+        "id": "965:84",
+        "name": "Line 16",
+        "type": "LINE",
+        "x": 35,
+        "y": 551,
+        "w": 0,
+        "h": 186,
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 2
+      },
+      {
+        "id": "892:304",
+        "name": "Job Narration",
+        "type": "TEXT",
+        "x": 66,
+        "y": 55,
+        "w": 117,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Job Narration",
+          "font": {
+            "family": "Inter",
+            "weight": 400,
+            "size": 18,
+            "lineHeight": 21.78,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "892:305",
+        "name": "arrow_back_ios_24dp_5F6368_FILL1_wght400_GRAD0_opsz24 3",
+        "type": "FRAME",
+        "x": 33,
+        "y": 57,
+        "w": 20,
+        "h": 20,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "892:306",
+            "name": "Vector",
+            "type": "VECTOR",
+            "x": 33.69,
+            "y": 59.09,
+            "w": 8.71,
+            "h": 15.8,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 0.02500000037252903
+          }
+        ]
+      }
+    ]
+  }
+}

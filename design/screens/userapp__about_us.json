@@ -1,0 +1,393 @@
+{
+  "app": "userapp",
+  "slug": "about_us",
+  "name": "About US",
+  "id": "382:854",
+  "width": 360,
+  "height": 1286,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#111111"
+    }
+  ],
+  "tree": {
+    "id": "382:854",
+    "name": "About US",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 1286,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#111111"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "children": [
+      {
+        "id": "382:855",
+        "name": "About Us",
+        "type": "TEXT",
+        "x": 65.35,
+        "y": 50,
+        "w": 107,
+        "h": 29,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "About Us",
+          "font": {
+            "family": "Inter",
+            "weight": 500,
+            "size": 24,
+            "lineHeight": 29.05,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP"
+          }
+        }
+      },
+      {
+        "id": "382:856",
+        "name": "Vector",
+        "type": "VECTOR",
+        "x": 37,
+        "y": 58.38,
+        "w": 9,
+        "h": 13.54,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 0.02500000037252903
+      },
+      {
+        "id": "382:871",
+        "name": "spd logo 2 FIN 2",
+        "type": "RECTANGLE",
+        "x": 91,
+        "y": 124,
+        "w": 177,
+        "h": 103,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "28e26b8c5fbcbe5faf40341dc1376af31d85364e",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "444:449",
+        "name": "Frame 4",
+        "type": "FRAME",
+        "x": 24,
+        "y": 242,
+        "w": 311,
+        "h": 1163,
+        "strokeWeight": 1,
+        "clip": true,
+        "children": [
+          {
+            "id": "444:457",
+            "name": "In today's fast-paced world, managing waste effectively is more important than ever. Introducing Star Point Discard, the ultimate waste discard application designed to simplify and revolutionize how you handle waste, ensuring a cleaner environment and a more sustainable future.",
+            "type": "TEXT",
+            "x": 23,
+            "y": 242,
+            "w": 311,
+            "h": 281,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "In today's fast-paced world, managing waste effectively is more important than ever. Introducing Star Point Discard, the ultimate waste discard application designed to simplify and revolutionize how you handle waste, ensuring a cleaner environment and a more sustainable future.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:458",
+            "name": "Star Point Discard is a cutting-edge mobile application that connects users with a seamless, efficient, and environmentally responsible waste management service. Whether you're a homeowner, business owner, or community organizer, Star Point Discard makes it easier to discard waste responsibly without any hassle.",
+            "type": "TEXT",
+            "x": 26,
+            "y": 419,
+            "w": 309,
+            "h": 157,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Star Point Discard is a cutting-edge mobile application that connects users with a seamless, efficient, and environmentally responsible waste management service. Whether you're a homeowner, business owner, or community organizer, Star Point Discard makes it easier to discard waste responsibly without any hassle.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:472",
+            "name": "Rectangle 51",
+            "type": "RECTANGLE",
+            "x": 23,
+            "y": 592,
+            "w": 141,
+            "h": 28,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 6
+          },
+          {
+            "id": "444:478",
+            "name": "Rectangle 51",
+            "type": "RECTANGLE",
+            "x": 24,
+            "y": 784,
+            "w": 264,
+            "h": 28,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "radius": 6
+          },
+          {
+            "id": "444:473",
+            "name": "Key Features",
+            "type": "TEXT",
+            "x": 36,
+            "y": 597,
+            "w": 98,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#000000"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Key Features",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:479",
+            "name": "Why Choose Star Point Discard?",
+            "type": "TEXT",
+            "x": 37,
+            "y": 789,
+            "w": 243,
+            "h": 18,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#000000"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Why Choose Star Point Discard?",
+              "font": {
+                "family": "Inter",
+                "weight": 900,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:475",
+            "name": "Convenient Waste Scheduling Smart Sorting Eco-Friendly Disposal Real-Time Tracking Rewards and Incentives Community Impact Easy-to-Use Interface",
+            "type": "TEXT",
+            "x": 44,
+            "y": 632,
+            "w": 237,
+            "h": 126,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Convenient Waste Scheduling\nSmart Sorting \nEco-Friendly Disposal\nReal-Time Tracking\nRewards and Incentives\nCommunity Impact\nEasy-to-Use Interface",
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:480",
+            "name": "Star Point Discard is not just another waste management app; it's a movement towards a greener and more sustainable planet. We believe that by empowering individuals and businesses with the right tools, we can collectively make a significant impact on the environment.",
+            "type": "TEXT",
+            "x": 24,
+            "y": 824,
+            "w": 311,
+            "h": 133,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "Star Point Discard is not just another waste management app; it's a movement towards a greener and more sustainable planet. We believe that by empowering individuals and businesses with the right tools, we can collectively make a significant impact on the environment.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          },
+          {
+            "id": "444:481",
+            "name": "With Star Point Discard, you're not just discarding waste; you're contributing to a cleaner, greener future. Join the Star Point Discard community today and be part of the solution to global waste challenges. Together, let's turn waste into a resource and make the world a better place for future generations.",
+            "type": "TEXT",
+            "x": 24,
+            "y": 1001,
+            "w": 311,
+            "h": 153,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "strokeWeight": 1,
+            "text": {
+              "characters": "With Star Point Discard, you're not just discarding waste; you're contributing to a cleaner, greener future. Join the Star Point Discard community today and be part of the solution to global waste challenges. Together, let's turn waste into a resource and make the world a better place for future generations.",
+              "font": {
+                "family": "Inter",
+                "weight": 400,
+                "size": 15,
+                "lineHeight": 18.15,
+                "letterSpacing": 0,
+                "align": "LEFT",
+                "valign": "TOP"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "548:114",
+        "name": "Legal and Terms",
+        "type": "TEXT",
+        "x": 24,
+        "y": 1173,
+        "w": 159,
+        "h": 24,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokeWeight": 1,
+        "text": {
+          "characters": "Legal and Terms",
+          "font": {
+            "family": "Inter",
+            "weight": 600,
+            "size": 20,
+            "lineHeight": 24.2,
+            "letterSpacing": 0,
+            "align": "LEFT",
+            "valign": "TOP",
+            "decoration": "UNDERLINE"
+          }
+        }
+      },
+      {
+        "id": "444:482",
+        "name": "spd logo PATTERN 1",
+        "type": "RECTANGLE",
+        "x": 0,
+        "y": 1,
+        "w": 360,
+        "h": 799,
+        "opacity": 0.5,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "9d297c3c44beda2cf2b4bc5a5438f5d78e11e2c8",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}

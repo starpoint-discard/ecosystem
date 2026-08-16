@@ -1,0 +1,76 @@
+{
+  "app": "riderapp",
+  "slug": "splash01",
+  "name": "splash01",
+  "id": "740:276",
+  "width": 360,
+  "height": 800,
+  "background": [
+    {
+      "type": "solid",
+      "color": "#3d3d3d"
+    }
+  ],
+  "tree": {
+    "id": "740:276",
+    "name": "splash01",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 800,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#3d3d3d"
+      }
+    ],
+    "strokes": [
+      {
+        "type": "solid",
+        "color": "#000000"
+      },
+      {
+        "type": "solid",
+        "color": "#00000033"
+      }
+    ],
+    "strokeWeight": 1,
+    "clip": true,
+    "children": [
+      {
+        "id": "754:310",
+        "name": "Rectangle 48",
+        "type": "RECTANGLE",
+        "x": -20,
+        "y": -44,
+        "w": 400,
+        "h": 888,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#fffdfd"
+          }
+        ],
+        "strokeWeight": 1
+      },
+      {
+        "id": "754:278",
+        "name": "spd logo FIN 1",
+        "type": "RECTANGLE",
+        "x": 51,
+        "y": 308,
+        "w": 258,
+        "h": 184,
+        "fills": [
+          {
+            "type": "image",
+            "imageRef": "7e283064d5ebba84e0b561d33b8dfa34f81c3a32",
+            "scaleMode": "FILL"
+          }
+        ],
+        "strokeWeight": 1
+      }
+    ]
+  }
+}
