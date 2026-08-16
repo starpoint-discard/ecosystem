@@ -14,7 +14,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 2 | Auth end to end | **done and verified** |
 | 3 | Request pickup + rider claim | **done and verified** |
 | 4 | Fulfilment, tracking, completion | **done and verified** |
-| 5 | Payments, subscriptions, event plans | not started |
+| 5 | Payments, subscriptions, event plans | **done and verified** |
 | 6 | Support and content | not started |
 | 7 | Admin operations | not started |
 | 8 | Hardening and release | not started |
@@ -488,3 +488,90 @@ duplicated on reroute, that the heartbeat records position and recomputes ETA in
 one call, that one slow sample cannot swing the countdown, that a rider cannot
 push against someone else's job, and that contact details appear and disappear
 with the job on both sides.
+
+---
+
+## Slice 5
+
+Mobile money payments, subscriptions, event plans and rider payouts.
+
+### Money never moves on a client's say so
+
+`begin_payment` starts a charge; `settle_payment` is what marks money as
+received, and it is **closed to clients entirely**. Only the payment service
+(service role, an Edge Function) can call it, and the function re-checks
+`is_privileged()` itself, so the grant is the outer of two locks. A test asserts
+a customer calling it directly is refused and the status is unchanged.
+
+The provider integration sits outside the database on purpose: Postgres has no
+business making outbound HTTP calls on a user's request path. Swapping mobile
+money providers never touches app code.
+
+### Concurrency, which is where payment bugs actually live
+
+| Hazard | Guard |
+|---|---|
+| Double tap on Confirm | `begin_payment` locks the target row, then returns the existing charge |
+| Two concurrent charges | partial unique index on live payments per pickup |
+| Replayed provider webhook | settling an already settled payment is a no-op, `paid_at` unchanged |
+| One provider charge settling two payments | unique index on `(provider, provider_reference)` |
+| Double payout request | earnings are locked and claimed in the same transaction |
+
+All five are asserted.
+
+### The Confirm payment sheet
+
+Follows the Figma frame: the 316x141 card at radius 20 on `#312f2f`, the
+authorisation line in 10/300, the rule, and the CANCEL and SEND pair in 14/700.
+It reads like the USSD prompt a Ghanaian customer already knows, because that is
+what they are about to approve on their handset.
+
+After SEND it **waits on the payment row over Realtime** rather than closing
+optimistically. A charge is only real once the provider settles it, and
+pretending otherwise is how a customer ends up believing they paid when they did
+not.
+
+### Subscriptions
+
+Created **past due, not active**: entitlement begins when the money lands, not
+when the button is tapped. An active subscription discounts the base price of a
+booking, cancelling a pickup hands the allowance back, and cancelling the
+subscription keeps the period already paid for. All asserted.
+
+### Deviation from the design
+
+The Figma subscription screen renders the three plans as flat images, which
+cannot carry a price that changes. These are real cards built from
+`subscription_plans`, so a price change is a data change rather than a redesign.
+The Event Plan screen's single "Contact Info." field is split into name and
+phone, because the database validates the number and cannot do that on a blob of
+free text.
+
+### Bugs found and fixed
+
+Three functions were dead on arrival, all caught by the suite:
+
+1. **`begin_payment` never ran.** A `case` over string literals is text and will
+   not coerce into the `payment_status` enum, so every charge failed at insert.
+2. **`request_payout` never ran.** `select sum(...) ... for update` is rejected:
+   FOR UPDATE cannot be combined with an aggregate. The lock and the total now
+   run as two statements against the same set.
+3. **`settle_payment` was unreachable.** Revoking EXECUTE from PUBLIC also
+   removed it from `service_role`, and PostgREST hides functions the calling
+   role cannot execute, so the payment service got "function not found" rather
+   than a permission error.
+
+The enum-cast fault had now appeared three times (`review_rider`,
+`begin_payment`, `settle_payment`), so every migration was scanned for the same
+shape. `settle_payment` was the last one; the remaining `case` assignments
+target text, boolean or timestamp columns where the coercion is legitimate.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite | 135 tests, 132 pass, 3 skipped, 0 fail |
+| user app | analyze clean, 77 tests, debug APK built |
+| rider app | analyze clean, 77 tests, debug APK built |
+
+Every tile on the customer home screen now leads to a working feature.

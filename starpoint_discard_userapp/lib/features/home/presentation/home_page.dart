@@ -181,8 +181,8 @@ class _ActionGrid extends StatelessWidget {
   static const _actions = <(String, IconData, String?)>[
     ('Request Pickup', Symbols.add_task, Routes.requestPickup),
     ('Manage Pickups', Symbols.task_alt, Routes.managePickups),
-    ('SPD Subscription', Symbols.workspace_premium, null),
-    ('Event Plan', Symbols.stadium, null),
+    ('SPD Subscription', Symbols.workspace_premium, Routes.subscription),
+    ('Event Plan', Symbols.stadium, Routes.eventPlan),
     ('Learn More', Symbols.developer_guide, '${Routes.legal}?slug=learn_more'),
     ('Request History', Symbols.history, Routes.requestHistory),
   ];

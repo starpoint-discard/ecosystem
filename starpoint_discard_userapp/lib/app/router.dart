@@ -10,6 +10,8 @@ import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/content/presentation/content_page_view.dart';
 import '../features/pickups/presentation/request_pickup_page.dart';
+import '../features/payments/presentation/event_plan_page.dart';
+import '../features/payments/presentation/subscription_page.dart';
 import '../features/pickups/presentation/manage_pickups_page.dart';
 import '../features/tracking/presentation/track_pickup_page.dart';
 import '../features/design_system/presentation/design_system_page.dart';
@@ -26,6 +28,8 @@ abstract final class Routes {
   static const legal = '/legal';
   static const home = '/home';
   static const requestPickup = '/request-pickup';
+  static const subscription = '/subscription';
+  static const eventPlan = '/event-plan';
   static const managePickups = '/manage-pickups';
   static const requestHistory = '/request-history';
   static const trackPickup = '/track';
@@ -119,6 +123,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.requestPickup,
         name: 'requestPickup',
         builder: (context, state) => const RequestPickupPage(),
+      ),
+      GoRoute(
+        path: Routes.subscription,
+        name: 'subscription',
+        builder: (context, state) => const SubscriptionPage(),
+      ),
+      GoRoute(
+        path: Routes.eventPlan,
+        name: 'eventPlan',
+        builder: (context, state) => const EventPlanPage(),
       ),
       GoRoute(
         path: Routes.managePickups,
