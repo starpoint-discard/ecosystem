@@ -1,0 +1,8 @@
+# Copy to android/key.properties on the release machine. Never commit it.
+# Generate a keystore with:
+#   keytool -genkey -v -keystore spd-release.jks -keyalg RSA -keysize 2048 \
+#           -validity 10000 -alias spd
+storePassword=
+keyPassword=
+keyAlias=spd
+storeFile=/absolute/path/to/spd-release.jks

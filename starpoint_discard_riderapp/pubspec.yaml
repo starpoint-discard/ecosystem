@@ -28,6 +28,9 @@ dependencies:
   url_launcher: ^6.3.1
 
 dev_dependencies:
+  # Generates launcher icons and the splash screen from the Figma logo.
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.4
   flutter_test:
     sdk: flutter
   integration_test:
@@ -66,3 +69,20 @@ flutter:
       fonts:
         - asset: assets/fonts/Poppins-Bold.ttf
           weight: 700
+
+# Launcher icon, generated from the Figma logo asset.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/logo.png
+  adaptive_icon_background: "#111111"
+  adaptive_icon_foreground: assets/images/logo.png
+  remove_alpha_ios: true
+
+# Splash, matching the dark design so there is no white flash at launch.
+flutter_native_splash:
+  color: "#111111"
+  image: assets/images/logo.png
+  android_12:
+    color: "#111111"
+    image: assets/images/logo.png

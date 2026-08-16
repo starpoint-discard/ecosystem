@@ -17,7 +17,9 @@ import 'geo_models.dart';
 /// agent and modest request rates, so this client sends one and debounces search.
 class GeoService {
   GeoService({HttpClient? httpClient})
-      : _http = httpClient ?? (HttpClient()..connectionTimeout = const Duration(seconds: 10));
+    : _http =
+          httpClient ??
+          (HttpClient()..connectionTimeout = const Duration(seconds: 10));
 
   final HttpClient _http;
 
@@ -27,46 +29,58 @@ class GeoService {
   DateTime _lastRequest = DateTime.fromMillisecondsSinceEpoch(0);
 
   Future<Result<GeoPlace>> reverseGeocode(LatLng position) async {
-    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/reverse').replace(queryParameters: {
-      'lat': position.latitude.toString(),
-      'lon': position.longitude.toString(),
-      'format': 'jsonv2',
-      'addressdetails': '1',
-    });
+    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/reverse').replace(
+      queryParameters: {
+        'lat': position.latitude.toString(),
+        'lon': position.longitude.toString(),
+        'format': 'jsonv2',
+        'addressdetails': '1',
+      },
+    );
     final result = await _getJson(uri, throttle: true);
     return result.map(
-      (json) => _placeFromNominatim(json as Map<String, dynamic>, fallback: position),
+      (json) =>
+          _placeFromNominatim(json as Map<String, dynamic>, fallback: position),
     );
   }
 
   /// Free text search, biased to Ghana since that is where the service operates.
-  Future<Result<List<GeoPlace>>> search(String query, {String countryCodes = 'gh'}) async {
+  Future<Result<List<GeoPlace>>> search(
+    String query, {
+    String countryCodes = 'gh',
+  }) async {
     if (query.trim().length < 3) return const Ok([]);
-    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/search').replace(queryParameters: {
-      'q': query.trim(),
-      'format': 'jsonv2',
-      'addressdetails': '1',
-      'limit': '8',
-      'countrycodes': countryCodes,
-    });
+    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/search').replace(
+      queryParameters: {
+        'q': query.trim(),
+        'format': 'jsonv2',
+        'addressdetails': '1',
+        'limit': '8',
+        'countrycodes': countryCodes,
+      },
+    );
     final result = await _getJson(uri, throttle: true);
-    return result.map((json) => (json as List)
-        .cast<Map<String, dynamic>>()
-        .map((e) => _placeFromNominatim(e))
-        .toList(growable: false));
+    return result.map(
+      (json) => (json as List)
+          .cast<Map<String, dynamic>>()
+          .map((e) => _placeFromNominatim(e))
+          .toList(growable: false),
+    );
   }
 
   /// Driving route for rider navigation, with turn by turn steps.
   Future<Result<GeoRoute>> route(LatLng from, LatLng to) async {
-    final coords = '${from.longitude},${from.latitude};${to.longitude},${to.latitude}';
-    final uri = Uri.parse('${SpdEnv.osrmBaseUrl}/route/v1/driving/$coords').replace(
-      queryParameters: {
-        'overview': 'full',
-        'geometries': 'polyline6',
-        'steps': 'true',
-        'annotations': 'false',
-      },
-    );
+    final coords =
+        '${from.longitude},${from.latitude};${to.longitude},${to.latitude}';
+    final uri = Uri.parse('${SpdEnv.osrmBaseUrl}/route/v1/driving/$coords')
+        .replace(
+          queryParameters: {
+            'overview': 'full',
+            'geometries': 'polyline6',
+            'steps': 'true',
+            'annotations': 'false',
+          },
+        );
     final result = await _getJson(uri);
     return switch (result) {
       Err(:final failure) => Err(failure),
@@ -77,7 +91,9 @@ class GeoService {
   Result<GeoRoute> _routeFromOsrm(Map<String, dynamic> json) {
     final routes = json['routes'] as List?;
     if (json['code'] != 'Ok' || routes == null || routes.isEmpty) {
-      return const Err(Failure(FailureKind.notFound, 'No route to that location.'));
+      return const Err(
+        Failure(FailureKind.notFound, 'No route to that location.'),
+      );
     }
     final route = routes.first as Map<String, dynamic>;
     final steps = <RouteStep>[];
@@ -86,22 +102,29 @@ class GeoService {
         final s = step as Map<String, dynamic>;
         final loc = (s['maneuver'] as Map?)?['location'] as List?;
         if (loc == null) continue;
-        steps.add(RouteStep(
-          instruction: _instruction(s),
-          distanceMetres: (s['distance'] as num).toDouble(),
-          duration: Duration(seconds: (s['duration'] as num).round()),
-          location: LatLng((loc[1] as num).toDouble(), (loc[0] as num).toDouble()),
-        ));
+        steps.add(
+          RouteStep(
+            instruction: _instruction(s),
+            distanceMetres: (s['distance'] as num).toDouble(),
+            duration: Duration(seconds: (s['duration'] as num).round()),
+            location: LatLng(
+              (loc[1] as num).toDouble(),
+              (loc[0] as num).toDouble(),
+            ),
+          ),
+        );
       }
     }
     final geometry = route['geometry'] as String;
-    return Ok(GeoRoute(
-      points: decodePolyline(geometry, precision: 6),
-      distanceMetres: (route['distance'] as num).toDouble(),
-      duration: Duration(seconds: (route['duration'] as num).round()),
-      steps: steps,
-      encodedGeometry: geometry,
-    ));
+    return Ok(
+      GeoRoute(
+        points: decodePolyline(geometry, precision: 6),
+        distanceMetres: (route['distance'] as num).toDouble(),
+        duration: Duration(seconds: (route['duration'] as num).round()),
+        steps: steps,
+        encodedGeometry: geometry,
+      ),
+    );
   }
 
   /// OSRM returns a manoeuvre plus a road name rather than a ready sentence.
@@ -121,7 +144,9 @@ class GeoService {
       'new name' || 'continue' => 'Continue ${modifier ?? 'straight'}',
       _ => 'Turn ${modifier ?? ''}'.trim(),
     };
-    return road == null || road.isEmpty || type == 'arrive' ? action : '$action onto $road';
+    return road == null || road.isEmpty || type == 'arrive'
+        ? action
+        : '$action onto $road';
   }
 
   GeoPlace _placeFromNominatim(Map<String, dynamic> json, {LatLng? fallback}) {
@@ -152,7 +177,9 @@ class GeoService {
     try {
       if (throttle) {
         final since = DateTime.now().difference(_lastRequest);
-        if (since < _minRequestGap) await Future<void>.delayed(_minRequestGap - since);
+        if (since < _minRequestGap) {
+          await Future<void>.delayed(_minRequestGap - since);
+        }
         _lastRequest = DateTime.now();
       }
 
@@ -161,23 +188,39 @@ class GeoService {
       request.headers.set(HttpHeaders.userAgentHeader, SpdEnv.userAgent);
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
 
-      final response = await request.close().timeout(const Duration(seconds: 20));
+      final response = await request.close().timeout(
+        const Duration(seconds: 20),
+      );
       final body = await response.transform(utf8.decoder).join();
 
       if (response.statusCode == 429) {
-        return const Err(Failure(FailureKind.rateLimited, 'Too many requests. Try again shortly.'));
+        return const Err(
+          Failure(
+            FailureKind.rateLimited,
+            'Too many requests. Try again shortly.',
+          ),
+        );
       }
       if (response.statusCode >= 400) {
-        return Err(Failure(FailureKind.server, 'Location service unavailable.',
-            code: '${response.statusCode}'));
+        return Err(
+          Failure(
+            FailureKind.server,
+            'Location service unavailable.',
+            code: '${response.statusCode}',
+          ),
+        );
       }
       return Ok(jsonDecode(body) as Object);
     } on SocketException {
       return const Err(Failure.network());
     } on TimeoutException {
-      return const Err(Failure(FailureKind.timeout, 'Location lookup timed out.'));
+      return const Err(
+        Failure(FailureKind.timeout, 'Location lookup timed out.'),
+      );
     } catch (error) {
-      return Err(Failure(FailureKind.unknown, 'Location lookup failed.', cause: error));
+      return Err(
+        Failure(FailureKind.unknown, 'Location lookup failed.', cause: error),
+      );
     }
   }
 

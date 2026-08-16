@@ -63,7 +63,10 @@ class SubscriptionPage extends ConsumerWidget {
                 onPay: () => _pay(context, ref, current.value!),
               ),
               const SizedBox(height: SpdSpacing.s24),
-              Text('Other plans', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+              Text(
+                'Other plans',
+                style: SpdText.headlineSmall.copyWith(fontSize: 20),
+              ),
               const SizedBox(height: SpdSpacing.s12),
             ],
             for (final (index, plan) in list.indexed)
@@ -87,7 +90,11 @@ class SubscriptionPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _subscribe(BuildContext context, WidgetRef ref, SubscriptionPlan plan) async {
+  Future<void> _subscribe(
+    BuildContext context,
+    WidgetRef ref,
+    SubscriptionPlan plan,
+  ) async {
     final result = await ref.read(paymentRepositoryProvider).subscribe(plan.id);
     if (!context.mounted) return;
 
@@ -102,7 +109,11 @@ class SubscriptionPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _pay(BuildContext context, WidgetRef ref, Subscription subscription) async {
+  Future<void> _pay(
+    BuildContext context,
+    WidgetRef ref,
+    Subscription subscription,
+  ) async {
     final payment = await showConfirmPaymentSheet(
       context,
       amount: subscription.price,
@@ -116,7 +127,11 @@ class SubscriptionPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _cancel(BuildContext context, WidgetRef ref, Subscription subscription) async {
+  Future<void> _cancel(
+    BuildContext context,
+    WidgetRef ref,
+    Subscription subscription,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -143,7 +158,9 @@ class SubscriptionPage extends ConsumerWidget {
     );
     if (confirmed != true || !context.mounted) return;
 
-    final result = await ref.read(paymentRepositoryProvider).cancelSubscription(subscription.id);
+    final result = await ref
+        .read(paymentRepositoryProvider)
+        .cancelSubscription(subscription.id);
     if (!context.mounted) return;
 
     switch (result) {
@@ -188,7 +205,9 @@ class _CurrentSubscription extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  subscription.planName.isEmpty ? 'Your plan' : subscription.planName,
+                  subscription.planName.isEmpty
+                      ? 'Your plan'
+                      : subscription.planName,
                   style: SpdText.headlineSmall.copyWith(fontSize: 20),
                 ),
               ),
@@ -213,10 +232,16 @@ class _CurrentSubscription extends StatelessWidget {
           ),
           const SizedBox(height: SpdSpacing.s16),
           if (needsPayment)
-            SpdPrimaryButton(label: 'Pay GHS ${subscription.price.toStringAsFixed(2)}',
-                height: 48, onPressed: onPay)
+            SpdPrimaryButton(
+              label: 'Pay GHS ${subscription.price.toStringAsFixed(2)}',
+              height: 48,
+              onPressed: onPay,
+            )
           else
-            OutlinedButton(onPressed: onCancel, child: const Text('Cancel subscription')),
+            OutlinedButton(
+              onPressed: onCancel,
+              child: const Text('Cancel subscription'),
+            ),
         ],
       ),
     );
@@ -254,11 +279,16 @@ class _PlanCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(plan.name, style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+                    Text(
+                      plan.name,
+                      style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                    ),
                     const SizedBox(height: SpdSpacing.s4),
                     Text(
                       plan.allowanceLabel,
-                      style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+                      style: SpdText.labelMedium.copyWith(
+                        color: SpdColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -272,7 +302,9 @@ class _PlanCard extends StatelessWidget {
                   ),
                   Text(
                     'per ${plan.billingInterval}',
-                    style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                    style: SpdText.labelSmall.copyWith(
+                      color: SpdColors.textTertiary,
+                    ),
                   ),
                 ],
               ),
@@ -281,7 +313,10 @@ class _PlanCard extends StatelessWidget {
           const SizedBox(height: SpdSpacing.s12),
           Text(
             plan.description,
-            style: SpdText.bodyMedium.copyWith(fontSize: 15, color: SpdColors.textSecondary),
+            style: SpdText.bodyMedium.copyWith(
+              fontSize: 15,
+              color: SpdColors.textSecondary,
+            ),
           ),
           if (plan.features.isNotEmpty) ...[
             const SizedBox(height: SpdSpacing.s12),
@@ -291,12 +326,19 @@ class _PlanCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Symbols.check_circle, fill: 1, size: 18, color: SpdColors.success),
+                    const Icon(
+                      Symbols.check_circle,
+                      fill: 1,
+                      size: 18,
+                      color: SpdColors.success,
+                    ),
                     const SizedBox(width: SpdSpacing.s8),
                     Expanded(
                       child: Text(
                         feature,
-                        style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                        style: SpdText.bodySmall.copyWith(
+                          color: SpdColors.textSecondary,
+                        ),
                       ),
                     ),
                   ],

@@ -45,7 +45,9 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
       final list = next.valueOrNull;
       if (list == null || list.isEmpty) return;
       if (ref.read(requestPickupControllerProvider).address != null) return;
-      ref.read(requestPickupControllerProvider.notifier).selectAddress(list.first);
+      ref
+          .read(requestPickupControllerProvider.notifier)
+          .selectAddress(list.first);
     });
 
     return Scaffold(
@@ -63,18 +65,26 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
           child: CircularProgressIndicator(color: SpdColors.textPrimary),
         ),
         error: (error, _) => _ErrorView(
-          message: error is Failure ? error.message : 'Could not load the catalogue.',
+          message: error is Failure
+              ? error.message
+              : 'Could not load the catalogue.',
           onRetry: () => ref.invalidate(catalogueProvider),
         ),
         data: (data) => ListView(
-          padding: const EdgeInsets.fromLTRB(38, SpdSpacing.s8, 38, SpdSpacing.s40),
+          padding: const EdgeInsets.fromLTRB(
+            38,
+            SpdSpacing.s8,
+            38,
+            SpdSpacing.s40,
+          ),
           children: [
             _AddressPicker(
               addresses: addresses,
               selected: state.address,
               mapController: _mapController,
-              onSelect: (a) =>
-                  ref.read(requestPickupControllerProvider.notifier).selectAddress(a),
+              onSelect: (a) => ref
+                  .read(requestPickupControllerProvider.notifier)
+                  .selectAddress(a),
             ),
             const SizedBox(height: SpdSpacing.s24),
             _Dropdown<WasteType>(
@@ -84,14 +94,16 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
               items: data.wasteTypes,
               labelOf: (w) => w.name,
               leadingOf: (w) => _StreamDot(color: _parseHex(w.accentColor)),
-              onSelected: (w) =>
-                  ref.read(requestPickupControllerProvider.notifier).selectWasteType(w),
+              onSelected: (w) => ref
+                  .read(requestPickupControllerProvider.notifier)
+                  .selectWasteType(w),
             ),
             const SizedBox(height: SpdSpacing.s16),
             _ScheduleField(
               value: state.scheduledFor,
-              onSelected: (when) =>
-                  ref.read(requestPickupControllerProvider.notifier).selectSchedule(when),
+              onSelected: (when) => ref
+                  .read(requestPickupControllerProvider.notifier)
+                  .selectSchedule(when),
             ),
             const SizedBox(height: SpdSpacing.s16),
             _Dropdown<BinSize>(
@@ -100,8 +112,9 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
               value: state.binSize,
               items: data.binSizes,
               labelOf: (b) => b.name,
-              onSelected: (b) =>
-                  ref.read(requestPickupControllerProvider.notifier).selectBinSize(b),
+              onSelected: (b) => ref
+                  .read(requestPickupControllerProvider.notifier)
+                  .selectBinSize(b),
             ),
             const SizedBox(height: SpdSpacing.s24),
             for (final addon in data.addons)
@@ -110,11 +123,15 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
                 subtitle: 'GHS ${addon.price.toStringAsFixed(2)}',
                 selected: state.selectedAddonIds.contains(addon.id),
                 isCheckbox: true,
-                onTap: () =>
-                    ref.read(requestPickupControllerProvider.notifier).toggleAddon(addon.id),
+                onTap: () => ref
+                    .read(requestPickupControllerProvider.notifier)
+                    .toggleAddon(addon.id),
               ),
             const SizedBox(height: SpdSpacing.s24),
-            Text('Select payment method', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+            Text(
+              'Select payment method',
+              style: SpdText.headlineSmall.copyWith(fontSize: 20),
+            ),
             const SizedBox(height: SpdSpacing.s8),
             for (final method in PaymentMethod.values)
               _RadioRow(
@@ -139,7 +156,9 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
   }
 
   Future<void> _submit() async {
-    final pickup = await ref.read(requestPickupControllerProvider.notifier).submit();
+    final pickup = await ref
+        .read(requestPickupControllerProvider.notifier)
+        .submit();
     if (!mounted) return;
 
     if (pickup == null) {
@@ -164,10 +183,10 @@ class _StreamDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: 19,
-        height: 19,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      );
+    width: 19,
+    height: 19,
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  );
 }
 
 /// Search bar, map and the resolved address, as one block.
@@ -213,8 +232,9 @@ class _AddressPicker extends ConsumerWidget {
                   bottom: SpdSpacing.s24,
                   child: SpdMapControls(
                     controller: mapController,
-                    onRecentre:
-                        selected == null ? null : () => mapController.move(centre, 16),
+                    onRecentre: selected == null
+                        ? null
+                        : () => mapController.move(centre, 16),
                   ),
                 ),
               ],
@@ -285,10 +305,16 @@ class _AddressPicker extends ConsumerWidget {
                 title: Text(address.label, style: SpdText.titleSmall),
                 subtitle: Text(
                   address.summary,
-                  style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                  style: SpdText.bodySmall.copyWith(
+                    color: SpdColors.textSecondary,
+                  ),
                 ),
                 trailing: selected?.id == address.id
-                    ? const Icon(Symbols.check_circle, fill: 1, color: SpdColors.success)
+                    ? const Icon(
+                        Symbols.check_circle,
+                        fill: 1,
+                        color: SpdColors.success,
+                      )
                     : null,
                 onTap: () {
                   onSelect(address);
@@ -298,7 +324,9 @@ class _AddressPicker extends ConsumerWidget {
             if (list.isEmpty)
               Text(
                 'You have no saved addresses yet.',
-                style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+                style: SpdText.bodyMedium.copyWith(
+                  color: SpdColors.textSecondary,
+                ),
               ),
           ],
         ),
@@ -326,12 +354,18 @@ class _SearchBar extends StatelessWidget {
           child: Row(
             children: [
               const SizedBox(width: SpdSpacing.s12),
-              const Icon(Symbols.search, color: SpdColors.textTertiary, size: 24),
+              const Icon(
+                Symbols.search,
+                color: SpdColors.textTertiary,
+                size: 24,
+              ),
               const SizedBox(width: SpdSpacing.s16),
               Expanded(
                 child: Text(
                   text,
-                  style: SpdText.labelLarge.copyWith(color: SpdColors.textTertiary),
+                  style: SpdText.labelLarge.copyWith(
+                    color: SpdColors.textTertiary,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -360,7 +394,10 @@ class _AddFirstAddress extends StatelessWidget {
         const SizedBox(height: SpdSpacing.s4),
         Text(
           'Add where we should collect from to continue.',
-          style: SpdText.bodyMedium.copyWith(fontSize: 15, color: SpdColors.textSecondary),
+          style: SpdText.bodyMedium.copyWith(
+            fontSize: 15,
+            color: SpdColors.textSecondary,
+          ),
         ),
         const SizedBox(height: SpdSpacing.s12),
         OutlinedButton.icon(
@@ -420,12 +457,18 @@ class _Dropdown<T> extends StatelessWidget {
                       value == null ? hint : labelOf(value as T),
                       style: SpdText.titleLarge.copyWith(
                         fontSize: 20,
-                        color: value == null ? SpdColors.textTertiary : SpdColors.textPrimary,
+                        color: value == null
+                            ? SpdColors.textTertiary
+                            : SpdColors.textPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const Icon(Symbols.arrow_drop_down, color: SpdColors.textPrimary, size: 32),
+                  const Icon(
+                    Symbols.arrow_drop_down,
+                    color: SpdColors.textPrimary,
+                    size: 32,
+                  ),
                   const SizedBox(width: SpdSpacing.s8),
                 ],
               ),
@@ -483,7 +526,10 @@ class _ScheduleField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Pickup Time/Date', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+        Text(
+          'Pickup Time/Date',
+          style: SpdText.headlineSmall.copyWith(fontSize: 20),
+        ),
         const SizedBox(height: SpdSpacing.s8),
         Material(
           color: SpdColors.neutral850,
@@ -501,11 +547,17 @@ class _ScheduleField extends StatelessWidget {
                       formatted,
                       style: SpdText.titleLarge.copyWith(
                         fontSize: 20,
-                        color: value == null ? SpdColors.textTertiary : SpdColors.textPrimary,
+                        color: value == null
+                            ? SpdColors.textTertiary
+                            : SpdColors.textPrimary,
                       ),
                     ),
                   ),
-                  const Icon(Symbols.arrow_drop_down, color: SpdColors.textPrimary, size: 32),
+                  const Icon(
+                    Symbols.arrow_drop_down,
+                    color: SpdColors.textPrimary,
+                    size: 32,
+                  ),
                   const SizedBox(width: SpdSpacing.s8),
                 ],
               ),
@@ -535,11 +587,19 @@ class _ScheduleField extends StatelessWidget {
     );
     if (time == null) return;
 
-    final chosen = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final chosen = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
     // The database refuses a time in the past, so catch it here with a clearer
     // message than a constraint violation.
     if (chosen.isBefore(now)) {
-      if (context.mounted) showSpdError(context, 'Choose a time in the future.');
+      if (context.mounted) {
+        showSpdError(context, 'Choose a time in the future.');
+      }
       return;
     }
     onSelected(chosen);
@@ -573,7 +633,10 @@ class _RadioRow extends StatelessWidget {
         child: Padding(
           // Vertical padding brings the row to a 48 target even though the
           // marker in the design is only 19 across.
-          padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s12, horizontal: SpdSpacing.s8),
+          padding: const EdgeInsets.symmetric(
+            vertical: SpdSpacing.s12,
+            horizontal: SpdSpacing.s8,
+          ),
           child: Row(
             children: [
               AnimatedContainer(
@@ -587,7 +650,11 @@ class _RadioRow extends StatelessWidget {
                   color: selected ? SpdColors.textPrimary : Colors.transparent,
                 ),
                 child: selected
-                    ? const Icon(Symbols.check, size: 13, color: SpdColors.background)
+                    ? const Icon(
+                        Symbols.check,
+                        size: 13,
+                        color: SpdColors.background,
+                      )
                     : null,
               ),
               const SizedBox(width: SpdSpacing.s12),
@@ -595,11 +662,16 @@ class _RadioRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+                    Text(
+                      label,
+                      style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                    ),
                     if (subtitle != null)
                       Text(
                         subtitle!,
-                        style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+                        style: SpdText.labelMedium.copyWith(
+                          color: SpdColors.textSecondary,
+                        ),
                       ),
                   ],
                 ),
@@ -621,7 +693,8 @@ class _QuoteSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!state.canQuote) return const SizedBox.shrink();
 
-    Widget row(String label, double amount, {bool emphasise = false}) => Padding(
+    Widget row(String label, double amount, {bool emphasise = false}) =>
+        Padding(
           padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -630,13 +703,19 @@ class _QuoteSummary extends StatelessWidget {
                 label,
                 style: emphasise
                     ? SpdText.titleMedium.copyWith(fontSize: 16)
-                    : SpdText.bodyMedium.copyWith(fontSize: 15, color: SpdColors.textSecondary),
+                    : SpdText.bodyMedium.copyWith(
+                        fontSize: 15,
+                        color: SpdColors.textSecondary,
+                      ),
               ),
               Text(
                 'GHS ${amount.toStringAsFixed(2)}',
                 style: emphasise
                     ? SpdText.titleMedium.copyWith(fontSize: 16)
-                    : SpdText.bodyMedium.copyWith(fontSize: 15, color: SpdColors.textSecondary),
+                    : SpdText.bodyMedium.copyWith(
+                        fontSize: 15,
+                        color: SpdColors.textSecondary,
+                      ),
               ),
             ],
           ),
@@ -654,7 +733,8 @@ class _QuoteSummary extends StatelessWidget {
         child: Column(
           children: [
             row('Collection', state.quote.basePrice),
-            if (state.quote.addonsPrice > 0) row('Extras', state.quote.addonsPrice),
+            if (state.quote.addonsPrice > 0)
+              row('Extras', state.quote.addonsPrice),
             const Divider(height: SpdSpacing.s20),
             row('Total', state.quote.totalPrice, emphasise: true),
           ],
@@ -678,7 +758,11 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Symbols.cloud_off, size: 48, color: SpdColors.textTertiary),
+            const Icon(
+              Symbols.cloud_off,
+              size: 48,
+              color: SpdColors.textTertiary,
+            ),
             const SizedBox(height: SpdSpacing.s16),
             Text(
               message,

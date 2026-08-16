@@ -102,7 +102,11 @@ class NavigationEngine {
     // cheap and avoids the bookkeeping errors a windowed search invites when
     // the rider doubles back.
     for (var i = 0; i < route.points.length - 1; i++) {
-      final (point, along) = _projectOnSegment(position, route.points[i], route.points[i + 1]);
+      final (point, along) = _projectOnSegment(
+        position,
+        route.points[i],
+        route.points[i + 1],
+      );
       final gap = distanceMetres(position, point);
       if (gap < bestDistance) {
         bestDistance = gap;
@@ -130,8 +134,9 @@ class NavigationEngine {
       stepIndex: stepIndex,
       isOffRoute: offRoute,
       deviationMetres: bestDistance,
-      currentInstruction:
-          stepIndex < route.steps.length ? route.steps[stepIndex].instruction : null,
+      currentInstruction: stepIndex < route.steps.length
+          ? route.steps[stepIndex].instruction
+          : null,
       distanceToNextManoeuvre: _distanceToNextManoeuvre(covered, stepIndex),
     );
   }
@@ -172,7 +177,10 @@ class NavigationEngine {
 
     // Clamped, so a fix beyond either end projects onto the endpoint rather
     // than off the end of the segment.
-    final t = (((px - ax) * dx + (py - ay) * dy) / lengthSquared).clamp(0.0, 1.0);
+    final t = (((px - ax) * dx + (py - ay) * dy) / lengthSquared).clamp(
+      0.0,
+      1.0,
+    );
     final snapped = LatLng(ay + dy * t, (ax + dx * t) / latScale);
     return (snapped, distanceMetres(a, snapped));
   }
@@ -218,7 +226,10 @@ class EtaEstimator {
       return math.max(30, (distanceRemaining / speed).round());
     }
     if (routeDistance > 0) {
-      return math.max(30, (routeDuration * (distanceRemaining / routeDistance)).round());
+      return math.max(
+        30,
+        (routeDuration * (distanceRemaining / routeDistance)).round(),
+      );
     }
     // Nothing to go on: fall back to a typical Accra city pace.
     return math.max(30, (distanceRemaining / 6.1).round());
@@ -229,12 +240,13 @@ class EtaEstimator {
     required double routeDistance,
     required int routeDuration,
     DateTime? now,
-  }) =>
-      (now ?? DateTime.now()).add(Duration(
-        seconds: estimateSeconds(
-          distanceRemaining: distanceRemaining,
-          routeDistance: routeDistance,
-          routeDuration: routeDuration,
-        ),
-      ));
+  }) => (now ?? DateTime.now()).add(
+    Duration(
+      seconds: estimateSeconds(
+        distanceRemaining: distanceRemaining,
+        routeDistance: routeDistance,
+        routeDuration: routeDuration,
+      ),
+    ),
+  );
 }

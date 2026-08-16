@@ -23,7 +23,9 @@ abstract final class SpdTheme {
       onSecondary: SpdColors.background,
       surface: isDark ? SpdColors.background : const Color(0xFFFFFFFF),
       onSurface: isDark ? SpdColors.textPrimary : SpdColors.background,
-      surfaceContainerHighest: isDark ? SpdColors.surface : const Color(0xFFF4F4F5),
+      surfaceContainerHighest: isDark
+          ? SpdColors.surface
+          : const Color(0xFFF4F4F5),
       outline: isDark ? SpdColors.textTertiary : SpdColors.neutral150,
       error: SpdColors.danger,
       onError: SpdColors.background,
@@ -46,7 +48,9 @@ abstract final class SpdTheme {
         elevation: 0,
         centerTitle: true,
         foregroundColor: scheme.onSurface,
-        titleTextStyle: SpdText.headlineMedium.copyWith(color: scheme.onSurface),
+        titleTextStyle: SpdText.headlineMedium.copyWith(
+          color: scheme.onSurface,
+        ),
       ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainerHighest,
@@ -57,7 +61,9 @@ abstract final class SpdTheme {
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(style: _primaryButton(scheme)),
-      elevatedButtonTheme: ElevatedButtonThemeData(style: _primaryButton(scheme)),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: _primaryButton(scheme),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: _baseButton(scheme).copyWith(
           foregroundColor: WidgetStatePropertyAll(scheme.onSurface),
@@ -72,7 +78,10 @@ abstract final class SpdTheme {
         ),
       ),
       inputDecorationTheme: _inputTheme(scheme),
-      dividerTheme: DividerThemeData(color: scheme.outline.withValues(alpha: 0.24), space: 1),
+      dividerTheme: DividerThemeData(
+        color: scheme.outline.withValues(alpha: 0.24),
+        space: 1,
+      ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: scheme.surfaceContainerHighest,
         contentTextStyle: SpdText.bodyMedium.copyWith(color: scheme.onSurface),
@@ -84,7 +93,9 @@ abstract final class SpdTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: scheme.surfaceContainerHighest,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(SpdRadius.r20)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(SpdRadius.r20),
+          ),
         ),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -97,16 +108,19 @@ abstract final class SpdTheme {
   }
 
   static ButtonStyle _baseButton(ColorScheme scheme) => ButtonStyle(
-        // 48dp minimum keeps every control above the accessible touch target size.
-        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52)),
-        textStyle: WidgetStatePropertyAll(SpdText.titleMedium),
-        shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r12)),
-        ),
-        elevation: const WidgetStatePropertyAll(0),
-      );
+    // 48dp minimum keeps every control above the accessible touch target size.
+    minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52)),
+    textStyle: WidgetStatePropertyAll(SpdText.titleMedium),
+    shape: WidgetStatePropertyAll(
+      RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SpdRadius.r12),
+      ),
+    ),
+    elevation: const WidgetStatePropertyAll(0),
+  );
 
-  static ButtonStyle _primaryButton(ColorScheme scheme) => _baseButton(scheme).copyWith(
+  static ButtonStyle _primaryButton(ColorScheme scheme) =>
+      _baseButton(scheme).copyWith(
         backgroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.disabled)
               ? scheme.onSurface.withValues(alpha: 0.12)
@@ -120,7 +134,8 @@ abstract final class SpdTheme {
       );
 
   static InputDecorationTheme _inputTheme(ColorScheme scheme) {
-    OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
           borderRadius: BorderRadius.circular(SpdRadius.r12),
           borderSide: BorderSide(color: color, width: width),
         );

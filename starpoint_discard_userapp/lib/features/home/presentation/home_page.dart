@@ -94,7 +94,9 @@ class _TopBar extends ConsumerWidget {
       children: [
         IconButton.filledTonal(
           onPressed: () => context.push(Routes.notifications),
-          tooltip: unread == 0 ? 'Notifications' : '$unread unread notifications',
+          tooltip: unread == 0
+              ? 'Notifications'
+              : '$unread unread notifications',
           icon: Badge(
             isLabelVisible: unread > 0,
             label: Text('$unread'),
@@ -136,12 +138,17 @@ class _GreetingCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Hello,', style: SpdText.headlineLarge.copyWith(fontSize: 20)),
+                  Text(
+                    'Hello,',
+                    style: SpdText.headlineLarge.copyWith(fontSize: 20),
+                  ),
                   const SizedBox(height: SpdSpacing.s4),
                   Text(
                     // A skeleton rather than a spinner, so the card does not
                     // change height between loading and loaded.
-                    isLoading && user == null ? ' ' : (user?.displayName ?? 'there'),
+                    isLoading && user == null
+                        ? ' '
+                        : (user?.displayName ?? 'there'),
                     style: SpdText.headlineLarge.copyWith(fontSize: 24),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -166,7 +173,10 @@ class _Avatar extends StatelessWidget {
     return Container(
       width: 70,
       height: 70,
-      decoration: const BoxDecoration(color: SpdColors.textPrimary, shape: BoxShape.circle),
+      decoration: const BoxDecoration(
+        color: SpdColors.textPrimary,
+        shape: BoxShape.circle,
+      ),
       clipBehavior: Clip.antiAlias,
       child: url == null || url.isEmpty
           ? Center(
@@ -192,10 +202,15 @@ class _Avatar extends StatelessWidget {
   }
 
   static String _initials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
     if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
-    return (parts.first.substring(0, 1) + parts.last.substring(0, 1)).toUpperCase();
+    return (parts.first.substring(0, 1) + parts.last.substring(0, 1))
+        .toUpperCase();
   }
 }
 

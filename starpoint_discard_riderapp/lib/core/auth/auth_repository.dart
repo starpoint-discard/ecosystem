@@ -41,40 +41,46 @@ class AuthRepository {
     required String password,
     required String fullName,
     String? phone,
-  }) =>
-      guard(() async {
-        final normalisedPhone = phone == null || phone.trim().isEmpty
-            ? null
-            : GhanaPhone.normalise(phone);
+  }) => guard(() async {
+    final normalisedPhone = phone == null || phone.trim().isEmpty
+        ? null
+        : GhanaPhone.normalise(phone);
 
-        if (phone != null && phone.trim().isNotEmpty && normalisedPhone == null) {
-          throw const Failure(FailureKind.validation, 'Enter a valid Ghana phone number.');
-        }
+    if (phone != null && phone.trim().isNotEmpty && normalisedPhone == null) {
+      throw const Failure(
+        FailureKind.validation,
+        'Enter a valid Ghana phone number.',
+      );
+    }
 
-        await _auth.signUp(
-          email: email.trim(),
-          password: password,
-          data: {
-            'full_name': fullName.trim(),
-            if (normalisedPhone != null) 'phone': normalisedPhone,
-          },
-        );
-      });
+    await _auth.signUp(
+      email: email.trim(),
+      password: password,
+      data: {
+        'full_name': fullName.trim(),
+        if (normalisedPhone != null) 'phone': normalisedPhone,
+      },
+    );
+  });
 
-  Future<Result<void>> signIn({required String email, required String password}) =>
-      guard(() async {
-        await _auth.signInWithPassword(email: email.trim(), password: password);
-      });
+  Future<Result<void>> signIn({
+    required String email,
+    required String password,
+  }) => guard(() async {
+    await _auth.signInWithPassword(email: email.trim(), password: password);
+  });
 
   /// Confirms a newly created account with the code from the email.
-  Future<Result<void>> verifySignUpCode({required String email, required String code}) =>
-      guard(() async {
-        await _auth.verifyOTP(
-          email: email.trim(),
-          token: code.trim(),
-          type: OtpType.signup,
-        );
-      });
+  Future<Result<void>> verifySignUpCode({
+    required String email,
+    required String code,
+  }) => guard(() async {
+    await _auth.verifyOTP(
+      email: email.trim(),
+      token: code.trim(),
+      type: OtpType.signup,
+    );
+  });
 
   /// Confirms a password reset with the code from the email, then sets the new
   /// password. Verifying first is what gives us an authenticated session to
@@ -83,15 +89,14 @@ class AuthRepository {
     required String email,
     required String code,
     required String newPassword,
-  }) =>
-      guard(() async {
-        await _auth.verifyOTP(
-          email: email.trim(),
-          token: code.trim(),
-          type: OtpType.recovery,
-        );
-        await _auth.updateUser(UserAttributes(password: newPassword));
-      });
+  }) => guard(() async {
+    await _auth.verifyOTP(
+      email: email.trim(),
+      token: code.trim(),
+      type: OtpType.recovery,
+    );
+    await _auth.updateUser(UserAttributes(password: newPassword));
+  });
 
   Future<Result<void>> sendPasswordReset(String email) =>
       guard(() => _auth.resetPasswordForEmail(email.trim()));
@@ -104,54 +109,61 @@ class AuthRepository {
 
   /// The signed in person's profile, or null when signed out.
   Future<Result<SpdUser?>> loadProfile() => guard(() async {
-        final id = currentUserId;
-        if (id == null) return null;
+    final id = currentUserId;
+    if (id == null) return null;
 
-        final row = await _client
-            .from('profiles')
-            .select('id, role, full_name, email, phone, avatar_url, accepted_terms_at, is_active')
-            .eq('id', id)
-            .maybeSingle();
+    final row = await _client
+        .from('profiles')
+        .select(
+          'id, role, full_name, email, phone, avatar_url, accepted_terms_at, is_active',
+        )
+        .eq('id', id)
+        .maybeSingle();
 
-        return row == null ? null : SpdUser.fromRow(row);
-      });
+    return row == null ? null : SpdUser.fromRow(row);
+  });
 
-  Future<Result<SpdUser>> updateProfile({String? fullName, String? avatarUrl}) =>
-      guard(() async {
-        final id = currentUserId;
-        if (id == null) {
-          throw const Failure(FailureKind.unauthorised, 'Sign in to update your profile.');
-        }
+  Future<Result<SpdUser>> updateProfile({
+    String? fullName,
+    String? avatarUrl,
+  }) => guard(() async {
+    final id = currentUserId;
+    if (id == null) {
+      throw const Failure(
+        FailureKind.unauthorised,
+        'Sign in to update your profile.',
+      );
+    }
 
-        final row = await _client
-            .from('profiles')
-            .update({
-              if (fullName != null) 'full_name': fullName.trim(),
-              if (avatarUrl != null) 'avatar_url': avatarUrl,
-            })
-            .eq('id', id)
-            .select()
-            .single();
+    final row = await _client
+        .from('profiles')
+        .update({
+          if (fullName != null) 'full_name': fullName.trim(),
+          if (avatarUrl != null) 'avatar_url': avatarUrl,
+        })
+        .eq('id', id)
+        .select()
+        .single();
 
-        return SpdUser.fromRow(row);
-      });
+    return SpdUser.fromRow(row);
+  });
 
   /// Records that the legal terms were accepted, which the sign up flow gates on.
   Future<Result<SpdUser>> acceptTerms() => guard(() async {
-        final id = currentUserId;
-        if (id == null) {
-          throw const Failure(FailureKind.unauthorised, 'Sign in first.');
-        }
+    final id = currentUserId;
+    if (id == null) {
+      throw const Failure(FailureKind.unauthorised, 'Sign in first.');
+    }
 
-        final row = await _client
-            .from('profiles')
-            .update({'accepted_terms_at': DateTime.now().toUtc().toIso8601String()})
-            .eq('id', id)
-            .select()
-            .single();
+    final row = await _client
+        .from('profiles')
+        .update({'accepted_terms_at': DateTime.now().toUtc().toIso8601String()})
+        .eq('id', id)
+        .select()
+        .single();
 
-        return SpdUser.fromRow(row);
-      });
+    return SpdUser.fromRow(row);
+  });
 
   /// Registers the signed in user as a rider awaiting review.
   ///
@@ -161,14 +173,16 @@ class AuthRepository {
     required String vehicleType,
     String? vehicleRegistration,
     String? licenceNumber,
-  }) =>
-      guard(() async {
-        await _client.rpc('register_as_rider', params: {
-          'p_vehicle_type': vehicleType,
-          'p_vehicle_registration': vehicleRegistration,
-          'p_licence_number': licenceNumber,
-        });
-      });
+  }) => guard(() async {
+    await _client.rpc(
+      'register_as_rider',
+      params: {
+        'p_vehicle_type': vehicleType,
+        'p_vehicle_registration': vehicleRegistration,
+        'p_licence_number': licenceNumber,
+      },
+    );
+  });
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
@@ -182,7 +196,8 @@ final authRepositoryProvider = Provider<AuthRepository>(
 /// the router without any screen having to remember to reload.
 final currentProfileProvider = FutureProvider<SpdUser?>((ref) async {
   final authState = ref.watch(authStateProvider);
-  final signedIn = authState.valueOrNull?.session != null ||
+  final signedIn =
+      authState.valueOrNull?.session != null ||
       ref.watch(authRepositoryProvider).isSignedIn;
   if (!signedIn) return null;
 

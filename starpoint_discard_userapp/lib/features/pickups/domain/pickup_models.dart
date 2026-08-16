@@ -24,13 +24,13 @@ class WasteType {
   WasteStream? get stream => WasteStream.fromSlug(slug);
 
   factory WasteType.fromRow(Map<String, dynamic> row) => WasteType(
-        id: row['id'] as String,
-        slug: row['slug'] as String,
-        name: row['name'] as String,
-        description: (row['description'] as String?) ?? '',
-        accentColor: (row['accent_color'] as String?) ?? '#ffffff',
-        basePrice: (row['base_price'] as num).toDouble(),
-      );
+    id: row['id'] as String,
+    slug: row['slug'] as String,
+    name: row['name'] as String,
+    description: (row['description'] as String?) ?? '',
+    accentColor: (row['accent_color'] as String?) ?? '#ffffff',
+    basePrice: (row['base_price'] as num).toDouble(),
+  );
 }
 
 class BinSize {
@@ -49,12 +49,12 @@ class BinSize {
   final double priceMultiplier;
 
   factory BinSize.fromRow(Map<String, dynamic> row) => BinSize(
-        id: row['id'] as String,
-        slug: row['slug'] as String,
-        name: row['name'] as String,
-        capacityLitres: (row['capacity_litres'] as num).toInt(),
-        priceMultiplier: (row['price_multiplier'] as num).toDouble(),
-      );
+    id: row['id'] as String,
+    slug: row['slug'] as String,
+    name: row['name'] as String,
+    capacityLitres: (row['capacity_litres'] as num).toInt(),
+    priceMultiplier: (row['price_multiplier'] as num).toDouble(),
+  );
 }
 
 class ServiceAddon {
@@ -73,12 +73,12 @@ class ServiceAddon {
   final double price;
 
   factory ServiceAddon.fromRow(Map<String, dynamic> row) => ServiceAddon(
-        id: row['id'] as String,
-        slug: row['slug'] as String,
-        name: row['name'] as String,
-        description: (row['description'] as String?) ?? '',
-        price: (row['price'] as num).toDouble(),
-      );
+    id: row['id'] as String,
+    slug: row['slug'] as String,
+    name: row['name'] as String,
+    description: (row['description'] as String?) ?? '',
+    price: (row['price'] as num).toDouble(),
+  );
 }
 
 /// Everything the catalogue offers, fetched once per session.
@@ -116,10 +116,10 @@ class PickupQuote {
   static const zero = PickupQuote(basePrice: 0, addonsPrice: 0, totalPrice: 0);
 
   factory PickupQuote.fromRow(Map<String, dynamic> row) => PickupQuote(
-        basePrice: (row['base_price'] as num).toDouble(),
-        addonsPrice: (row['addons_price'] as num).toDouble(),
-        totalPrice: (row['total_price'] as num).toDouble(),
-      );
+    basePrice: (row['base_price'] as num).toDouble(),
+    addonsPrice: (row['addons_price'] as num).toDouble(),
+    totalPrice: (row['total_price'] as num).toDouble(),
+  );
 }
 
 enum PickupStatus {
@@ -133,48 +133,49 @@ enum PickupStatus {
   failed;
 
   static PickupStatus fromName(String? value) => switch (value) {
-        'claimed' => PickupStatus.claimed,
-        'en_route' => PickupStatus.enRoute,
-        'arrived' => PickupStatus.arrived,
-        'collecting' => PickupStatus.collecting,
-        'completed' => PickupStatus.completed,
-        'cancelled' => PickupStatus.cancelled,
-        'failed' => PickupStatus.failed,
-        _ => PickupStatus.pending,
-      };
+    'claimed' => PickupStatus.claimed,
+    'en_route' => PickupStatus.enRoute,
+    'arrived' => PickupStatus.arrived,
+    'collecting' => PickupStatus.collecting,
+    'completed' => PickupStatus.completed,
+    'cancelled' => PickupStatus.cancelled,
+    'failed' => PickupStatus.failed,
+    _ => PickupStatus.pending,
+  };
 
   /// The database spelling, for filters and updates.
   String get wireName => switch (this) {
-        PickupStatus.enRoute => 'en_route',
-        _ => name,
-      };
+    PickupStatus.enRoute => 'en_route',
+    _ => name,
+  };
 
   String get label => switch (this) {
-        PickupStatus.pending => 'Waiting for a rider',
-        PickupStatus.claimed => 'Rider assigned',
-        PickupStatus.enRoute => 'On the way',
-        PickupStatus.arrived => 'Rider has arrived',
-        PickupStatus.collecting => 'Collecting',
-        PickupStatus.completed => 'Completed',
-        PickupStatus.cancelled => 'Cancelled',
-        PickupStatus.failed => 'Not completed',
-      };
+    PickupStatus.pending => 'Waiting for a rider',
+    PickupStatus.claimed => 'Rider assigned',
+    PickupStatus.enRoute => 'On the way',
+    PickupStatus.arrived => 'Rider has arrived',
+    PickupStatus.collecting => 'Collecting',
+    PickupStatus.completed => 'Completed',
+    PickupStatus.cancelled => 'Cancelled',
+    PickupStatus.failed => 'Not completed',
+  };
 
   bool get isActive => switch (this) {
-        PickupStatus.pending ||
-        PickupStatus.claimed ||
-        PickupStatus.enRoute ||
-        PickupStatus.arrived ||
-        PickupStatus.collecting =>
-          true,
-        _ => false,
-      };
+    PickupStatus.pending ||
+    PickupStatus.claimed ||
+    PickupStatus.enRoute ||
+    PickupStatus.arrived ||
+    PickupStatus.collecting => true,
+    _ => false,
+  };
 
   /// A customer may cancel until the rider is at the door.
   bool get isCancellable => switch (this) {
-        PickupStatus.pending || PickupStatus.claimed || PickupStatus.enRoute => true,
-        _ => false,
-      };
+    PickupStatus.pending ||
+    PickupStatus.claimed ||
+    PickupStatus.enRoute => true,
+    _ => false,
+  };
 
   /// Only a pending job can still have its details changed.
   bool get isEditable => this == PickupStatus.pending;
@@ -189,8 +190,9 @@ enum PaymentMethod {
   final String wireName;
   final String label;
 
-  static PaymentMethod fromName(String? value) =>
-      value == 'mobile_money' ? PaymentMethod.mobileMoney : PaymentMethod.cashOnPickup;
+  static PaymentMethod fromName(String? value) => value == 'mobile_money'
+      ? PaymentMethod.mobileMoney
+      : PaymentMethod.cashOnPickup;
 }
 
 /// A saved address the customer collects from.
@@ -227,12 +229,20 @@ class Address {
   static LatLng? parsePoint(Object? value) {
     if (value is Map && value['coordinates'] is List) {
       final coords = value['coordinates'] as List;
-      return LatLng((coords[1] as num).toDouble(), (coords[0] as num).toDouble());
+      return LatLng(
+        (coords[1] as num).toDouble(),
+        (coords[0] as num).toDouble(),
+      );
     }
     if (value is String) {
-      final match = RegExp(r'POINT\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)').firstMatch(value);
+      final match = RegExp(
+        r'POINT\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)',
+      ).firstMatch(value);
       if (match != null) {
-        return LatLng(double.parse(match.group(2)!), double.parse(match.group(1)!));
+        return LatLng(
+          double.parse(match.group(2)!),
+          double.parse(match.group(1)!),
+        );
       }
     }
     return null;
@@ -242,16 +252,16 @@ class Address {
       'SRID=4326;POINT(${position.longitude} ${position.latitude})';
 
   factory Address.fromRow(Map<String, dynamic> row) => Address(
-        id: row['id'] as String,
-        label: (row['label'] as String?) ?? 'Home',
-        position: parsePoint(row['location']) ?? const LatLng(5.556, -0.1969),
-        digitalAddress: row['digital_address'] as String?,
-        street: (row['street'] as String?) ?? '',
-        locality: (row['locality'] as String?) ?? '',
-        region: (row['region'] as String?) ?? '',
-        landmark: row['landmark'] as String?,
-        isDefault: (row['is_default'] as bool?) ?? false,
-      );
+    id: row['id'] as String,
+    label: (row['label'] as String?) ?? 'Home',
+    position: parsePoint(row['location']) ?? const LatLng(5.556, -0.1969),
+    digitalAddress: row['digital_address'] as String?,
+    street: (row['street'] as String?) ?? '',
+    locality: (row['locality'] as String?) ?? '',
+    region: (row['region'] as String?) ?? '',
+    landmark: row['landmark'] as String?,
+    isDefault: (row['is_default'] as bool?) ?? false,
+  );
 }
 
 /// A booked pickup, as both apps read it.
@@ -314,7 +324,8 @@ class Pickup {
       scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
       totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
       paymentMethod: PaymentMethod.fromName(row['payment_method'] as String?),
-      position: Address.parsePoint(row['location']) ?? const LatLng(5.556, -0.1969),
+      position:
+          Address.parsePoint(row['location']) ?? const LatLng(5.556, -0.1969),
       wasteTypeName: (wasteType?['name'] as String?) ?? '',
       binSizeName: (binSize?['name'] as String?) ?? '',
       addressSummary: address == null ? '' : Address.fromRow(address).summary,
@@ -356,13 +367,13 @@ class NearbyJob {
   String get distanceLabel => formatDistance(distanceMetres);
 
   factory NearbyJob.fromRow(Map<String, dynamic> row) => NearbyJob(
-        id: row['id'] as String,
-        reference: (row['reference'] as String?) ?? '',
-        scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
-        totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
-        wasteType: (row['waste_type'] as String?) ?? '',
-        binSize: (row['bin_size'] as String?) ?? '',
-        locality: (row['locality'] as String?) ?? '',
-        distanceMetres: (row['distance_m'] as num?)?.toDouble() ?? 0,
-      );
+    id: row['id'] as String,
+    reference: (row['reference'] as String?) ?? '',
+    scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
+    totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
+    wasteType: (row['waste_type'] as String?) ?? '',
+    binSize: (row['bin_size'] as String?) ?? '',
+    locality: (row['locality'] as String?) ?? '',
+    distanceMetres: (row['distance_m'] as num?)?.toDouble() ?? 0,
+  );
 }

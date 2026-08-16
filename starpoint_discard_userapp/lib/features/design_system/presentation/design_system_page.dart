@@ -117,8 +117,11 @@ class _WasteStreams extends StatelessWidget {
                         color: stream.accent,
                         borderRadius: BorderRadius.circular(SpdRadius.r12),
                       ),
-                      child: const Icon(Symbols.delete_forever,
-                          color: SpdColors.background, size: 24),
+                      child: const Icon(
+                        Symbols.delete_forever,
+                        color: SpdColors.background,
+                        size: 24,
+                      ),
                     ),
                     const SizedBox(width: SpdSpacing.s16),
                     Expanded(
@@ -127,7 +130,9 @@ class _WasteStreams extends StatelessWidget {
                     Text(
                       // Rendering the token value makes a bad colour obvious.
                       '#${(stream.accent.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
-                      style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                      style: SpdText.labelSmall.copyWith(
+                        color: SpdColors.textTertiary,
+                      ),
                     ),
                   ],
                 ),
@@ -166,7 +171,9 @@ class _TypeRamp extends StatelessWidget {
               children: [
                 Text(
                   '$name  ${style.fontSize?.round()}/${style.fontWeight?.value}',
-                  style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                  style: SpdText.labelSmall.copyWith(
+                    color: SpdColors.textTertiary,
+                  ),
                 ),
                 Text('Smart waste disposal', style: style),
               ],
@@ -204,7 +211,9 @@ class _Surfaces extends StatelessWidget {
             decoration: BoxDecoration(
               color: bg,
               borderRadius: BorderRadius.circular(SpdRadius.r12),
-              border: Border.all(color: SpdColors.textTertiary.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: SpdColors.textTertiary.withValues(alpha: 0.3),
+              ),
             ),
             child: Text(name, style: SpdText.bodySmall.copyWith(color: fg)),
           ),

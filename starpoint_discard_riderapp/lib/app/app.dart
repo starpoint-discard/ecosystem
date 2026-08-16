@@ -29,7 +29,10 @@ class StarpointRiderApp extends ConsumerWidget {
         final media = MediaQuery.of(context);
         return MediaQuery(
           data: media.copyWith(
-            textScaler: media.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.3),
+            textScaler: media.textScaler.clamp(
+              minScaleFactor: 0.85,
+              maxScaleFactor: 1.3,
+            ),
           ),
           child: child ?? const SizedBox.shrink(),
         );

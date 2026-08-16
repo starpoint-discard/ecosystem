@@ -54,15 +54,19 @@ class TrackingSnapshot {
       vehicleType: row['vehicle_type'] as String?,
       riderPosition: lat == null || lng == null ? null : LatLng(lat, lng),
       heading: (row['heading'] as num?)?.toDouble(),
-      distanceRemainingMetres: (row['distance_remaining_m'] as num?)?.toDouble() ?? 0,
-      durationRemainingSeconds: (row['duration_remaining_s'] as num?)?.toInt() ?? 0,
+      distanceRemainingMetres:
+          (row['distance_remaining_m'] as num?)?.toDouble() ?? 0,
+      durationRemainingSeconds:
+          (row['duration_remaining_s'] as num?)?.toInt() ?? 0,
       eta: switch (row['eta']) {
         final String value => DateTime.tryParse(value)?.toLocal(),
         _ => null,
       },
       // The geometry is stored exactly as OSRM returned it, at precision 6,
       // so it decodes against the same numbers the ETA was computed from.
-      routePoints: geometry == null ? const [] : decodePolyline(geometry, precision: 6),
+      routePoints: geometry == null
+          ? const []
+          : decodePolyline(geometry, precision: 6),
       currentInstruction: row['current_instruction'] as String?,
     );
   }
@@ -74,19 +78,25 @@ class TrackingRepository {
   final Ref _ref;
 
   Future<Result<TrackingSnapshot?>> load(String pickupId) => guard(() async {
-        final rows = await _ref
-            .read(supabaseClientProvider)
-            .rpc('pickup_tracking', params: {'p_pickup_id': pickupId}) as List;
-        if (rows.isEmpty) return null;
-        return TrackingSnapshot.fromRow(rows.first as Map<String, dynamic>);
-      });
+    final rows =
+        await _ref
+                .read(supabaseClientProvider)
+                .rpc('pickup_tracking', params: {'p_pickup_id': pickupId})
+            as List;
+    if (rows.isEmpty) return null;
+    return TrackingSnapshot.fromRow(rows.first as Map<String, dynamic>);
+  });
 }
 
-final trackingRepositoryProvider = Provider<TrackingRepository>(TrackingRepository.new);
+final trackingRepositoryProvider = Provider<TrackingRepository>(
+  TrackingRepository.new,
+);
 
 /// One pickup, refetched when invalidated.
-final pickupProvider =
-    FutureProvider.autoDispose.family<Pickup, String>((ref, id) async {
+final pickupProvider = FutureProvider.autoDispose.family<Pickup, String>((
+  ref,
+  id,
+) async {
   final result = await ref.watch(pickupRepositoryProvider).loadPickup(id);
   return switch (result) {
     Ok(:final value) => value,
@@ -100,21 +110,23 @@ final pickupProvider =
 /// position wakes this stream and it re-reads the tracking view. Reading the
 /// view rather than the raw row keeps the joins, the phone number rule and the
 /// current instruction in one place in the database.
-final trackingProvider =
-    StreamProvider.autoDispose.family<TrackingSnapshot?, String>((ref, pickupId) async* {
-  final client = ref.watch(supabaseClientProvider);
-  final repository = ref.watch(trackingRepositoryProvider);
+final trackingProvider = StreamProvider.autoDispose
+    .family<TrackingSnapshot?, String>((ref, pickupId) async* {
+      final client = ref.watch(supabaseClientProvider);
+      final repository = ref.watch(trackingRepositoryProvider);
 
-  Future<TrackingSnapshot?> read() async {
-    final result = await repository.load(pickupId);
-    return result.valueOrNull;
-  }
+      Future<TrackingSnapshot?> read() async {
+        final result = await repository.load(pickupId);
+        return result.valueOrNull;
+      }
 
-  yield await read();
+      yield await read();
 
-  await for (final _ in client
-      .from('trip_progress')
-      .stream(primaryKey: ['pickup_id']).eq('pickup_id', pickupId)) {
-    yield await read();
-  }
-});
+      await for (final _
+          in client
+              .from('trip_progress')
+              .stream(primaryKey: ['pickup_id'])
+              .eq('pickup_id', pickupId)) {
+        yield await read();
+      }
+    });

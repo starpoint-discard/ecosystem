@@ -26,64 +26,75 @@ class PickupRepository {
   ''';
 
   Future<Result<PickupCatalogue>> loadCatalogue() => guard(() async {
-        final results = await Future.wait([
-          _client
-              .from('waste_types')
-              .select('id, slug, name, description, accent_color, base_price')
-              .eq('is_active', true)
-              .order('sort_order'),
-          _client
-              .from('bin_sizes')
-              .select('id, slug, name, capacity_litres, price_multiplier')
-              .eq('is_active', true)
-              .order('sort_order'),
-          _client
-              .from('service_addons')
-              .select('id, slug, name, description, price')
-              .eq('is_active', true)
-              .order('sort_order'),
-        ]);
+    final results = await Future.wait([
+      _client
+          .from('waste_types')
+          .select('id, slug, name, description, accent_color, base_price')
+          .eq('is_active', true)
+          .order('sort_order'),
+      _client
+          .from('bin_sizes')
+          .select('id, slug, name, capacity_litres, price_multiplier')
+          .eq('is_active', true)
+          .order('sort_order'),
+      _client
+          .from('service_addons')
+          .select('id, slug, name, description, price')
+          .eq('is_active', true)
+          .order('sort_order'),
+    ]);
 
-        return PickupCatalogue(
-          wasteTypes: (results[0] as List)
-              .map((r) => WasteType.fromRow(r as Map<String, dynamic>))
-              .toList(),
-          binSizes: (results[1] as List)
-              .map((r) => BinSize.fromRow(r as Map<String, dynamic>))
-              .toList(),
-          addons: (results[2] as List)
-              .map((r) => ServiceAddon.fromRow(r as Map<String, dynamic>))
-              .toList(),
-        );
-      });
+    return PickupCatalogue(
+      wasteTypes: (results[0] as List)
+          .map((r) => WasteType.fromRow(r as Map<String, dynamic>))
+          .toList(),
+      binSizes: (results[1] as List)
+          .map((r) => BinSize.fromRow(r as Map<String, dynamic>))
+          .toList(),
+      addons: (results[2] as List)
+          .map((r) => ServiceAddon.fromRow(r as Map<String, dynamic>))
+          .toList(),
+    );
+  });
 
   /// Authoritative price. The screen displays this; it never adds up its own.
   Future<Result<PickupQuote>> quote({
     required String wasteTypeId,
     required String binSizeId,
     List<String> addonIds = const [],
-  }) =>
-      guard(() async {
-        final rows = await _client.rpc('quote_pickup', params: {
-          'p_waste_type_id': wasteTypeId,
-          'p_bin_size_id': binSizeId,
-          'p_addon_ids': addonIds,
-        }) as List;
+  }) => guard(() async {
+    final rows =
+        await _client.rpc(
+              'quote_pickup',
+              params: {
+                'p_waste_type_id': wasteTypeId,
+                'p_bin_size_id': binSizeId,
+                'p_addon_ids': addonIds,
+              },
+            )
+            as List;
 
-        if (rows.isEmpty) {
-          throw const Failure(FailureKind.notFound, 'That combination is not available.');
-        }
-        return PickupQuote.fromRow(rows.first as Map<String, dynamic>);
-      });
+    if (rows.isEmpty) {
+      throw const Failure(
+        FailureKind.notFound,
+        'That combination is not available.',
+      );
+    }
+    return PickupQuote.fromRow(rows.first as Map<String, dynamic>);
+  });
 
   Future<Result<List<Address>>> loadAddresses() => guard(() async {
-        final rows = await _client
-            .from('addresses')
-            .select('id, label, digital_address, street, locality, region, landmark, location, is_default')
-            .order('is_default', ascending: false)
-            .order('created_at') as List;
-        return rows.map((r) => Address.fromRow(r as Map<String, dynamic>)).toList();
-      });
+    final rows =
+        await _client
+                .from('addresses')
+                .select(
+                  'id, label, digital_address, street, locality, region, landmark, location, is_default',
+                )
+                .order('is_default', ascending: false)
+                .order('created_at')
+            as List;
+    return rows.map((r) => Address.fromRow(r as Map<String, dynamic>)).toList();
+  });
 
   Future<Result<Address>> saveAddress({
     String? id,
@@ -95,51 +106,58 @@ class PickupRepository {
     String region = '',
     String? landmark,
     bool isDefault = false,
-  }) =>
-      guard(() async {
-        final userId = _client.auth.currentUser?.id;
-        if (userId == null) {
-          throw const Failure(FailureKind.unauthorised, 'Sign in to save an address.');
-        }
+  }) => guard(() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) {
+      throw const Failure(
+        FailureKind.unauthorised,
+        'Sign in to save an address.',
+      );
+    }
 
-        final normalised = digitalAddress == null || digitalAddress.trim().isEmpty
-            ? null
-            : DigitalAddress.normalise(digitalAddress);
-        if (normalised != null && !DigitalAddress.isValid(normalised)) {
-          throw const Failure(
-            FailureKind.validation,
-            'A digital address looks like GA-183-9425.',
-          );
-        }
+    final normalised = digitalAddress == null || digitalAddress.trim().isEmpty
+        ? null
+        : DigitalAddress.normalise(digitalAddress);
+    if (normalised != null && !DigitalAddress.isValid(normalised)) {
+      throw const Failure(
+        FailureKind.validation,
+        'A digital address looks like GA-183-9425.',
+      );
+    }
 
-        // Only one default is allowed by a unique index, so the previous one has
-        // to be stood down before this row claims the flag.
-        if (isDefault) {
-          await _client
+    // Only one default is allowed by a unique index, so the previous one has
+    // to be stood down before this row claims the flag.
+    if (isDefault) {
+      await _client
+          .from('addresses')
+          .update({'is_default': false})
+          .eq('user_id', userId)
+          .eq('is_default', true);
+    }
+
+    final payload = {
+      'user_id': userId,
+      'label': label,
+      'digital_address': normalised,
+      'street': street,
+      'locality': locality,
+      'region': region,
+      'landmark': landmark,
+      'location': Address.toEwkt(position),
+      'is_default': isDefault,
+    };
+
+    final row = id == null
+        ? await _client.from('addresses').insert(payload).select().single()
+        : await _client
               .from('addresses')
-              .update({'is_default': false})
-              .eq('user_id', userId)
-              .eq('is_default', true);
-        }
+              .update(payload)
+              .eq('id', id)
+              .select()
+              .single();
 
-        final payload = {
-          'user_id': userId,
-          'label': label,
-          'digital_address': normalised,
-          'street': street,
-          'locality': locality,
-          'region': region,
-          'landmark': landmark,
-          'location': Address.toEwkt(position),
-          'is_default': isDefault,
-        };
-
-        final row = id == null
-            ? await _client.from('addresses').insert(payload).select().single()
-            : await _client.from('addresses').update(payload).eq('id', id).select().single();
-
-        return Address.fromRow(row);
-      });
+    return Address.fromRow(row);
+  });
 
   Future<Result<void>> deleteAddress(String id) =>
       guard(() => _client.from('addresses').delete().eq('id', id));
@@ -154,41 +172,51 @@ class PickupRepository {
     List<String> addonIds = const [],
     String? notes,
     List<String> photoPaths = const [],
-  }) =>
-      guard(() async {
-        final row = await _client.rpc('create_pickup', params: {
-          'p_address_id': addressId,
-          'p_waste_type_id': wasteTypeId,
-          'p_bin_size_id': binSizeId,
-          'p_scheduled_for': scheduledFor.toUtc().toIso8601String(),
-          'p_payment_method': paymentMethod.wireName,
-          'p_addon_ids': addonIds,
-          'p_notes': notes,
-          'p_photo_paths': photoPaths,
-        }) as Map<String, dynamic>;
-        return Pickup.fromRow(row);
-      });
+  }) => guard(() async {
+    final row =
+        await _client.rpc(
+              'create_pickup',
+              params: {
+                'p_address_id': addressId,
+                'p_waste_type_id': wasteTypeId,
+                'p_bin_size_id': binSizeId,
+                'p_scheduled_for': scheduledFor.toUtc().toIso8601String(),
+                'p_payment_method': paymentMethod.wireName,
+                'p_addon_ids': addonIds,
+                'p_notes': notes,
+                'p_photo_paths': photoPaths,
+              },
+            )
+            as Map<String, dynamic>;
+    return Pickup.fromRow(row);
+  });
 
-  Future<Result<List<Pickup>>> loadMyPickups({bool activeOnly = false}) => guard(() async {
+  Future<Result<List<Pickup>>> loadMyPickups({bool activeOnly = false}) =>
+      guard(() async {
         var query = _client.from('pickup_requests').select(_pickupSelect);
         if (activeOnly) {
-          query = query.inFilter(
-            'status',
-            ['pending', 'claimed', 'en_route', 'arrived', 'collecting'],
-          );
+          query = query.inFilter('status', [
+            'pending',
+            'claimed',
+            'en_route',
+            'arrived',
+            'collecting',
+          ]);
         }
         final rows = await query.order('created_at', ascending: false) as List;
-        return rows.map((r) => Pickup.fromRow(r as Map<String, dynamic>)).toList();
+        return rows
+            .map((r) => Pickup.fromRow(r as Map<String, dynamic>))
+            .toList();
       });
 
   Future<Result<Pickup>> loadPickup(String id) => guard(() async {
-        final row = await _client
-            .from('pickup_requests')
-            .select(_pickupSelect)
-            .eq('id', id)
-            .single();
-        return Pickup.fromRow(row);
-      });
+    final row = await _client
+        .from('pickup_requests')
+        .select(_pickupSelect)
+        .eq('id', id)
+        .single();
+    return Pickup.fromRow(row);
+  });
 
   /// Live updates for one pickup, so the tracking screen streams rather than polls.
   Stream<Pickup> watchPickup(String id) => _client
@@ -197,11 +225,14 @@ class PickupRepository {
       .eq('id', id)
       .map((rows) => Pickup.fromRow(rows.first));
 
-  Future<Result<Pickup>> cancelPickup(String id, {String? reason}) => guard(() async {
-        final row = await _client.rpc('cancel_pickup', params: {
-          'p_pickup_id': id,
-          'p_reason': reason,
-        }) as Map<String, dynamic>;
+  Future<Result<Pickup>> cancelPickup(String id, {String? reason}) =>
+      guard(() async {
+        final row =
+            await _client.rpc(
+                  'cancel_pickup',
+                  params: {'p_pickup_id': id, 'p_reason': reason},
+                )
+                as Map<String, dynamic>;
         return Pickup.fromRow(row);
       });
 
@@ -213,96 +244,122 @@ class PickupRepository {
     String? binSizeId,
     DateTime? scheduledFor,
     String? notes,
-  }) =>
-      guard(() => _client.from('pickup_requests').update({
-            if (addressId != null) 'address_id': addressId,
-            if (wasteTypeId != null) 'waste_type_id': wasteTypeId,
-            if (binSizeId != null) 'bin_size_id': binSizeId,
-            if (scheduledFor != null) 'scheduled_for': scheduledFor.toUtc().toIso8601String(),
-            if (notes != null) 'notes': notes,
-          }).eq('id', id));
+  }) => guard(
+    () => _client
+        .from('pickup_requests')
+        .update({
+          if (addressId != null) 'address_id': addressId,
+          if (wasteTypeId != null) 'waste_type_id': wasteTypeId,
+          if (binSizeId != null) 'bin_size_id': binSizeId,
+          if (scheduledFor != null)
+            'scheduled_for': scheduledFor.toUtc().toIso8601String(),
+          if (notes != null) 'notes': notes,
+        })
+        .eq('id', id),
+  );
 
   // ---------------------------------------------------------------------------
   // Rider side
   // ---------------------------------------------------------------------------
 
   /// Open jobs near the rider, nearest first, matched by PostGIS.
-  Future<Result<List<NearbyJob>>> nearbyJobs({int radiusMetres = 15000}) => guard(() async {
-        final rows = await _client.rpc('nearby_pickups', params: {
-          'p_radius_metres': radiusMetres,
-          'p_limit': 50,
-        }) as List;
-        return rows.map((r) => NearbyJob.fromRow(r as Map<String, dynamic>)).toList();
+  Future<Result<List<NearbyJob>>> nearbyJobs({int radiusMetres = 15000}) =>
+      guard(() async {
+        final rows =
+            await _client.rpc(
+                  'nearby_pickups',
+                  params: {'p_radius_metres': radiusMetres, 'p_limit': 50},
+                )
+                as List;
+        return rows
+            .map((r) => NearbyJob.fromRow(r as Map<String, dynamic>))
+            .toList();
       });
 
   Future<Result<Pickup>> claimJob(String pickupId) => guard(() async {
-        final row = await _client.rpc('claim_pickup', params: {
-          'p_pickup_id': pickupId,
-        }) as Map<String, dynamic>;
-        return Pickup.fromRow(row);
-      });
+    final row =
+        await _client.rpc('claim_pickup', params: {'p_pickup_id': pickupId})
+            as Map<String, dynamic>;
+    return Pickup.fromRow(row);
+  });
 
-  Future<Result<List<Pickup>>> loadMyJobs({bool activeOnly = true}) => guard(() async {
+  Future<Result<List<Pickup>>> loadMyJobs({bool activeOnly = true}) =>
+      guard(() async {
         final riderId = _client.auth.currentUser?.id;
         if (riderId == null) {
-          throw const Failure(FailureKind.unauthorised, 'Sign in to see your jobs.');
-        }
-        var query = _client.from('pickup_requests').select(_pickupSelect).eq('rider_id', riderId);
-        if (activeOnly) {
-          query = query.inFilter(
-            'status',
-            ['claimed', 'en_route', 'arrived', 'collecting'],
+          throw const Failure(
+            FailureKind.unauthorised,
+            'Sign in to see your jobs.',
           );
         }
+        var query = _client
+            .from('pickup_requests')
+            .select(_pickupSelect)
+            .eq('rider_id', riderId);
+        if (activeOnly) {
+          query = query.inFilter('status', [
+            'claimed',
+            'en_route',
+            'arrived',
+            'collecting',
+          ]);
+        }
         final rows = await query.order('scheduled_for') as List;
-        return rows.map((r) => Pickup.fromRow(r as Map<String, dynamic>)).toList();
+        return rows
+            .map((r) => Pickup.fromRow(r as Map<String, dynamic>))
+            .toList();
       });
 
   /// Advances a job along the status machine. Illegal jumps are refused by a
   /// trigger, so this does not try to police the order itself.
   Future<Result<void>> advanceStatus(String pickupId, PickupStatus next) =>
-      guard(() => _client
-          .from('pickup_requests')
-          .update({'status': next.wireName}).eq('id', pickupId));
+      guard(
+        () => _client
+            .from('pickup_requests')
+            .update({'status': next.wireName})
+            .eq('id', pickupId),
+      );
 
   Future<Result<Pickup>> completeJob(String pickupId) => guard(() async {
-        final row = await _client.rpc('complete_pickup', params: {
-          'p_pickup_id': pickupId,
-        }) as Map<String, dynamic>;
-        return Pickup.fromRow(row);
-      });
+    final row =
+        await _client.rpc('complete_pickup', params: {'p_pickup_id': pickupId})
+            as Map<String, dynamic>;
+    return Pickup.fromRow(row);
+  });
 
   /// Everything the assigned rider needs for one job, including the customer's
   /// contact details while the job is live.
   Future<Result<Pickup>> loadJobDetails(String pickupId) => guard(() async {
-        final rows = await _client
-            .rpc('job_details', params: {'p_pickup_id': pickupId}) as List;
-        if (rows.isEmpty) {
-          throw const Failure(FailureKind.notFound, 'That job no longer exists.');
-        }
-        final row = rows.first as Map<String, dynamic>;
-        return Pickup(
-          id: row['pickup_id'] as String,
-          reference: (row['reference'] as String?) ?? '',
-          status: PickupStatus.fromName(row['status'] as String?),
-          scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
-          totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
-          paymentMethod: PaymentMethod.fromName(row['payment_method'] as String?),
-          position: LatLng(
-            (row['pickup_lat'] as num).toDouble(),
-            (row['pickup_lng'] as num).toDouble(),
-          ),
-          wasteTypeName: (row['waste_type'] as String?) ?? '',
-          binSizeName: (row['bin_size'] as String?) ?? '',
-          addressSummary: [row['street'], row['locality'], row['region']]
-              .whereType<String>()
-              .where((p) => p.isNotEmpty)
-              .join(', '),
-          customerName: row['customer_name'] as String?,
-          customerPhone: row['customer_phone'] as String?,
-          notes: row['notes'] as String?,
-        );
-      });
+    final rows =
+        await _client.rpc('job_details', params: {'p_pickup_id': pickupId})
+            as List;
+    if (rows.isEmpty) {
+      throw const Failure(FailureKind.notFound, 'That job no longer exists.');
+    }
+    final row = rows.first as Map<String, dynamic>;
+    return Pickup(
+      id: row['pickup_id'] as String,
+      reference: (row['reference'] as String?) ?? '',
+      status: PickupStatus.fromName(row['status'] as String?),
+      scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
+      totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
+      paymentMethod: PaymentMethod.fromName(row['payment_method'] as String?),
+      position: LatLng(
+        (row['pickup_lat'] as num).toDouble(),
+        (row['pickup_lng'] as num).toDouble(),
+      ),
+      wasteTypeName: (row['waste_type'] as String?) ?? '',
+      binSizeName: (row['bin_size'] as String?) ?? '',
+      addressSummary: [
+        row['street'],
+        row['locality'],
+        row['region'],
+      ].whereType<String>().where((p) => p.isNotEmpty).join(', '),
+      customerName: row['customer_name'] as String?,
+      customerPhone: row['customer_phone'] as String?,
+      notes: row['notes'] as String?,
+    );
+  });
 
   /// Caches a computed route so the customer's tracking screen can draw the
   /// same line and read the same instruction the rider is following.
@@ -313,33 +370,40 @@ class PickupRepository {
     required int durationSeconds,
     List<RouteStep> steps = const [],
     LatLng? origin,
-  }) =>
-      guard(() => _client.rpc('save_pickup_route', params: {
-            'p_pickup_id': pickupId,
-            'p_geometry': geometry,
-            'p_distance_m': distanceMetres,
-            'p_duration_s': durationSeconds,
-            'p_steps': [
-              for (final step in steps)
-                {
-                  'instruction': step.instruction,
-                  'distance_m': step.distanceMetres,
-                  'duration_s': step.duration.inSeconds,
-                  'lat': step.location.latitude,
-                  'lng': step.location.longitude,
-                },
-            ],
-            'p_origin_lat': origin?.latitude,
-            'p_origin_lng': origin?.longitude,
-          }));
+  }) => guard(
+    () => _client.rpc(
+      'save_pickup_route',
+      params: {
+        'p_pickup_id': pickupId,
+        'p_geometry': geometry,
+        'p_distance_m': distanceMetres,
+        'p_duration_s': durationSeconds,
+        'p_steps': [
+          for (final step in steps)
+            {
+              'instruction': step.instruction,
+              'distance_m': step.distanceMetres,
+              'duration_s': step.duration.inSeconds,
+              'lat': step.location.latitude,
+              'lng': step.location.longitude,
+            },
+        ],
+        'p_origin_lat': origin?.latitude,
+        'p_origin_lng': origin?.longitude,
+      },
+    ),
+  );
 
   Future<Result<void>> setOnline(bool online) => guard(() async {
-        final riderId = _client.auth.currentUser?.id;
-        if (riderId == null) {
-          throw const Failure(FailureKind.unauthorised, 'Sign in first.');
-        }
-        await _client.from('rider_profiles').update({'is_online': online}).eq('id', riderId);
-      });
+    final riderId = _client.auth.currentUser?.id;
+    if (riderId == null) {
+      throw const Failure(FailureKind.unauthorised, 'Sign in first.');
+    }
+    await _client
+        .from('rider_profiles')
+        .update({'is_online': online})
+        .eq('id', riderId);
+  });
 
   /// Reports position and, when a job is active, advances its trip progress.
   Future<Result<void>> pushPosition({
@@ -351,18 +415,22 @@ class PickupRepository {
     double? distanceRemainingMetres,
     int? stepIndex,
     bool isOffRoute = false,
-  }) =>
-      guard(() => _client.rpc('push_rider_position', params: {
-            'p_lat': position.latitude,
-            'p_lng': position.longitude,
-            'p_heading': heading,
-            'p_speed_mps': speedMps,
-            'p_accuracy_m': accuracyMetres,
-            'p_pickup_id': pickupId,
-            'p_distance_remaining_m': distanceRemainingMetres,
-            'p_step_index': stepIndex,
-            'p_is_off_route': isOffRoute,
-          }));
+  }) => guard(
+    () => _client.rpc(
+      'push_rider_position',
+      params: {
+        'p_lat': position.latitude,
+        'p_lng': position.longitude,
+        'p_heading': heading,
+        'p_speed_mps': speedMps,
+        'p_accuracy_m': accuracyMetres,
+        'p_pickup_id': pickupId,
+        'p_distance_remaining_m': distanceRemainingMetres,
+        'p_step_index': stepIndex,
+        'p_is_off_route': isOffRoute,
+      },
+    ),
+  );
 }
 
 final pickupRepositoryProvider = Provider<PickupRepository>(
@@ -378,7 +446,9 @@ final catalogueProvider = FutureProvider<PickupCatalogue>((ref) async {
   };
 });
 
-final addressesProvider = FutureProvider.autoDispose<List<Address>>((ref) async {
+final addressesProvider = FutureProvider.autoDispose<List<Address>>((
+  ref,
+) async {
   final result = await ref.watch(pickupRepositoryProvider).loadAddresses();
   return switch (result) {
     Ok(:final value) => value,
@@ -386,11 +456,14 @@ final addressesProvider = FutureProvider.autoDispose<List<Address>>((ref) async 
   };
 });
 
-final myPickupsProvider =
-    FutureProvider.autoDispose.family<List<Pickup>, bool>((ref, activeOnly) async {
-  final result = await ref.watch(pickupRepositoryProvider).loadMyPickups(activeOnly: activeOnly);
-  return switch (result) {
-    Ok(:final value) => value,
-    Err(:final failure) => throw failure,
-  };
-});
+final myPickupsProvider = FutureProvider.autoDispose.family<List<Pickup>, bool>(
+  (ref, activeOnly) async {
+    final result = await ref
+        .watch(pickupRepositoryProvider)
+        .loadMyPickups(activeOnly: activeOnly);
+    return switch (result) {
+      Ok(:final value) => value,
+      Err(:final failure) => throw failure,
+    };
+  },
+);

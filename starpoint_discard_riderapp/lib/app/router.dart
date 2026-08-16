@@ -73,7 +73,9 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       // A rider who installed the customer app is not blocked; both apps share
       // one identity, and the rider app is where their jobs live.
-      if (location == Routes.splash || location == Routes.signIn || location == Routes.signUp) {
+      if (location == Routes.splash ||
+          location == Routes.signIn ||
+          location == Routes.signUp) {
         return Routes.home;
       }
       return null;
@@ -97,9 +99,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.confirmCode,
         name: 'confirmCode',
-        builder: (context, state) => ConfirmCodePage(
-          email: state.uri.queryParameters['email'] ?? '',
-        ),
+        builder: (context, state) =>
+            ConfirmCodePage(email: state.uri.queryParameters['email'] ?? ''),
       ),
       GoRoute(
         path: Routes.forgotPassword,
@@ -109,9 +110,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.legal,
         name: 'legal',
-        builder: (context, state) => ContentPageView(
-          slug: state.uri.queryParameters['slug'] ?? 'terms',
-        ),
+        builder: (context, state) =>
+            ContentPageView(slug: state.uri.queryParameters['slug'] ?? 'terms'),
       ),
       GoRoute(
         path: Routes.home,
@@ -131,9 +131,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.reportIssue,
         name: 'reportIssue',
-        builder: (context, state) => ReportIssuePage(
-          pickupId: state.uri.queryParameters['pickup'],
-        ),
+        builder: (context, state) =>
+            ReportIssuePage(pickupId: state.uri.queryParameters['pickup']),
       ),
       GoRoute(
         path: Routes.wasteTypes,

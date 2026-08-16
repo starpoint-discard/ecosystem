@@ -59,20 +59,19 @@ class RequestPickupState {
     bool? isSubmitting,
     String? error,
     bool clearError = false,
-  }) =>
-      RequestPickupState(
-        address: address ?? this.address,
-        wasteType: wasteType ?? this.wasteType,
-        binSize: binSize ?? this.binSize,
-        scheduledFor: scheduledFor ?? this.scheduledFor,
-        paymentMethod: paymentMethod ?? this.paymentMethod,
-        selectedAddonIds: selectedAddonIds ?? this.selectedAddonIds,
-        notes: notes ?? this.notes,
-        quote: quote ?? this.quote,
-        isQuoting: isQuoting ?? this.isQuoting,
-        isSubmitting: isSubmitting ?? this.isSubmitting,
-        error: clearError ? null : (error ?? this.error),
-      );
+  }) => RequestPickupState(
+    address: address ?? this.address,
+    wasteType: wasteType ?? this.wasteType,
+    binSize: binSize ?? this.binSize,
+    scheduledFor: scheduledFor ?? this.scheduledFor,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    selectedAddonIds: selectedAddonIds ?? this.selectedAddonIds,
+    notes: notes ?? this.notes,
+    quote: quote ?? this.quote,
+    isQuoting: isQuoting ?? this.isQuoting,
+    isSubmitting: isSubmitting ?? this.isSubmitting,
+    error: clearError ? null : (error ?? this.error),
+  );
 }
 
 class RequestPickupController extends StateNotifier<RequestPickupState> {
@@ -142,10 +141,17 @@ class RequestPickupController extends StateNotifier<RequestPickupState> {
     if (!mounted) return;
 
     state = switch (result) {
-      Ok(:final value) => state.copyWith(quote: value, isQuoting: false, clearError: true),
+      Ok(:final value) => state.copyWith(
+        quote: value,
+        isQuoting: false,
+        clearError: true,
+      ),
       // A failed quote must not block the form: the database prices the booking
       // again on submit, so the worst case is the total showing as unknown.
-      Err(:final failure) => state.copyWith(isQuoting: false, error: failure.message),
+      Err(:final failure) => state.copyWith(
+        isQuoting: false,
+        error: failure.message,
+      ),
     };
   }
 
@@ -183,6 +189,7 @@ class RequestPickupController extends StateNotifier<RequestPickupState> {
 }
 
 final requestPickupControllerProvider =
-    StateNotifierProvider.autoDispose<RequestPickupController, RequestPickupState>(
-  (ref) => RequestPickupController(ref.watch(pickupRepositoryProvider)),
-);
+    StateNotifierProvider.autoDispose<
+      RequestPickupController,
+      RequestPickupState
+    >((ref) => RequestPickupController(ref.watch(pickupRepositoryProvider)));

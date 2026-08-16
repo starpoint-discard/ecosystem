@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push supersedes an in flight run for the same branch. Without this the
+# queue fills with runs nobody will read.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.44.1'
+  NODE_VERSION: '24'
+
+jobs:
+  characters:
+    name: Banned characters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # Cheap and fails fast, so it runs on its own rather than behind a build.
+      - run: node tools/check-characters.mjs
+
+  flutter:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      # Both apps are reported even when one fails, so a single run tells you
+      # whether a break is shared or local to one app.
+      fail-fast: false
+      matrix:
+        app: [starpoint_discard_userapp, starpoint_discard_riderapp]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Write build configuration
+        # env.json is gitignored because it names the project, not because it
+        # holds a secret: the publishable key grants nothing without a session.
+        run: |
+          cat > env.json <<JSON
+          {
+            "SUPABASE_URL": "${{ secrets.SUPABASE_URL }}",
+            "SUPABASE_PUBLISHABLE_KEY": "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}",
+            "SPD_USER_AGENT": "StarpointDiscard/ci (support@starpointdiscard.com)"
+          }
+          JSON
+
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --coverage
+
+      - name: Build debug APK
+        run: flutter build apk --debug --dart-define-from-file=env.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-coverage
+          path: ${{ matrix.app }}/coverage/lcov.info
+          if-no-files-found: warn
+
+  admin:
+    name: Admin console
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: starpoint_discard_admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: starpoint_discard_admin/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build
+
+  backend:
+    name: Database and row level security
+    runs-on: ubuntu-latest
+    # These tests create real accounts against a real project, so they never run
+    # from a fork: a pull request from outside cannot be given these secrets,
+    # and running them unauthenticated would only produce confusing failures.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    defaults:
+      run:
+        working-directory: starpoint_backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check migrations are applied
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: node scripts/migrate.mjs status
+
+      - name: Row level security suite
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: npm test

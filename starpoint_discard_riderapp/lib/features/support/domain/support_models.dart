@@ -10,13 +10,13 @@ enum NotificationCategory {
   promo;
 
   static NotificationCategory fromName(String? value) => switch (value) {
-        'pickup' => NotificationCategory.pickup,
-        'payment' => NotificationCategory.payment,
-        'subscription' => NotificationCategory.subscription,
-        'account' => NotificationCategory.account,
-        'promo' => NotificationCategory.promo,
-        _ => NotificationCategory.general,
-      };
+    'pickup' => NotificationCategory.pickup,
+    'payment' => NotificationCategory.payment,
+    'subscription' => NotificationCategory.subscription,
+    'account' => NotificationCategory.account,
+    'promo' => NotificationCategory.promo,
+    _ => NotificationCategory.general,
+  };
 }
 
 class AppNotification {
@@ -56,17 +56,17 @@ class AppNotification {
   }
 
   factory AppNotification.fromRow(Map<String, dynamic> row) => AppNotification(
-        id: row['id'] as String,
-        title: (row['title'] as String?) ?? '',
-        body: (row['body'] as String?) ?? '',
-        category: NotificationCategory.fromName(row['category'] as String?),
-        createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
-        data: (row['data'] as Map<String, dynamic>?) ?? const {},
-        readAt: switch (row['read_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-      );
+    id: row['id'] as String,
+    title: (row['title'] as String?) ?? '',
+    body: (row['body'] as String?) ?? '',
+    category: NotificationCategory.fromName(row['category'] as String?),
+    createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
+    data: (row['data'] as Map<String, dynamic>?) ?? const {},
+    readAt: switch (row['read_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+  );
 }
 
 enum IssueStatus {
@@ -76,18 +76,18 @@ enum IssueStatus {
   closed;
 
   static IssueStatus fromName(String? value) => switch (value) {
-        'in_progress' => IssueStatus.inProgress,
-        'resolved' => IssueStatus.resolved,
-        'closed' => IssueStatus.closed,
-        _ => IssueStatus.open,
-      };
+    'in_progress' => IssueStatus.inProgress,
+    'resolved' => IssueStatus.resolved,
+    'closed' => IssueStatus.closed,
+    _ => IssueStatus.open,
+  };
 
   String get label => switch (this) {
-        IssueStatus.open => 'Open',
-        IssueStatus.inProgress => 'Being looked at',
-        IssueStatus.resolved => 'Resolved',
-        IssueStatus.closed => 'Closed',
-      };
+    IssueStatus.open => 'Open',
+    IssueStatus.inProgress => 'Being looked at',
+    IssueStatus.resolved => 'Resolved',
+    IssueStatus.closed => 'Closed',
+  };
 }
 
 class IssueReport {
@@ -112,18 +112,18 @@ class IssueReport {
   final DateTime? resolvedAt;
 
   factory IssueReport.fromRow(Map<String, dynamic> row) => IssueReport(
-        id: row['id'] as String,
-        reference: (row['reference'] as String?) ?? '',
-        body: (row['body'] as String?) ?? '',
-        status: IssueStatus.fromName(row['status'] as String?),
-        createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
-        subject: (row['subject'] as String?) ?? '',
-        resolution: row['resolution'] as String?,
-        resolvedAt: switch (row['resolved_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-      );
+    id: row['id'] as String,
+    reference: (row['reference'] as String?) ?? '',
+    body: (row['body'] as String?) ?? '',
+    status: IssueStatus.fromName(row['status'] as String?),
+    createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
+    subject: (row['subject'] as String?) ?? '',
+    resolution: row['resolution'] as String?,
+    resolvedAt: switch (row['resolved_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+  );
 }
 
 class ContentPage {
@@ -142,12 +142,12 @@ class ContentPage {
   final int version;
 
   factory ContentPage.fromRow(Map<String, dynamic> row) => ContentPage(
-        slug: row['slug'] as String,
-        title: (row['title'] as String?) ?? '',
-        body: (row['body'] as String?) ?? '',
-        audience: (row['audience'] as String?) ?? 'all',
-        version: (row['version'] as num?)?.toInt() ?? 1,
-      );
+    slug: row['slug'] as String,
+    title: (row['title'] as String?) ?? '',
+    body: (row['body'] as String?) ?? '',
+    audience: (row['audience'] as String?) ?? 'all',
+    version: (row['version'] as num?)?.toInt() ?? 1,
+  );
 }
 
 /// A waste stream as the Waste Types reference screen presents it.
@@ -165,9 +165,9 @@ class WasteTypeInfo {
   final String accentColor;
 
   factory WasteTypeInfo.fromRow(Map<String, dynamic> row) => WasteTypeInfo(
-        slug: row['slug'] as String,
-        name: (row['name'] as String?) ?? '',
-        description: (row['description'] as String?) ?? '',
-        accentColor: (row['accent_color'] as String?) ?? '#ffffff',
-      );
+    slug: row['slug'] as String,
+    name: (row['name'] as String?) ?? '',
+    description: (row['description'] as String?) ?? '',
+    accentColor: (row['accent_color'] as String?) ?? '#ffffff',
+  );
 }

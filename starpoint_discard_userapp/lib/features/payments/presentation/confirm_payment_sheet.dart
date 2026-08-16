@@ -51,7 +51,8 @@ class _ConfirmPaymentSheet extends ConsumerStatefulWidget {
   final String? subscriptionId;
 
   @override
-  ConsumerState<_ConfirmPaymentSheet> createState() => _ConfirmPaymentSheetState();
+  ConsumerState<_ConfirmPaymentSheet> createState() =>
+      _ConfirmPaymentSheetState();
 }
 
 class _ConfirmPaymentSheetState extends ConsumerState<_ConfirmPaymentSheet> {
@@ -77,7 +78,9 @@ class _ConfirmPaymentSheetState extends ConsumerState<_ConfirmPaymentSheet> {
       _error = null;
     });
 
-    final result = await ref.read(paymentRepositoryProvider).beginPayment(
+    final result = await ref
+        .read(paymentRepositoryProvider)
+        .beginPayment(
           pickupId: widget.pickupId,
           subscriptionId: widget.subscriptionId,
           walletId: _wallet!.id,
@@ -107,12 +110,12 @@ class _ConfirmPaymentSheetState extends ConsumerState<_ConfirmPaymentSheet> {
         .read(paymentRepositoryProvider)
         .watchPayment(payment.id)
         .listen((updated) {
-      if (!mounted) return;
-      setState(() => _payment = updated);
-      if (updated.status.isSettled) {
-        Navigator.of(context).pop(updated);
-      }
-    });
+          if (!mounted) return;
+          setState(() => _payment = updated);
+          if (updated.status.isSettled) {
+            Navigator.of(context).pop(updated);
+          }
+        });
   }
 
   @override
@@ -178,7 +181,10 @@ class _WalletPicker extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Select a wallet to pay with', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+          Text(
+            'Select a wallet to pay with',
+            style: SpdText.headlineSmall.copyWith(fontSize: 20),
+          ),
           const SizedBox(height: SpdSpacing.s12),
           wallets.when(
             loading: () => const Padding(
@@ -192,7 +198,9 @@ class _WalletPicker extends ConsumerWidget {
             data: (list) => list.isEmpty
                 ? Text(
                     'Add a mobile money wallet in Settings to pay this way.',
-                    style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+                    style: SpdText.bodyMedium.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
                   )
                 // RadioGroup owns the selection now; the tiles just declare
                 // their value, which is the current Flutter API.
@@ -271,8 +279,8 @@ class _AuthorisationCard extends StatelessWidget {
             settledOrWaiting
                 ? _waitingCopy(payment!)
                 : 'Authorize payment of ${amount.toStringAsFixed(2)} GHS'
-                    '${wallet == null ? '' : ' from ${GhanaPhone.format(wallet!.phone)}'}'
-                    ' to Starpoint Discard.',
+                      '${wallet == null ? '' : ' from ${GhanaPhone.format(wallet!.phone)}'}'
+                      ' to Starpoint Discard.',
             style: SpdText.labelSmall.copyWith(fontSize: 10, height: 1.6),
           ),
           if (error != null) ...[
@@ -283,7 +291,10 @@ class _AuthorisationCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: SpdSpacing.s16),
-          Container(height: 1, color: SpdColors.textPrimary.withValues(alpha: 0.25)),
+          Container(
+            height: 1,
+            color: SpdColors.textPrimary.withValues(alpha: 0.25),
+          ),
           const SizedBox(height: SpdSpacing.s8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -307,7 +318,10 @@ class _AuthorisationCard extends StatelessWidget {
                             color: SpdColors.textPrimary,
                           ),
                         )
-                      : Text('SEND', style: SpdText.labelLarge.copyWith(fontSize: 14)),
+                      : Text(
+                          'SEND',
+                          style: SpdText.labelLarge.copyWith(fontSize: 14),
+                        ),
                 )
               else
                 _WaitingIndicator(payment: payment!),
@@ -319,14 +333,16 @@ class _AuthorisationCard extends StatelessWidget {
   }
 
   static String _waitingCopy(Payment payment) => switch (payment.status) {
-        PaymentStatus.processing =>
-          'Approve the prompt on your handset to complete payment of '
-              '${payment.amountLabel}. Reference ${payment.reference}.',
-        PaymentStatus.paid => 'Payment of ${payment.amountLabel} received. Thank you.',
-        PaymentStatus.failed =>
-          payment.failureReason ?? 'That payment did not go through. Please try again.',
-        _ => 'Reference ${payment.reference}.',
-      };
+    PaymentStatus.processing =>
+      'Approve the prompt on your handset to complete payment of '
+          '${payment.amountLabel}. Reference ${payment.reference}.',
+    PaymentStatus.paid =>
+      'Payment of ${payment.amountLabel} received. Thank you.',
+    PaymentStatus.failed =>
+      payment.failureReason ??
+          'That payment did not go through. Please try again.',
+    _ => 'Reference ${payment.reference}.',
+  };
 }
 
 class _WaitingIndicator extends StatelessWidget {

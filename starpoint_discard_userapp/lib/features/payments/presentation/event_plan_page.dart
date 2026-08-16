@@ -35,7 +35,12 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
   @override
   void initState() {
     super.initState();
-    for (final controller in [_eventType, _location, _contactName, _contactPhone]) {
+    for (final controller in [
+      _eventType,
+      _location,
+      _contactName,
+      _contactPhone,
+    ]) {
       controller.addListener(() => setState(() {}));
     }
   }
@@ -79,7 +84,13 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
     if (time == null) return;
 
     setState(() {
-      _startsAt = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+      _startsAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
     });
   }
 
@@ -102,7 +113,9 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
       _errors = const {};
     });
 
-    final result = await ref.read(paymentRepositoryProvider).bookEventPlan(
+    final result = await ref
+        .read(paymentRepositoryProvider)
+        .bookEventPlan(
           eventType: _eventType.text,
           locationText: _location.text,
           startsAt: _startsAt!,
@@ -141,7 +154,12 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
         title: const Text('Event Plan'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(39, SpdSpacing.s8, 39, SpdSpacing.s40),
+        padding: const EdgeInsets.fromLTRB(
+          39,
+          SpdSpacing.s8,
+          39,
+          SpdSpacing.s40,
+        ),
         children: [
           Text(
             'Please provide details below',
@@ -206,7 +224,10 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
           ),
           if ((existing.valueOrNull ?? const []).isNotEmpty) ...[
             const SizedBox(height: SpdSpacing.s32),
-            Text('Your event plans', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+            Text(
+              'Your event plans',
+              style: SpdText.headlineSmall.copyWith(fontSize: 20),
+            ),
             const SizedBox(height: SpdSpacing.s12),
             for (final plan in existing.value!)
               Padding(
@@ -240,7 +261,9 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
                         children: [
                           Text(
                             plan.statusLabel,
-                            style: SpdText.labelMedium.copyWith(color: SpdColors.info),
+                            style: SpdText.labelMedium.copyWith(
+                              color: SpdColors.info,
+                            ),
                           ),
                           if (plan.quotedPrice != null)
                             Text(
@@ -299,9 +322,15 @@ class _Field extends StatelessWidget {
               hintText: hint,
               filled: true,
               fillColor: SpdColors.neutral850,
-              contentPadding: const EdgeInsets.symmetric(horizontal: SpdSpacing.s16),
-              enabledBorder: _border(error == null ? Colors.transparent : SpdColors.danger),
-              focusedBorder: _border(error == null ? SpdColors.textPrimary : SpdColors.danger),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: SpdSpacing.s16,
+              ),
+              enabledBorder: _border(
+                error == null ? Colors.transparent : SpdColors.danger,
+              ),
+              focusedBorder: _border(
+                error == null ? SpdColors.textPrimary : SpdColors.danger,
+              ),
               disabledBorder: _border(Colors.transparent),
             ),
           ),
@@ -309,16 +338,19 @@ class _Field extends StatelessWidget {
         if (error != null)
           Padding(
             padding: const EdgeInsets.only(top: SpdSpacing.s4),
-            child: Text(error!, style: SpdText.labelMedium.copyWith(color: SpdColors.danger)),
+            child: Text(
+              error!,
+              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+            ),
           ),
       ],
     );
   }
 
   static OutlineInputBorder _border(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(SpdRadius.r13),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(SpdRadius.r13),
+    borderSide: BorderSide(color: color),
+  );
 }
 
 class _ScheduleField extends StatelessWidget {
@@ -333,7 +365,10 @@ class _ScheduleField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Schedule pickup time', style: SpdText.labelLarge.copyWith(fontSize: 14)),
+        Text(
+          'Schedule pickup time',
+          style: SpdText.labelLarge.copyWith(fontSize: 14),
+        ),
         const SizedBox(height: SpdSpacing.s8),
         Material(
           color: SpdColors.neutral850,
@@ -350,13 +385,21 @@ class _ScheduleField extends StatelessWidget {
                     child: Text(
                       value == null
                           ? 'Select a date and time'
-                          : DateFormat('h:mma - dd/MM/yyyy').format(value!).toLowerCase(),
+                          : DateFormat(
+                              'h:mma - dd/MM/yyyy',
+                            ).format(value!).toLowerCase(),
                       style: SpdText.bodyMedium.copyWith(
-                        color: value == null ? SpdColors.textTertiary : SpdColors.textPrimary,
+                        color: value == null
+                            ? SpdColors.textTertiary
+                            : SpdColors.textPrimary,
                       ),
                     ),
                   ),
-                  const Icon(Icons.calendar_today, size: 18, color: SpdColors.textTertiary),
+                  const Icon(
+                    Icons.calendar_today,
+                    size: 18,
+                    color: SpdColors.textTertiary,
+                  ),
                   const SizedBox(width: SpdSpacing.s16),
                 ],
               ),
@@ -366,7 +409,10 @@ class _ScheduleField extends StatelessWidget {
         if (error != null)
           Padding(
             padding: const EdgeInsets.only(top: SpdSpacing.s4),
-            child: Text(error!, style: SpdText.labelMedium.copyWith(color: SpdColors.danger)),
+            child: Text(
+              error!,
+              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+            ),
           ),
       ],
     );

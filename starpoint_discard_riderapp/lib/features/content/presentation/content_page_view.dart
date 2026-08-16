@@ -10,15 +10,15 @@ import '../../../core/core.dart';
 /// compiled in, so legal copy can be corrected without shipping a release. The
 /// Figma legal screens are a title, an effective date and a long body, which is
 /// exactly this shape.
-final contentPageProvider =
-    FutureProvider.autoDispose.family<Map<String, dynamic>?, String>((ref, slug) async {
-  final client = ref.watch(supabaseClientProvider);
-  return client
-      .from('content_pages')
-      .select('slug, title, body, version, updated_at')
-      .eq('slug', slug)
-      .maybeSingle();
-});
+final contentPageProvider = FutureProvider.autoDispose
+    .family<Map<String, dynamic>?, String>((ref, slug) async {
+      final client = ref.watch(supabaseClientProvider);
+      return client
+          .from('content_pages')
+          .select('slug, title, body, version, updated_at')
+          .eq('slug', slug)
+          .maybeSingle();
+    });
 
 class ContentPageView extends ConsumerWidget {
   const ContentPageView({super.key, required this.slug});
@@ -94,7 +94,10 @@ class _Message extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               const SizedBox(height: SpdSpacing.s16),
-              OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+              OutlinedButton(
+                onPressed: onRetry,
+                child: const Text('Try again'),
+              ),
             ],
           ],
         ),

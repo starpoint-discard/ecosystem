@@ -97,7 +97,10 @@ void main() {
       final progress = engine.update(const LatLng(5.5560, -0.1900));
 
       expect(progress.distanceRemaining, 0);
-      expect(progress.distanceCovered, lessThanOrEqualTo(engine.totalDistance + 1));
+      expect(
+        progress.distanceCovered,
+        lessThanOrEqualTo(engine.totalDistance + 1),
+      );
     });
   });
 
@@ -114,7 +117,11 @@ void main() {
     test('one bad fix does not trigger a reroute', () {
       final engine = NavigationEngine(route: straightRoute);
       engine.update(const LatLng(5.5570, -0.1954));
-      expect(engine.needsReroute, isFalse, reason: 'a single outlier is not a wrong turn');
+      expect(
+        engine.needsReroute,
+        isFalse,
+        reason: 'a single outlier is not a wrong turn',
+      );
     });
 
     test('three consecutive bad fixes do trigger a reroute', () {
@@ -139,7 +146,10 @@ void main() {
     test('the live instruction advances as the route is covered', () {
       final engine = NavigationEngine(route: straightRoute);
 
-      expect(engine.update(straightRoute.points.first).currentInstruction, 'Head east');
+      expect(
+        engine.update(straightRoute.points.first).currentInstruction,
+        'Head east',
+      );
       expect(
         engine.update(const LatLng(5.5560, -0.1954)).currentInstruction,
         'Turn right onto Loso Park',
@@ -158,8 +168,12 @@ void main() {
 
     test('distance to the next manoeuvre shrinks as it is approached', () {
       final engine = NavigationEngine(route: straightRoute);
-      final far = engine.update(straightRoute.points.first).distanceToNextManoeuvre!;
-      final near = engine.update(const LatLng(5.5560, -0.1964)).distanceToNextManoeuvre!;
+      final far = engine
+          .update(straightRoute.points.first)
+          .distanceToNextManoeuvre!;
+      final near = engine
+          .update(const LatLng(5.5560, -0.1964))
+          .distanceToNextManoeuvre!;
       expect(near, lessThan(far));
     });
   });
@@ -167,7 +181,11 @@ void main() {
   group('NavigationEngine degenerate routes', () {
     test('an empty route does not throw', () {
       final engine = NavigationEngine(
-        route: const GeoRoute(points: [], distanceMetres: 0, duration: Duration.zero),
+        route: const GeoRoute(
+          points: [],
+          distanceMetres: 0,
+          duration: Duration.zero,
+        ),
       );
       final progress = engine.update(const LatLng(5.556, -0.1969));
 
@@ -183,13 +201,20 @@ void main() {
           duration: Duration.zero,
         ),
       );
-      expect(() => engine.update(const LatLng(5.556, -0.1969)), returnsNormally);
+      expect(
+        () => engine.update(const LatLng(5.556, -0.1969)),
+        returnsNormally,
+      );
     });
 
     test('a route with a repeated point does not divide by zero', () {
       final engine = NavigationEngine(
         route: const GeoRoute(
-          points: [LatLng(5.556, -0.1969), LatLng(5.556, -0.1969), LatLng(5.556, -0.1959)],
+          points: [
+            LatLng(5.556, -0.1969),
+            LatLng(5.556, -0.1969),
+            LatLng(5.556, -0.1959),
+          ],
           distanceMetres: 111,
           duration: Duration(seconds: 20),
         ),
@@ -220,17 +245,26 @@ void main() {
         eta.addSample(9);
       }
       final moving = eta.estimateSeconds(
-        distanceRemaining: 900, routeDistance: 1800, routeDuration: 200);
+        distanceRemaining: 900,
+        routeDistance: 1800,
+        routeDuration: 200,
+      );
 
       // A run of near zero speeds, as at a red light.
       for (var i = 0; i < 5; i++) {
         eta.addSample(0.1);
       }
       final stopped = eta.estimateSeconds(
-        distanceRemaining: 900, routeDistance: 1800, routeDuration: 200);
+        distanceRemaining: 900,
+        routeDistance: 1800,
+        routeDuration: 200,
+      );
 
-      expect(stopped, closeTo(moving, moving * 0.5),
-          reason: 'a stop must not swing the estimate wildly');
+      expect(
+        stopped,
+        closeTo(moving, moving * 0.5),
+        reason: 'a stop must not swing the estimate wildly',
+      );
     });
 
     test('with no speed samples it falls back to the routed estimate', () {
@@ -244,18 +278,28 @@ void main() {
       expect(seconds, closeTo(200, 5));
     });
 
-    test('with neither samples nor a route it still returns something sane', () {
-      final eta = EtaEstimator();
-      final seconds = eta.estimateSeconds(
-        distanceRemaining: 1000, routeDistance: 0, routeDuration: 0);
-      expect(seconds, greaterThan(30));
-      expect(seconds, lessThan(600));
-    });
+    test(
+      'with neither samples nor a route it still returns something sane',
+      () {
+        final eta = EtaEstimator();
+        final seconds = eta.estimateSeconds(
+          distanceRemaining: 1000,
+          routeDistance: 0,
+          routeDuration: 0,
+        );
+        expect(seconds, greaterThan(30));
+        expect(seconds, lessThan(600));
+      },
+    );
 
     test('arriving returns zero rather than a negative countdown', () {
       final eta = EtaEstimator()..addSample(8);
       expect(
-        eta.estimateSeconds(distanceRemaining: 0, routeDistance: 1000, routeDuration: 120),
+        eta.estimateSeconds(
+          distanceRemaining: 0,
+          routeDistance: 1000,
+          routeDuration: 120,
+        ),
         0,
       );
     });

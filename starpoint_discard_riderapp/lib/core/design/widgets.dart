@@ -83,8 +83,13 @@ class SpdTextField extends StatelessWidget {
               horizontal: SpdSpacing.s20,
               vertical: SpdSpacing.s16,
             ),
-            enabledBorder: _border(hasError ? SpdColors.danger : Colors.transparent),
-            focusedBorder: _border(hasError ? SpdColors.danger : SpdColors.textPrimary, 1.5),
+            enabledBorder: _border(
+              hasError ? SpdColors.danger : Colors.transparent,
+            ),
+            focusedBorder: _border(
+              hasError ? SpdColors.danger : SpdColors.textPrimary,
+              1.5,
+            ),
             disabledBorder: _border(Colors.transparent),
             errorBorder: _border(SpdColors.danger),
             focusedErrorBorder: _border(SpdColors.danger, 1.5),
@@ -94,7 +99,10 @@ class SpdTextField extends StatelessWidget {
         // so it only takes space when there is something to say.
         if (hasError)
           Padding(
-            padding: const EdgeInsets.only(top: SpdSpacing.s4, left: SpdSpacing.s4),
+            padding: const EdgeInsets.only(
+              top: SpdSpacing.s4,
+              left: SpdSpacing.s4,
+            ),
             child: Text(
               errorText!,
               style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
@@ -104,7 +112,8 @@ class SpdTextField extends StatelessWidget {
     );
   }
 
-  static OutlineInputBorder _border(Color color, [double width = 1]) => OutlineInputBorder(
+  static OutlineInputBorder _border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
         borderRadius: BorderRadius.circular(SpdRadius.r15),
         borderSide: BorderSide(color: color, width: width),
       );
@@ -140,7 +149,9 @@ class SpdPrimaryButton extends StatelessWidget {
           foregroundColor: SpdColors.background,
           disabledBackgroundColor: SpdColors.neutral350,
           disabledForegroundColor: SpdColors.neutral600,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r15)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(SpdRadius.r15),
+          ),
         ),
         child: AnimatedSwitcher(
           duration: SpdMotion.resolve(context, SpdMotion.fast),
@@ -158,7 +169,9 @@ class SpdPrimaryButton extends StatelessWidget {
                   label,
                   key: const ValueKey('label'),
                   style: SpdText.headlineMedium.copyWith(
-                    color: enabled ? SpdColors.background : SpdColors.neutral600,
+                    color: enabled
+                        ? SpdColors.background
+                        : SpdColors.neutral600,
                   ),
                 ),
         ),
@@ -176,8 +189,11 @@ class SpdOrDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget rule() => Expanded(
-          child: Container(height: 1, color: SpdColors.textPrimary.withValues(alpha: 0.5)),
-        );
+      child: Container(
+        height: 1,
+        color: SpdColors.textPrimary.withValues(alpha: 0.5),
+      ),
+    );
 
     return Row(
       children: [
@@ -214,8 +230,12 @@ class SpdSocialButton extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: SpdColors.background,
-          side: BorderSide(color: SpdColors.textPrimary.withValues(alpha: 0.25)),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r12)),
+          side: BorderSide(
+            color: SpdColors.textPrimary.withValues(alpha: 0.25),
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(SpdRadius.r12),
+          ),
           padding: EdgeInsets.zero,
         ),
         child: Row(
@@ -320,7 +340,11 @@ class _BackButton extends StatelessWidget {
         child: const SizedBox(
           width: 48,
           height: 48,
-          child: Icon(Icons.arrow_back_ios_new, color: SpdColors.textPrimary, size: 20),
+          child: Icon(
+            Icons.arrow_back_ios_new,
+            color: SpdColors.textPrimary,
+            size: 20,
+          ),
         ),
       ),
     );
@@ -425,7 +449,8 @@ class SpdResendTimer extends StatefulWidget {
   State<SpdResendTimer> createState() => _SpdResendTimerState();
 }
 
-class _SpdResendTimerState extends State<SpdResendTimer> with SingleTickerProviderStateMixin {
+class _SpdResendTimerState extends State<SpdResendTimer>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -508,7 +533,9 @@ class SpdToggleRow extends StatelessWidget {
               label,
               style: SpdText.bodyMedium.copyWith(
                 fontSize: 15,
-                decoration: onLabelTap == null ? null : TextDecoration.underline,
+                decoration: onLabelTap == null
+                    ? null
+                    : TextDecoration.underline,
                 decorationColor: SpdColors.textPrimary,
               ),
             ),
@@ -533,10 +560,15 @@ void showSpdError(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message, style: SpdText.bodyMedium.copyWith(color: SpdColors.textPrimary)),
+        content: Text(
+          message,
+          style: SpdText.bodyMedium.copyWith(color: SpdColors.textPrimary),
+        ),
         backgroundColor: SpdColors.neutral850,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(SpdRadius.r12),
+        ),
       ),
     );
 }

@@ -59,12 +59,14 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
             ? const _Empty(
                 icon: Symbols.notifications,
                 title: 'Nothing yet',
-                body: 'Updates about your pickups and payments will appear here.',
+                body:
+                    'Updates about your pickups and payments will appear here.',
               )
             : ListView.separated(
                 padding: const EdgeInsets.all(SpdSpacing.s20),
                 itemCount: list.length,
-                separatorBuilder: (_, __) => const SizedBox(height: SpdSpacing.s12),
+                separatorBuilder: (_, __) =>
+                    const SizedBox(height: SpdSpacing.s12),
                 itemBuilder: (context, index) => SpdFadeIn(
                   delay: SpdMotion.stagger(index),
                   child: _NotificationCard(notification: list[index]),
@@ -81,13 +83,16 @@ class _NotificationCard extends StatelessWidget {
   final AppNotification notification;
 
   (IconData, Color) get _mark => switch (notification.category) {
-        NotificationCategory.pickup => (Symbols.local_shipping, SpdColors.info),
-        NotificationCategory.payment => (Symbols.payments, SpdColors.success),
-        NotificationCategory.subscription => (Symbols.workspace_premium, SpdColors.warning),
-        NotificationCategory.account => (Symbols.person, SpdColors.textSecondary),
-        NotificationCategory.promo => (Symbols.campaign, SpdColors.categoryBulky),
-        NotificationCategory.general => (Symbols.info, SpdColors.textSecondary),
-      };
+    NotificationCategory.pickup => (Symbols.local_shipping, SpdColors.info),
+    NotificationCategory.payment => (Symbols.payments, SpdColors.success),
+    NotificationCategory.subscription => (
+      Symbols.workspace_premium,
+      SpdColors.warning,
+    ),
+    NotificationCategory.account => (Symbols.person, SpdColors.textSecondary),
+    NotificationCategory.promo => (Symbols.campaign, SpdColors.categoryBulky),
+    NotificationCategory.general => (Symbols.info, SpdColors.textSecondary),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +136,9 @@ class _NotificationCard extends StatelessWidget {
                         ),
                         Text(
                           notification.ageLabel,
-                          style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                          style: SpdText.labelSmall.copyWith(
+                            color: SpdColors.textTertiary,
+                          ),
                         ),
                       ],
                     ),
@@ -192,7 +199,9 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
     FocusScope.of(context).unfocus();
     setState(() => _isSending = true);
 
-    final result = await ref.read(supportRepositoryProvider).reportIssue(
+    final result = await ref
+        .read(supportRepositoryProvider)
+        .reportIssue(
           subject: _subject.text,
           body: _body.text,
           pickupId: widget.pickupId,
@@ -234,7 +243,10 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
         children: [
           Text(
             'Please use this form to report any issues you are experiencing',
-            style: SpdText.bodyMedium.copyWith(fontSize: 15, color: SpdColors.textSecondary),
+            style: SpdText.bodyMedium.copyWith(
+              fontSize: 15,
+              color: SpdColors.textSecondary,
+            ),
           ),
           const SizedBox(height: SpdSpacing.s24),
           SpdTextField(
@@ -277,7 +289,10 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
           ),
           if ((issues.valueOrNull ?? const []).isNotEmpty) ...[
             const SizedBox(height: SpdSpacing.s32),
-            Text('Your reports', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+            Text(
+              'Your reports',
+              style: SpdText.headlineSmall.copyWith(fontSize: 20),
+            ),
             const SizedBox(height: SpdSpacing.s12),
             for (final issue in issues.value!)
               Padding(
@@ -295,7 +310,9 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                         children: [
                           Expanded(
                             child: Text(
-                              issue.subject.isEmpty ? issue.reference : issue.subject,
+                              issue.subject.isEmpty
+                                  ? issue.reference
+                                  : issue.subject,
                               style: SpdText.titleSmall,
                             ),
                           ),
@@ -314,19 +331,25 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                         issue.body,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                        style: SpdText.bodySmall.copyWith(
+                          color: SpdColors.textSecondary,
+                        ),
                       ),
                       if (issue.resolution != null) ...[
                         const SizedBox(height: SpdSpacing.s8),
                         Text(
                           issue.resolution!,
-                          style: SpdText.bodySmall.copyWith(color: SpdColors.success),
+                          style: SpdText.bodySmall.copyWith(
+                            color: SpdColors.success,
+                          ),
                         ),
                       ],
                       const SizedBox(height: SpdSpacing.s4),
                       Text(
                         DateFormat('d MMM yyyy').format(issue.createdAt),
-                        style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                        style: SpdText.labelSmall.copyWith(
+                          color: SpdColors.textTertiary,
+                        ),
                       ),
                     ],
                   ),
@@ -398,7 +421,10 @@ class WasteTypesPage extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: SpdSpacing.s12),
-                  Text(type.name, style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+                  Text(
+                    type.name,
+                    style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                  ),
                   const SizedBox(height: SpdSpacing.s4),
                   Text(
                     type.description,
@@ -434,7 +460,11 @@ class _Empty extends StatelessWidget {
           children: [
             Icon(icon, size: 56, color: SpdColors.textTertiary),
             const SizedBox(height: SpdSpacing.s16),
-            Text(title, textAlign: TextAlign.center, style: SpdText.headlineSmall),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: SpdText.headlineSmall,
+            ),
             const SizedBox(height: SpdSpacing.s8),
             Text(
               body,

@@ -37,7 +37,11 @@ void main() {
       // never produce something the insert would then reject.
       final pattern = RegExp(r'^\+233[0-9]{9}$');
       for (final input in ['0547499601', '+233201234567', '233241111111']) {
-        expect(pattern.hasMatch(GhanaPhone.normalise(input)!), isTrue, reason: input);
+        expect(
+          pattern.hasMatch(GhanaPhone.normalise(input)!),
+          isTrue,
+          reason: input,
+        );
       }
     });
   });
@@ -67,13 +71,23 @@ void main() {
     test('states the specific rule that failed', () {
       expect(AuthValidators.password(''), 'Choose a password');
       expect(AuthValidators.password('Ab3'), 'Use at least 8 characters');
-      expect(AuthValidators.password('PASSWORD1'), 'Include a lower case letter');
-      expect(AuthValidators.password('password1'), 'Include an upper case letter');
+      expect(
+        AuthValidators.password('PASSWORD1'),
+        'Include a lower case letter',
+      );
+      expect(
+        AuthValidators.password('password1'),
+        'Include an upper case letter',
+      );
       expect(AuthValidators.password('Passwords'), 'Include a number');
     });
 
     test('matches the eight character minimum set on the project', () {
-      expect(AuthValidators.password('Abcdefg1'), isNull, reason: 'exactly 8 is allowed');
+      expect(
+        AuthValidators.password('Abcdefg1'),
+        isNull,
+        reason: 'exactly 8 is allowed',
+      );
       expect(AuthValidators.password('Abcdef1'), isNotNull, reason: '7 is not');
     });
   });
@@ -131,14 +145,21 @@ void main() {
       expect(user.hasAcceptedTerms, isTrue);
     });
 
-    test('an unknown or missing role falls back to the least privileged one', () {
-      expect(UserRole.fromName(null), UserRole.user);
-      expect(UserRole.fromName('superuser'), UserRole.user);
-      expect(UserRole.fromName('admin'), UserRole.admin);
-    });
+    test(
+      'an unknown or missing role falls back to the least privileged one',
+      () {
+        expect(UserRole.fromName(null), UserRole.user);
+        expect(UserRole.fromName('superuser'), UserRole.user);
+        expect(UserRole.fromName('admin'), UserRole.admin);
+      },
+    );
 
     test('displayName degrades gracefully when the name is empty', () {
-      final user = SpdUser.fromRow({'id': 'x', 'role': 'user', 'full_name': '  '});
+      final user = SpdUser.fromRow({
+        'id': 'x',
+        'role': 'user',
+        'full_name': '  ',
+      });
       expect(user.displayName, 'there');
       expect(user.hasAcceptedTerms, isFalse);
     });

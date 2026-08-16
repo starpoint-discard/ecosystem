@@ -56,7 +56,9 @@ class SettingsPage extends ConsumerWidget {
                 label: 'Payout wallet',
                 trailing: Text(
                   '${(wallets.valueOrNull ?? const []).length}',
-                  style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+                  style: SpdText.bodyMedium.copyWith(
+                    color: SpdColors.textSecondary,
+                  ),
                 ),
                 onTap: () => _manageWallets(context, ref),
               ),
@@ -92,7 +94,10 @@ class SettingsPage extends ConsumerWidget {
                 // Only offered when a number is actually configured, rather
                 // than opening a dialler with nothing in it.
                 onTap: switch (settings.valueOrNull?['support_phone']) {
-                  final String phone when phone.isNotEmpty => () => _call(context, phone),
+                  final String phone when phone.isNotEmpty => () => _call(
+                    context,
+                    phone,
+                  ),
                   _ => null,
                 },
               ),
@@ -116,7 +121,8 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: SpdSpacing.s32),
           OutlinedButton.icon(
-            onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
+            onPressed: () =>
+                ref.read(authControllerProvider.notifier).signOut(),
             icon: const Icon(Symbols.logout, size: 20),
             label: const Text('Sign out'),
             style: OutlinedButton.styleFrom(
@@ -180,20 +186,26 @@ class _ProfileHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                user?.fullName.isEmpty ?? true ? 'Your profile' : user!.fullName,
+                user?.fullName.isEmpty ?? true
+                    ? 'Your profile'
+                    : user!.fullName,
                 style: SpdText.headlineSmall.copyWith(fontSize: 20),
                 overflow: TextOverflow.ellipsis,
               ),
               if (user?.email != null)
                 Text(
                   user!.email!,
-                  style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                  style: SpdText.bodySmall.copyWith(
+                    color: SpdColors.textSecondary,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               if (user?.phone != null)
                 Text(
                   GhanaPhone.format(user!.phone!),
-                  style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                  style: SpdText.bodySmall.copyWith(
+                    color: SpdColors.textSecondary,
+                  ),
                 ),
             ],
           ),
@@ -254,8 +266,13 @@ class _Row extends StatelessWidget {
       enabled: onTap != null,
       leading: Icon(icon, color: SpdColors.textPrimary),
       title: Text(label, style: SpdText.bodyLarge.copyWith(fontSize: 16)),
-      trailing: trailing ??
-          const Icon(Icons.arrow_forward_ios, size: 16, color: SpdColors.textTertiary),
+      trailing:
+          trailing ??
+          const Icon(
+            Icons.arrow_forward_ios,
+            size: 16,
+            color: SpdColors.textTertiary,
+          ),
     );
   }
 }
@@ -283,7 +300,9 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
       // Preselect the network the number belongs to, so the customer does not
       // have to know which prefix maps to which operator.
       final normalised = GhanaPhone.normalise(_phone.text);
-      final guessed = normalised == null ? null : MomoProvider.guessFromPhone(normalised);
+      final guessed = normalised == null
+          ? null
+          : MomoProvider.guessFromPhone(normalised);
       setState(() {
         if (guessed != null) _provider = guessed;
       });
@@ -303,11 +322,14 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
       _error = null;
     });
 
-    final result = await ref.read(paymentRepositoryProvider).addWallet(
+    final result = await ref
+        .read(paymentRepositoryProvider)
+        .addWallet(
           provider: _provider,
           phone: _phone.text,
           accountName: _name.text,
-          makeDefault: (ref.read(walletsProvider).valueOrNull ?? const []).isEmpty,
+          makeDefault:
+              (ref.read(walletsProvider).valueOrNull ?? const []).isEmpty,
         );
     if (!mounted) return;
     setState(() => _isSaving = false);
@@ -341,18 +363,24 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
             for (final wallet in wallets.valueOrNull ?? const [])
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Symbols.account_balance_wallet,
-                    color: SpdColors.textPrimary),
+                leading: const Icon(
+                  Symbols.account_balance_wallet,
+                  color: SpdColors.textPrimary,
+                ),
                 title: Text(wallet.provider.label, style: SpdText.titleSmall),
                 subtitle: Text(
                   GhanaPhone.format(wallet.phone),
-                  style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+                  style: SpdText.labelMedium.copyWith(
+                    color: SpdColors.textSecondary,
+                  ),
                 ),
                 trailing: IconButton(
                   icon: const Icon(Symbols.delete, color: SpdColors.danger),
                   tooltip: 'Remove',
                   onPressed: () async {
-                    await ref.read(paymentRepositoryProvider).removeWallet(wallet.id);
+                    await ref
+                        .read(paymentRepositoryProvider)
+                        .removeWallet(wallet.id);
                     ref.invalidate(walletsProvider);
                   },
                 ),
@@ -383,7 +411,9 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
                   ChoiceChip(
                     label: Text(provider.label),
                     selected: _provider == provider,
-                    onSelected: _isSaving ? null : (_) => setState(() => _provider = provider),
+                    onSelected: _isSaving
+                        ? null
+                        : (_) => setState(() => _provider = provider),
                   ),
               ],
             ),

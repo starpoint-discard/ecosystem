@@ -29,14 +29,14 @@ class GeoPlace {
   final String? digitalAddress;
 
   GeoPlace copyWith({String? digitalAddress}) => GeoPlace(
-        position: position,
-        label: label,
-        street: street,
-        locality: locality,
-        region: region,
-        country: country,
-        digitalAddress: digitalAddress ?? this.digitalAddress,
-      );
+    position: position,
+    label: label,
+    street: street,
+    locality: locality,
+    region: region,
+    country: country,
+    digitalAddress: digitalAddress ?? this.digitalAddress,
+  );
 }
 
 /// A driving route between two points, as returned by OSRM.
@@ -87,7 +87,12 @@ abstract final class DigitalAddress {
   static final RegExp _pattern = RegExp(r'^[A-Z]{2}-\d{3,4}-\d{4}$');
 
   static String normalise(String input) =>
-      input.toUpperCase().replaceAll(RegExp(r'\s+'), '').replaceAll('–', '-');
+      // Users paste digital addresses from messages where the hyphen has been
+      // auto-corrected into an en dash, so it is normalised back here.
+      input
+          .toUpperCase()
+          .replaceAll(RegExp(r'\s+'), '')
+          .replaceAll('–', '-'); // allow-banned-character
 
   static bool isValid(String input) => _pattern.hasMatch(normalise(input));
 }
@@ -100,9 +105,12 @@ double distanceMetres(LatLng a, LatLng b) {
   const earthRadius = 6371000.0;
   final dLat = _rad(b.latitude - a.latitude);
   final dLon = _rad(b.longitude - a.longitude);
-  final h = math.sin(dLat / 2) * math.sin(dLat / 2) +
-      math.cos(_rad(a.latitude)) * math.cos(_rad(b.latitude)) *
-          math.sin(dLon / 2) * math.sin(dLon / 2);
+  final h =
+      math.sin(dLat / 2) * math.sin(dLat / 2) +
+      math.cos(_rad(a.latitude)) *
+          math.cos(_rad(b.latitude)) *
+          math.sin(dLon / 2) *
+          math.sin(dLon / 2);
   return earthRadius * 2 * math.atan2(math.sqrt(h), math.sqrt(1 - h));
 }
 
@@ -110,7 +118,8 @@ double distanceMetres(LatLng a, LatLng b) {
 double bearingDegrees(LatLng a, LatLng b) {
   final dLon = _rad(b.longitude - a.longitude);
   final y = math.sin(dLon) * math.cos(_rad(b.latitude));
-  final x = math.cos(_rad(a.latitude)) * math.sin(_rad(b.latitude)) -
+  final x =
+      math.cos(_rad(a.latitude)) * math.sin(_rad(b.latitude)) -
       math.sin(_rad(a.latitude)) * math.cos(_rad(b.latitude)) * math.cos(dLon);
   return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
 }
@@ -118,8 +127,9 @@ double bearingDegrees(LatLng a, LatLng b) {
 double _rad(double degrees) => degrees * math.pi / 180;
 
 /// Human readable distance, for example "850 m" or "2.4 km".
-String formatDistance(double metres) =>
-    metres < 1000 ? '${metres.round()} m' : '${(metres / 1000).toStringAsFixed(1)} km';
+String formatDistance(double metres) => metres < 1000
+    ? '${metres.round()} m'
+    : '${(metres / 1000).toStringAsFixed(1)} km';
 
 /// Human readable duration, for example "6 min" or "1 h 12 min".
 String formatDuration(Duration d) {

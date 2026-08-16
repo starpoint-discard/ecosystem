@@ -39,14 +39,13 @@ class AuthUiState {
     String? pendingEmail,
     bool? justSent,
     bool clearError = false,
-  }) =>
-      AuthUiState(
-        isSubmitting: isSubmitting ?? this.isSubmitting,
-        error: clearError ? null : (error ?? this.error),
-        fieldErrors: clearError ? const {} : (fieldErrors ?? this.fieldErrors),
-        pendingEmail: pendingEmail ?? this.pendingEmail,
-        justSent: justSent ?? this.justSent,
-      );
+  }) => AuthUiState(
+    isSubmitting: isSubmitting ?? this.isSubmitting,
+    error: clearError ? null : (error ?? this.error),
+    fieldErrors: clearError ? const {} : (fieldErrors ?? this.fieldErrors),
+    pendingEmail: pendingEmail ?? this.pendingEmail,
+    justSent: justSent ?? this.justSent,
+  );
 }
 
 class AuthController extends StateNotifier<AuthUiState> {
@@ -137,9 +136,15 @@ class AuthController extends StateNotifier<AuthUiState> {
   }
 
   Future<bool> verifySignUpCode({required String email, required String code}) {
-    final codeError = AuthValidators.code(code, length: AuthRepository.codeLength);
+    final codeError = AuthValidators.code(
+      code,
+      length: AuthRepository.codeLength,
+    );
     if (codeError != null) {
-      state = state.copyWith(isSubmitting: false, fieldErrors: {'code': codeError});
+      state = state.copyWith(
+        isSubmitting: false,
+        fieldErrors: {'code': codeError},
+      );
       return Future.value(false);
     }
     return _run(() => _repository.verifySignUpCode(email: email, code: code));
@@ -155,7 +160,10 @@ class AuthController extends StateNotifier<AuthUiState> {
   Future<bool> sendPasswordReset(String email) {
     final emailError = AuthValidators.email(email);
     if (emailError != null) {
-      state = state.copyWith(isSubmitting: false, fieldErrors: {'email': emailError});
+      state = state.copyWith(
+        isSubmitting: false,
+        fieldErrors: {'email': emailError},
+      );
       return Future.value(false);
     }
     return _run(() => _repository.sendPasswordReset(email));
@@ -167,7 +175,10 @@ class AuthController extends StateNotifier<AuthUiState> {
     required String newPassword,
   }) {
     final errors = <String, String>{};
-    final codeError = AuthValidators.code(code, length: AuthRepository.codeLength);
+    final codeError = AuthValidators.code(
+      code,
+      length: AuthRepository.codeLength,
+    );
     if (codeError != null) errors['code'] = codeError;
     final passwordError = AuthValidators.password(newPassword);
     if (passwordError != null) errors['password'] = passwordError;
@@ -185,9 +196,9 @@ class AuthController extends StateNotifier<AuthUiState> {
   }
 
   Future<bool> acceptTerms() => _run(() async {
-        final result = await _repository.acceptTerms();
-        return result.map((_) {});
-      });
+    final result = await _repository.acceptTerms();
+    return result.map((_) {});
+  });
 
   Future<bool> signOut() => _run(() => _repository.signOut());
 
@@ -196,5 +207,5 @@ class AuthController extends StateNotifier<AuthUiState> {
 
 final authControllerProvider =
     StateNotifierProvider.autoDispose<AuthController, AuthUiState>(
-  (ref) => AuthController(ref.watch(authRepositoryProvider)),
-);
+      (ref) => AuthController(ref.watch(authRepositoryProvider)),
+    );

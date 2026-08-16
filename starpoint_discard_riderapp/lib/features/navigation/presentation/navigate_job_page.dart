@@ -92,7 +92,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     }
     if (permission == LocationPermission.denied ||
         permission == LocationPermission.deniedForever) {
-      if (mounted) showSpdError(context, 'Location permission is needed to navigate.');
+      if (mounted) {
+        showSpdError(context, 'Location permission is needed to navigate.');
+      }
       return false;
     }
     return true;
@@ -103,7 +105,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     final from = _position;
     if (pickup == null || from == null) return;
 
-    final result = await ref.read(geoServiceProvider).route(from, pickup.position);
+    final result = await ref
+        .read(geoServiceProvider)
+        .route(from, pickup.position);
     if (!mounted) return;
 
     switch (result) {
@@ -115,7 +119,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
         });
         // Caching server side is what lets the customer's tracking screen draw
         // the same line and read the same instruction the rider is following.
-        await ref.read(pickupRepositoryProvider).saveRoute(
+        await ref
+            .read(pickupRepositoryProvider)
+            .saveRoute(
               pickupId: widget.pickupId,
               geometry: value.encodedGeometry ?? '',
               distanceMetres: value.distanceMetres,
@@ -141,7 +147,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
       _progress = progress;
     });
 
-    await ref.read(pickupRepositoryProvider).pushPosition(
+    await ref
+        .read(pickupRepositoryProvider)
+        .pushPosition(
           position: point,
           heading: position.heading,
           speedMps: position.speed,
@@ -211,7 +219,8 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
                     const SizedBox(height: SpdSpacing.s12),
                     if (_progress?.currentInstruction != null)
                       _InstructionBanner(progress: _progress!),
-                    if (_routeError != null) _RouteWarning(message: _routeError!),
+                    if (_routeError != null)
+                      _RouteWarning(message: _routeError!),
                     const Spacer(),
                     Align(
                       alignment: Alignment.centerRight,
@@ -300,7 +309,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     );
     if (confirmed != true) return null;
 
-    final result = await ref.read(pickupRepositoryProvider).completeJob(pickup.id);
+    final result = await ref
+        .read(pickupRepositoryProvider)
+        .completeJob(pickup.id);
     return result.map((_) {});
   }
 }
@@ -323,9 +334,16 @@ class _MapViewPill extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.arrow_back_ios_new, size: 16, color: SpdColors.textPrimary),
+              const Icon(
+                Icons.arrow_back_ios_new,
+                size: 16,
+                color: SpdColors.textPrimary,
+              ),
               const SizedBox(width: SpdSpacing.s8),
-              Text('Map View', style: SpdText.labelLarge.copyWith(fontSize: 13)),
+              Text(
+                'Map View',
+                style: SpdText.labelLarge.copyWith(fontSize: 13),
+              ),
             ],
           ),
         ),
@@ -352,7 +370,9 @@ class _InstructionBanner extends StatelessWidget {
           Icon(
             progress.isOffRoute ? Symbols.warning : Symbols.navigation,
             fill: 1,
-            color: progress.isOffRoute ? SpdColors.background : SpdColors.textPrimary,
+            color: progress.isOffRoute
+                ? SpdColors.background
+                : SpdColors.textPrimary,
           ),
           const SizedBox(width: SpdSpacing.s12),
           Expanded(
@@ -364,13 +384,18 @@ class _InstructionBanner extends StatelessWidget {
                       ? 'Off route, finding a new way'
                       : progress.currentInstruction!,
                   style: SpdText.titleSmall.copyWith(
-                    color: progress.isOffRoute ? SpdColors.background : SpdColors.textPrimary,
+                    color: progress.isOffRoute
+                        ? SpdColors.background
+                        : SpdColors.textPrimary,
                   ),
                 ),
-                if (progress.distanceToNextManoeuvre != null && !progress.isOffRoute)
+                if (progress.distanceToNextManoeuvre != null &&
+                    !progress.isOffRoute)
                   Text(
                     'in ${formatDistance(progress.distanceToNextManoeuvre!)}',
-                    style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+                    style: SpdText.labelMedium.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
                   ),
               ],
             ),
@@ -424,12 +449,12 @@ class _JobSheet extends StatelessWidget {
   final VoidCallback onCall;
 
   String get _actionLabel => switch (pickup.status) {
-        PickupStatus.claimed => 'Start driving',
-        PickupStatus.enRoute => 'I have arrived',
-        PickupStatus.arrived => 'Start collecting',
-        PickupStatus.collecting => 'Complete Request',
-        _ => 'Done',
-      };
+    PickupStatus.claimed => 'Start driving',
+    PickupStatus.enRoute => 'I have arrived',
+    PickupStatus.arrived => 'Start collecting',
+    PickupStatus.collecting => 'Complete Request',
+    _ => 'Done',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -464,7 +489,9 @@ class _JobSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    pickup.addressSummary.isEmpty ? 'Pickup location' : pickup.addressSummary,
+                    pickup.addressSummary.isEmpty
+                        ? 'Pickup location'
+                        : pickup.addressSummary,
                     style: SpdText.headlineSmall.copyWith(fontSize: 20),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -554,19 +581,29 @@ class _ApprovalSheet extends StatelessWidget {
             const SizedBox(height: SpdSpacing.s16),
             Text(
               'Approval',
-              style: SpdText.titleMedium.copyWith(fontSize: 32, color: SpdColors.surface),
+              style: SpdText.titleMedium.copyWith(
+                fontSize: 32,
+                color: SpdColors.surface,
+              ),
             ),
             const SizedBox(height: SpdSpacing.s8),
             Text(
               'confirm that pickup job is complete',
               textAlign: TextAlign.center,
-              style: SpdText.labelLarge.copyWith(fontSize: 14, color: SpdColors.surface),
+              style: SpdText.labelLarge.copyWith(
+                fontSize: 14,
+                color: SpdColors.surface,
+              ),
             ),
             const SizedBox(height: SpdSpacing.s32),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _ApprovalButton(label: 'Cancel', onPressed: onCancel, outlined: true),
+                _ApprovalButton(
+                  label: 'Cancel',
+                  onPressed: onCancel,
+                  outlined: true,
+                ),
                 _ApprovalButton(label: 'Confirm', onPressed: onConfirm),
               ],
             ),
@@ -599,7 +636,9 @@ class _ApprovalButton extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: SpdColors.surface,
                 side: const BorderSide(color: SpdColors.surface),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
               ),
               child: Text(label),
             )
@@ -608,7 +647,9 @@ class _ApprovalButton extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: SpdColors.surface,
                 foregroundColor: SpdColors.textPrimary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
               ),
               child: Text(label),
             ),
@@ -616,7 +657,10 @@ class _ApprovalButton extends StatelessWidget {
   }
 }
 
-final jobProvider = FutureProvider.autoDispose.family<Pickup, String>((ref, id) async {
+final jobProvider = FutureProvider.autoDispose.family<Pickup, String>((
+  ref,
+  id,
+) async {
   final result = await ref.watch(pickupRepositoryProvider).loadJobDetails(id);
   return switch (result) {
     Ok(:final value) => value,

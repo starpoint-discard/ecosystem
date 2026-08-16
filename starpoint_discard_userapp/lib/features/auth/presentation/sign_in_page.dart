@@ -34,10 +34,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
 
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
-    final ok = await ref.read(authControllerProvider.notifier).signIn(
-          email: _email.text,
-          password: _password.text,
-        );
+    final ok = await ref
+        .read(authControllerProvider.notifier)
+        .signIn(email: _email.text, password: _password.text);
     if (!ok && mounted) {
       final error = ref.read(authControllerProvider).error;
       if (error != null) showSpdError(context, error);
@@ -58,10 +57,17 @@ class _SignInPageState extends ConsumerState<SignInPage> {
           children: [
             const SizedBox(height: 41),
             Center(
-              child: Image.asset(SpdAssets.logoWordmark, width: 205, height: 169),
+              child: Image.asset(
+                SpdAssets.logoWordmark,
+                width: 205,
+                height: 169,
+              ),
             ),
             const SizedBox(height: 23),
-            Text('Sign in', style: SpdText.headlineLarge.copyWith(fontSize: 48)),
+            Text(
+              'Sign in',
+              style: SpdText.headlineLarge.copyWith(fontSize: 48),
+            ),
             const SizedBox(height: 42),
             SpdTextField(
               label: 'Email',
@@ -87,7 +93,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
               suffix: IconButton(
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(
-                  _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                  _obscure
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
                   color: SpdColors.textTertiary,
                 ),
                 tooltip: _obscure ? 'Show password' : 'Hide password',
@@ -97,12 +105,14 @@ class _SignInPageState extends ConsumerState<SignInPage> {
             Row(
               children: [
                 Text(
-                  'Don’t have an account?',
+                  "Don't have an account?",
                   style: SpdText.bodySmall.copyWith(fontSize: 14),
                 ),
                 const SizedBox(width: SpdSpacing.s8),
                 GestureDetector(
-                  onTap: state.isSubmitting ? null : () => context.push(Routes.signUp),
+                  onTap: state.isSubmitting
+                      ? null
+                      : () => context.push(Routes.signUp),
                   child: Text(
                     'Sign Up',
                     style: SpdText.bodyMedium.copyWith(
@@ -114,7 +124,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: state.isSubmitting ? null : () => context.push(Routes.forgotPassword),
+                  onTap: state.isSubmitting
+                      ? null
+                      : () => context.push(Routes.forgotPassword),
                   child: Text(
                     'Forgot?',
                     style: SpdText.bodyMedium.copyWith(

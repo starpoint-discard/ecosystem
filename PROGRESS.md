@@ -17,7 +17,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 5 | Payments, subscriptions, event plans | **done and verified** |
 | 6 | Support and content | **done and verified** |
 | 7 | Admin operations | **done and verified** |
-| 8 | Hardening and release | not started |
+| 8 | Hardening and release | **done and verified** |
 
 ---
 
@@ -699,3 +699,104 @@ administrator and once as a customer, so each page's data access is proven on
 both sides. It also asserts that an admin still cannot browse customer mobile
 money numbers, and that **nobody can rewrite the audit log, administrators
 included**.
+
+---
+
+## Slice 8
+
+Release hardening and CI.
+
+### The banned character check, and why it nearly shipped broken
+
+You asked for no em dashes. The first attempt used `grep -P` and reported a
+clean tree across every file. It was a **false negative**: `grep -P` refuses
+multibyte patterns in this locale, and its error was being swallowed by
+`2>/dev/null`, so the check passed while testing nothing.
+
+Rewritten in Node, it immediately found six real violations. A check that cannot
+fail is worse than no check, because it is trusted.
+
+`tools/check-characters.mjs` bans em dashes, en dashes, smart quotes and
+ellipses across all tracked files. Smart quotes are included because they arrive
+with copy pasted design text and then defeat searching for the same string.
+Three exemptions, each for a reason: `design/` is a verbatim record of the Figma
+file, `AGENTS.md` is rewritten by `next dev` on every run, and a line that
+legitimately contains a banned character (normalising an en dash to a hyphen
+requires writing one) can be marked with `allow-banned-character` rather than
+weakening the rule globally.
+
+### Release configuration
+
+- **Launcher icons and splash** generated from the Figma logo for both apps,
+  with the dark background so there is no white flash at launch.
+- **Deep links** registered: `spd://` and `spdrider://`, matching the
+  `uri_allow_list` already set on the Supabase project.
+- **Release signing** reads `android/key.properties` when present and falls back
+  to the debug key when it is not, so `flutter build --release` still works on a
+  developer machine with no production secrets on it. `key.properties` is
+  gitignored and `key.properties.example` documents it.
+- **App bundle verified**: 57.8 MB AAB, which the Play Store splits per device.
+
+### CI
+
+`.github/workflows/ci.yml` runs four jobs: banned characters, both Flutter apps
+in a matrix, the admin console, and the database suite. Notable choices:
+
+- `fail-fast: false` on the app matrix, so one run tells you whether a break is
+  shared or local to one app.
+- The database job is skipped for pull requests from forks, since it creates
+  real accounts against a real project and a fork cannot be given the secrets.
+- `flutter analyze --fatal-infos` rather than plain analyze, so style drift
+  fails the build instead of accumulating.
+
+Turning on `--fatal-infos` and `dart format --set-exit-if-changed` surfaced nine
+real lint violations that plain `flutter analyze` had been passing over. All
+fixed rather than the check relaxed.
+
+### Verification, exactly as CI runs it
+
+| Check | Result |
+|---|---|
+| Banned characters | clean across 257 tracked files |
+| user app | format clean, analyze `--fatal-infos` clean, 77 tests |
+| rider app | format clean, analyze `--fatal-infos` clean, 77 tests |
+| admin | typecheck clean, lint clean, 6 tests, production build |
+| backend | 152 tests, 149 pass, 3 skipped, 0 fail |
+| Release artefacts | debug APKs and a release AAB built |
+
+---
+
+## Where this stands
+
+All four systems are built, wired to the live project and tested. **306 tests**
+across the stack, all green.
+
+### The two things that need you
+
+1. **Custom SMTP is a launch blocker.** Supabase's built in email is capped at
+   two messages an hour, and `rate_limit_email_sent` cannot be raised without
+   configuring SMTP. Every sign up needs a confirmation email, so registration
+   does not work in production until this is done. Three tests skip on this and
+   say so rather than reporting a false pass.
+2. **Rotate the shared credentials**: Supabase `service_role` key, database
+   password, S3 secret, Management PAT and the Figma PAT.
+
+### Deviations from the Figma design, all deliberate
+
+Email replaces phone as the credential and the code is six digits, because SMS
+has no free option and Supabase refuses codes shorter than six. Google sign in
+is rendered dimmed and says so, rather than being a button that does nothing.
+Subscription plans are real cards rather than the flat images the design uses,
+because an image cannot carry a price that changes. The admin has no Figma
+design at all and is derived from the same tokens.
+
+Screens with no Figma source, built from the designed pieces: forgot password,
+the rider home shell beyond its greeting, the content page view, the live map on
+the customer's status screen, the rider's instruction banner, and the manage
+pickups list.
+
+### Not built
+
+Google OAuth, FCM push (Realtime and local notifications cover the app while it
+is open), a live payment provider (the flow is complete against a pluggable
+interface and settles through the same code path), and offline write queuing.

@@ -46,3 +46,4 @@ app.*.map.json
 
 # Build time config (project URL and publishable key)
 env.json
+android/key.properties

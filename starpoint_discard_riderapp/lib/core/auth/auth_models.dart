@@ -8,10 +8,10 @@ enum UserRole {
   admin;
 
   static UserRole fromName(String? value) => switch (value) {
-        'rider' => UserRole.rider,
-        'admin' => UserRole.admin,
-        _ => UserRole.user,
-      };
+    'rider' => UserRole.rider,
+    'admin' => UserRole.admin,
+    _ => UserRole.user,
+  };
 }
 
 /// The signed in person, as the apps understand them.
@@ -50,29 +50,33 @@ class SpdUser {
   }
 
   factory SpdUser.fromRow(Map<String, dynamic> row) => SpdUser(
-        id: row['id'] as String,
-        role: UserRole.fromName(row['role'] as String?),
-        fullName: (row['full_name'] as String?) ?? '',
-        email: row['email'] as String?,
-        phone: row['phone'] as String?,
-        avatarUrl: row['avatar_url'] as String?,
-        acceptedTermsAt: switch (row['accepted_terms_at']) {
-          final String value => DateTime.tryParse(value),
-          _ => null,
-        },
-        isActive: (row['is_active'] as bool?) ?? true,
-      );
+    id: row['id'] as String,
+    role: UserRole.fromName(row['role'] as String?),
+    fullName: (row['full_name'] as String?) ?? '',
+    email: row['email'] as String?,
+    phone: row['phone'] as String?,
+    avatarUrl: row['avatar_url'] as String?,
+    acceptedTermsAt: switch (row['accepted_terms_at']) {
+      final String value => DateTime.tryParse(value),
+      _ => null,
+    },
+    isActive: (row['is_active'] as bool?) ?? true,
+  );
 
-  SpdUser copyWith({String? fullName, String? avatarUrl, DateTime? acceptedTermsAt}) => SpdUser(
-        id: id,
-        role: role,
-        fullName: fullName ?? this.fullName,
-        email: email,
-        phone: phone,
-        avatarUrl: avatarUrl ?? this.avatarUrl,
-        acceptedTermsAt: acceptedTermsAt ?? this.acceptedTermsAt,
-        isActive: isActive,
-      );
+  SpdUser copyWith({
+    String? fullName,
+    String? avatarUrl,
+    DateTime? acceptedTermsAt,
+  }) => SpdUser(
+    id: id,
+    role: role,
+    fullName: fullName ?? this.fullName,
+    email: email,
+    phone: phone,
+    avatarUrl: avatarUrl ?? this.avatarUrl,
+    acceptedTermsAt: acceptedTermsAt ?? this.acceptedTermsAt,
+    isActive: isActive,
+  );
 }
 
 /// Ghana MSISDN handling.
@@ -141,7 +145,9 @@ abstract final class AuthValidators {
 
   static String? phone(String value) {
     if (value.trim().isEmpty) return 'Enter your phone number';
-    if (!GhanaPhone.isValid(value)) return 'Enter a Ghana number, for example 054 749 9601';
+    if (!GhanaPhone.isValid(value)) {
+      return 'Enter a Ghana number, for example 054 749 9601';
+    }
     return null;
   }
 
@@ -159,7 +165,9 @@ abstract final class AuthValidators {
     if (value.isEmpty) return 'Choose a password';
     if (value.length < 8) return 'Use at least 8 characters';
     if (!RegExp(r'[a-z]').hasMatch(value)) return 'Include a lower case letter';
-    if (!RegExp(r'[A-Z]').hasMatch(value)) return 'Include an upper case letter';
+    if (!RegExp(r'[A-Z]').hasMatch(value)) {
+      return 'Include an upper case letter';
+    }
     if (!RegExp(r'\d').hasMatch(value)) return 'Include a number';
     return null;
   }

@@ -14,7 +14,9 @@ class SpdEnv {
 
   /// Supabase's publishable key. Safe to ship: it grants nothing on its own, and
   /// every table is gated by row level security.
-  static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  static const supabasePublishableKey = String.fromEnvironment(
+    'SUPABASE_PUBLISHABLE_KEY',
+  );
 
   /// Tile source for every map in both apps. OpenFreeMap serves OpenStreetMap
   /// data with no API key, no quota and no billing, and can be self-hosted if
@@ -46,7 +48,8 @@ class SpdEnv {
     defaultValue: 'StarpointDiscard/1.0 (support@starpointdiscard.com)',
   );
 
-  static bool get isConfigured => supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
+  static bool get isConfigured =>
+      supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
 
   /// Fails loudly at startup rather than surfacing confusing auth errors later.
   static void assertConfigured() {

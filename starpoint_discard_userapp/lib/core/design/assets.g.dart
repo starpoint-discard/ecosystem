@@ -8,7 +8,8 @@ abstract final class SpdAssets {
   static const String authHero = 'assets/images/auth_hero.png';
 
   /// Figma layer "creative_design_logo".
-  static const String creativeDesignLogo = 'assets/images/creative_design_logo.png';
+  static const String creativeDesignLogo =
+      'assets/images/creative_design_logo.png';
 
   /// Figma layer "home_hero".
   static const String homeHero = 'assets/images/home_hero.png';

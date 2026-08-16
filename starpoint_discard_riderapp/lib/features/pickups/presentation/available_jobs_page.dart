@@ -73,7 +73,8 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
               : ListView.separated(
                   padding: const EdgeInsets.all(SpdSpacing.s20),
                   itemCount: list.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: SpdSpacing.s12),
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(height: SpdSpacing.s12),
                   itemBuilder: (context, index) => SpdFadeIn(
                     delay: SpdMotion.stagger(index),
                     child: _JobCard(
@@ -93,7 +94,9 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
   Future<void> _reportPosition() async {
     final position = await _currentPosition();
     if (position == null) return;
-    await ref.read(pickupRepositoryProvider).pushPosition(
+    await ref
+        .read(pickupRepositoryProvider)
+        .pushPosition(
           position: LatLng(position.latitude, position.longitude),
           heading: position.heading,
           speedMps: position.speed,
@@ -155,7 +158,11 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
 }
 
 class _JobCard extends StatelessWidget {
-  const _JobCard({required this.job, required this.onClaim, this.isClaiming = false});
+  const _JobCard({
+    required this.job,
+    required this.onClaim,
+    this.isClaiming = false,
+  });
 
   final NearbyJob job;
   final VoidCallback onClaim;
@@ -174,9 +181,7 @@ class _JobCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(job.wasteType, style: SpdText.titleSmall),
-              ),
+              Expanded(child: Text(job.wasteType, style: SpdText.titleSmall)),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: SpdSpacing.s8,
@@ -277,14 +282,16 @@ class _EmptyFeed extends StatelessWidget {
       return const _Message(
         icon: Symbols.assignment,
         title: 'Apply to ride',
-        body: 'Submit your vehicle and licence details before you can take jobs.',
+        body:
+            'Submit your vehicle and licence details before you can take jobs.',
       );
     }
     if (status != 'approved') {
       return _Message(
         icon: Symbols.hourglass_top,
         title: 'Not approved yet',
-        body: 'Jobs appear here once an administrator approves your account. '
+        body:
+            'Jobs appear here once an administrator approves your account. '
             'Current status: ${status ?? 'pending'}.',
       );
     }
@@ -293,7 +300,10 @@ class _EmptyFeed extends StatelessWidget {
         icon: Symbols.toggle_off,
         title: 'You are offline',
         body: 'Go online to start seeing pickups near you.',
-        action: FilledButton(onPressed: onGoOnline, child: const Text('Go online')),
+        action: FilledButton(
+          onPressed: onGoOnline,
+          child: const Text('Go online'),
+        ),
       );
     }
     return const _Message(
@@ -331,7 +341,10 @@ class _Message extends StatelessWidget {
         Text(
           body,
           textAlign: TextAlign.center,
-          style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary, height: 1.5),
+          style: SpdText.bodyMedium.copyWith(
+            color: SpdColors.textSecondary,
+            height: 1.5,
+          ),
         ),
         if (action != null) ...[
           const SizedBox(height: SpdSpacing.s24),
@@ -342,7 +355,9 @@ class _Message extends StatelessWidget {
   }
 }
 
-final nearbyJobsProvider = FutureProvider.autoDispose<List<NearbyJob>>((ref) async {
+final nearbyJobsProvider = FutureProvider.autoDispose<List<NearbyJob>>((
+  ref,
+) async {
   final result = await ref.watch(pickupRepositoryProvider).nearbyJobs();
   return switch (result) {
     Ok(:final value) => value,
@@ -358,7 +373,9 @@ final myJobsProvider = FutureProvider.autoDispose<List<Pickup>>((ref) async {
   };
 });
 
-final riderStatusProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((ref) async {
+final riderStatusProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((
+  ref,
+) async {
   final client = ref.watch(supabaseClientProvider);
   final id = client.auth.currentUser?.id;
   if (id == null) return null;

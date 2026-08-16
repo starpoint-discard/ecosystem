@@ -27,7 +27,11 @@ class SplashPage extends StatelessWidget {
                 const Spacer(),
                 SpdFadeIn(
                   offset: 0,
-                  child: Image.asset(SpdAssets.logo, width: 205, fit: BoxFit.contain),
+                  child: Image.asset(
+                    SpdAssets.logo,
+                    width: 205,
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 const SizedBox(height: SpdSpacing.s32),
                 const SizedBox(
@@ -41,10 +45,16 @@ class SplashPage extends StatelessWidget {
                 const Spacer(),
                 Text(
                   'Powered by',
-                  style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                  style: SpdText.labelSmall.copyWith(
+                    color: SpdColors.textTertiary,
+                  ),
                 ),
                 const SizedBox(height: SpdSpacing.s4),
-                Image.asset(SpdAssets.creativeDesignLogo, width: 56, height: 56),
+                Image.asset(
+                  SpdAssets.creativeDesignLogo,
+                  width: 56,
+                  height: 56,
+                ),
                 const SizedBox(height: SpdSpacing.s24),
               ],
             ),

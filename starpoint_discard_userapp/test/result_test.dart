@@ -25,7 +25,9 @@ void main() {
 
     test('map leaves a failure untouched and does not run the transform', () {
       var ran = false;
-      const result = Result<int>.failure(Failure(FailureKind.network, 'offline'));
+      const result = Result<int>.failure(
+        Failure(FailureKind.network, 'offline'),
+      );
       final mapped = result.map((v) {
         ran = true;
         return v * 2;
@@ -43,9 +45,9 @@ void main() {
 
     test('exhaustive switch covers both variants without a default', () {
       String describe(Result<int> r) => switch (r) {
-            Ok(:final value) => 'ok $value',
-            Err(:final failure) => 'err ${failure.kind.name}',
-          };
+        Ok(:final value) => 'ok $value',
+        Err(:final failure) => 'err ${failure.kind.name}',
+      };
       expect(describe(const Result.ok(7)), 'ok 7');
       expect(
         describe(const Result.failure(Failure(FailureKind.timeout, 'slow'))),

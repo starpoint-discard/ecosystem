@@ -44,10 +44,12 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
     final query = _search.text.trim().toLowerCase();
     if (query.isEmpty) return all;
     return all
-        .where((p) =>
-            p.reference.toLowerCase().contains(query) ||
-            p.addressSummary.toLowerCase().contains(query) ||
-            p.wasteTypeName.toLowerCase().contains(query))
+        .where(
+          (p) =>
+              p.reference.toLowerCase().contains(query) ||
+              p.addressSummary.toLowerCase().contains(query) ||
+              p.wasteTypeName.toLowerCase().contains(query),
+        )
         .toList();
   }
 
@@ -88,12 +90,16 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
               onRefresh: () async => ref.invalidate(myPickupsProvider),
               child: pickups.when(
                 loading: () => const Center(
-                  child: CircularProgressIndicator(color: SpdColors.textPrimary),
+                  child: CircularProgressIndicator(
+                    color: SpdColors.textPrimary,
+                  ),
                 ),
                 error: (error, _) => _Empty(
                   icon: Symbols.cloud_off,
                   title: 'Could not load your pickups',
-                  body: error is Failure ? error.message : 'Pull down to try again.',
+                  body: error is Failure
+                      ? error.message
+                      : 'Pull down to try again.',
                 ),
                 data: (all) {
                   final list = _filter(all);
@@ -101,7 +107,9 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
                     return _Empty(
                       icon: Symbols.inbox,
                       title: all.isEmpty
-                          ? (widget.historyMode ? 'No history yet' : 'No active pickups')
+                          ? (widget.historyMode
+                                ? 'No history yet'
+                                : 'No active pickups')
                           : 'Nothing matches that search',
                       body: all.isEmpty
                           ? 'Book a pickup and it will appear here.'
@@ -116,13 +124,15 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
                       SpdSpacing.s40,
                     ),
                     itemCount: list.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: SpdSpacing.s12),
+                    separatorBuilder: (_, __) =>
+                        const SizedBox(height: SpdSpacing.s12),
                     itemBuilder: (context, index) => SpdFadeIn(
                       delay: SpdMotion.stagger(index),
                       child: _PickupCard(
                         pickup: list[index],
-                        onTap: () =>
-                            context.push('${Routes.trackPickup}/${list[index].id}'),
+                        onTap: () => context.push(
+                          '${Routes.trackPickup}/${list[index].id}',
+                        ),
                       ),
                     ),
                   );
@@ -143,11 +153,11 @@ class _PickupCard extends StatelessWidget {
   final VoidCallback onTap;
 
   Color get _statusColor => switch (pickup.status) {
-        PickupStatus.completed => SpdColors.success,
-        PickupStatus.cancelled || PickupStatus.failed => SpdColors.danger,
-        PickupStatus.pending => SpdColors.warning,
-        _ => SpdColors.info,
-      };
+    PickupStatus.completed => SpdColors.success,
+    PickupStatus.cancelled || PickupStatus.failed => SpdColors.danger,
+    PickupStatus.pending => SpdColors.warning,
+    _ => SpdColors.info,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -175,11 +185,15 @@ class _PickupCard extends StatelessWidget {
                     const SizedBox(height: SpdSpacing.s4),
                     Text(
                       DateFormat('dd/MM/yyyy').format(pickup.scheduledFor),
-                      style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                      style: SpdText.bodySmall.copyWith(
+                        color: SpdColors.textSecondary,
+                      ),
                     ),
                     Text(
                       pickup.wasteTypeName,
-                      style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                      style: SpdText.bodySmall.copyWith(
+                        color: SpdColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -237,7 +251,10 @@ class _Empty extends StatelessWidget {
         Text(
           body,
           textAlign: TextAlign.center,
-          style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary, height: 1.5),
+          style: SpdText.bodyMedium.copyWith(
+            color: SpdColors.textSecondary,
+            height: 1.5,
+          ),
         ),
       ],
     );

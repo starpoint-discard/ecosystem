@@ -13,21 +13,22 @@ sealed class Result<T> {
 
   /// The value, or null when this is a failure.
   T? get valueOrNull => switch (this) {
-        Ok(:final value) => value,
-        Err() => null,
-      };
+    Ok(:final value) => value,
+    Err() => null,
+  };
 
   Failure? get failureOrNull => switch (this) {
-        Ok() => null,
-        Err(:final failure) => failure,
-      };
+    Ok() => null,
+    Err(:final failure) => failure,
+  };
 
   Result<R> map<R>(R Function(T value) transform) => switch (this) {
-        Ok(:final value) => Ok(transform(value)),
-        Err(:final failure) => Err(failure),
-      };
+    Ok(:final value) => Ok(transform(value)),
+    Err(:final failure) => Err(failure),
+  };
 
-  R fold<R>(R Function(T value) onOk, R Function(Failure failure) onError) => switch (this) {
+  R fold<R>(R Function(T value) onOk, R Function(Failure failure) onError) =>
+      switch (this) {
         Ok(:final value) => onOk(value),
         Err(:final failure) => onError(failure),
       };
@@ -84,23 +85,26 @@ class Failure implements Exception {
 
   /// Whether retrying the same call could plausibly succeed.
   bool get isRetryable => switch (kind) {
-        FailureKind.network || FailureKind.timeout || FailureKind.server => true,
-        FailureKind.rateLimited => true,
-        _ => false,
-      };
+    FailureKind.network || FailureKind.timeout || FailureKind.server => true,
+    FailureKind.rateLimited => true,
+    _ => false,
+  };
 
-  const Failure.network([this.message = 'No connection. Check your network and try again.'])
-      : kind = FailureKind.network,
-        code = null,
-        fieldErrors = const {},
-        cause = null;
+  const Failure.network([
+    this.message = 'No connection. Check your network and try again.',
+  ]) : kind = FailureKind.network,
+       code = null,
+       fieldErrors = const {},
+       cause = null;
 
-  const Failure.unknown([this.message = 'Something went wrong. Please try again.'])
-      : kind = FailureKind.unknown,
-        code = null,
-        fieldErrors = const {},
-        cause = null;
+  const Failure.unknown([
+    this.message = 'Something went wrong. Please try again.',
+  ]) : kind = FailureKind.unknown,
+       code = null,
+       fieldErrors = const {},
+       cause = null;
 
   @override
-  String toString() => 'Failure(${kind.name}${code == null ? '' : ', $code'}): $message';
+  String toString() =>
+      'Failure(${kind.name}${code == null ? '' : ', $code'}): $message';
 }

@@ -40,7 +40,9 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
     final email = _email.text.trim();
-    final ok = await ref.read(authControllerProvider.notifier).signUp(
+    final ok = await ref
+        .read(authControllerProvider.notifier)
+        .signUp(
           fullName: _fullName.text,
           email: email,
           password: _password.text,
@@ -71,9 +73,18 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 57),
-            Center(child: Image.asset(SpdAssets.logoWordmark, width: 141, height: 86)),
+            Center(
+              child: Image.asset(
+                SpdAssets.logoWordmark,
+                width: 141,
+                height: 86,
+              ),
+            ),
             const SizedBox(height: 21),
-            Text('Sign up', style: SpdText.headlineMedium.copyWith(fontSize: 36)),
+            Text(
+              'Sign up',
+              style: SpdText.headlineMedium.copyWith(fontSize: 36),
+            ),
             const SizedBox(height: 40),
             SpdTextField(
               label: 'Username',
@@ -120,7 +131,9 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               suffix: IconButton(
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(
-                  _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                  _obscure
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
                   color: SpdColors.textTertiary,
                 ),
                 tooltip: _obscure ? 'Show password' : 'Hide password',
@@ -145,7 +158,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               isLoading: state.isSubmitting,
               // The design renders this greyed until the form is complete, so
               // the toggles genuinely gate the action rather than only warning.
-              onPressed: state.isSubmitting || !_acceptedTerms || !_acceptedPrivacy
+              onPressed:
+                  state.isSubmitting || !_acceptedTerms || !_acceptedPrivacy
                   ? null
                   : _submit,
             ),

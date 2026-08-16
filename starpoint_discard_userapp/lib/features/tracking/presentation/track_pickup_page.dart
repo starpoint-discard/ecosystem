@@ -106,7 +106,10 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
           ),
           children: [
             Center(
-              child: Text('Pickup Status', style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+              child: Text(
+                'Pickup Status',
+                style: SpdText.headlineSmall.copyWith(fontSize: 20),
+              ),
             ),
             const SizedBox(height: SpdSpacing.s24),
             _StatusStepper(status: data.status),
@@ -182,12 +185,17 @@ class _StatusStepper extends StatelessWidget {
 
   static const _stages = <(String, List<PickupStatus>)>[
     ('Request Complete', [PickupStatus.pending]),
-    ('Awaiting pickup', [PickupStatus.claimed, PickupStatus.enRoute, PickupStatus.arrived]),
+    (
+      'Awaiting pickup',
+      [PickupStatus.claimed, PickupStatus.enRoute, PickupStatus.arrived],
+    ),
     ('Collected', [PickupStatus.collecting, PickupStatus.completed]),
   ];
 
   int get _reachedIndex {
-    if (status == PickupStatus.cancelled || status == PickupStatus.failed) return -1;
+    if (status == PickupStatus.cancelled || status == PickupStatus.failed) {
+      return -1;
+    }
     for (var i = _stages.length - 1; i >= 0; i--) {
       if (_stages[i].$2.contains(status)) return i;
     }
@@ -242,10 +250,14 @@ class _StatusStepper extends StatelessWidget {
                   _stages[i].$1,
                   textAlign: i == 0
                       ? TextAlign.start
-                      : (i == _stages.length - 1 ? TextAlign.end : TextAlign.center),
+                      : (i == _stages.length - 1
+                            ? TextAlign.end
+                            : TextAlign.center),
                   style: SpdText.labelSmall.copyWith(
                     fontSize: 10,
-                    color: i <= _reachedIndex ? SpdColors.textPrimary : SpdColors.textTertiary,
+                    color: i <= _reachedIndex
+                        ? SpdColors.textPrimary
+                        : SpdColors.textTertiary,
                   ),
                 ),
               ),
@@ -262,21 +274,21 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedContainer(
-        duration: SpdMotion.resolve(context, SpdMotion.normal),
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: reached ? SpdColors.textPrimary : Colors.transparent,
-          border: Border.all(
-            color: reached ? SpdColors.textPrimary : SpdColors.textTertiary,
-            width: 2,
-          ),
-        ),
-        child: reached
-            ? const Icon(Symbols.check, size: 20, color: SpdColors.background)
-            : null,
-      );
+    duration: SpdMotion.resolve(context, SpdMotion.normal),
+    width: 32,
+    height: 32,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: reached ? SpdColors.textPrimary : Colors.transparent,
+      border: Border.all(
+        color: reached ? SpdColors.textPrimary : SpdColors.textTertiary,
+        width: 2,
+      ),
+    ),
+    child: reached
+        ? const Icon(Symbols.check, size: 20, color: SpdColors.background)
+        : null,
+  );
 }
 
 class _LiveMap extends StatelessWidget {
@@ -311,9 +323,12 @@ class _LiveMap extends StatelessWidget {
                 // rider glide rather than jump every few seconds.
                 final rider = (from != null && to != null)
                     ? LatLng(
-                        from!.latitude + (to!.latitude - from!.latitude) * markerAnimation.value,
+                        from!.latitude +
+                            (to!.latitude - from!.latitude) *
+                                markerAnimation.value,
                         from!.longitude +
-                            (to!.longitude - from!.longitude) * markerAnimation.value,
+                            (to!.longitude - from!.longitude) *
+                                markerAnimation.value,
                       )
                     : to;
 
@@ -376,7 +391,9 @@ class _EtaBar extends StatelessWidget {
                 if (tracking.currentInstruction != null)
                   Text(
                     tracking.currentInstruction!,
-                    style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+                    style: SpdText.labelMedium.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
               ],
@@ -386,12 +403,19 @@ class _EtaBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                formatDuration(Duration(seconds: tracking.durationRemainingSeconds)),
-                style: SpdText.headlineSmall.copyWith(fontSize: 20, color: SpdColors.success),
+                formatDuration(
+                  Duration(seconds: tracking.durationRemainingSeconds),
+                ),
+                style: SpdText.headlineSmall.copyWith(
+                  fontSize: 20,
+                  color: SpdColors.success,
+                ),
               ),
               Text(
                 formatDistance(tracking.distanceRemainingMetres),
-                style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+                style: SpdText.labelSmall.copyWith(
+                  color: SpdColors.textTertiary,
+                ),
               ),
             ],
           ),
@@ -424,13 +448,18 @@ class _DetailCard extends StatelessWidget {
           const _Rule(),
           _Row(
             label: 'Scheduled Pickup Time and Date',
-            value: DateFormat('h:mma - dd/MM/yyyy').format(pickup.scheduledFor).toLowerCase(),
+            value: DateFormat(
+              'h:mma - dd/MM/yyyy',
+            ).format(pickup.scheduledFor).toLowerCase(),
           ),
           const _Rule(),
           _Row(label: 'Bin Size:', value: pickup.binSizeName),
           const _Rule(),
           const SizedBox(height: SpdSpacing.s8),
-          Text('Total Charge:', style: SpdText.headlineLarge.copyWith(fontSize: 24)),
+          Text(
+            'Total Charge:',
+            style: SpdText.headlineLarge.copyWith(fontSize: 24),
+          ),
           const SizedBox(height: SpdSpacing.s4),
           Text(
             'GHc${pickup.totalPrice.toStringAsFixed(2)}',
@@ -475,9 +504,12 @@ class _Rule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s8),
-        child: Container(height: 1, color: SpdColors.textPrimary.withValues(alpha: 0.2)),
-      );
+    padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s8),
+    child: Container(
+      height: 1,
+      color: SpdColors.textPrimary.withValues(alpha: 0.2),
+    ),
+  );
 }
 
 /// The Edit and Delete pair from the design, 129x38 at radius 11.
@@ -498,10 +530,15 @@ class _Actions extends ConsumerWidget {
               // Editing is only allowed while pending, which is what the
               // database enforces too.
               onPressed: pickup.status.isEditable
-                  ? () => showSpdError(context, 'Editing opens in the next build.')
+                  ? () => showSpdError(
+                      context,
+                      'Editing opens in the next build.',
+                    )
                   : null,
               style: FilledButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r11)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(SpdRadius.r11),
+                ),
               ),
               child: const Text('Edit'),
             ),
@@ -516,7 +553,9 @@ class _Actions extends ConsumerWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: SpdColors.textPrimary,
                 foregroundColor: SpdColors.neutral850,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SpdRadius.r11)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(SpdRadius.r11),
+                ),
               ),
               child: const Text('Delete'),
             ),

@@ -73,7 +73,9 @@ class HomePage extends ConsumerWidget {
               SpdFadeIn(
                 child: Container(
                   height: 98,
-                  padding: const EdgeInsets.symmetric(horizontal: SpdSpacing.s24),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SpdSpacing.s24,
+                  ),
                   decoration: BoxDecoration(
                     color: SpdColors.neutral850,
                     borderRadius: BorderRadius.circular(SpdRadius.r15),
@@ -85,13 +87,20 @@ class HomePage extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Hello,', style: SpdText.headlineLarge.copyWith(fontSize: 20)),
+                            Text(
+                              'Hello,',
+                              style: SpdText.headlineLarge.copyWith(
+                                fontSize: 20,
+                              ),
+                            ),
                             const SizedBox(height: SpdSpacing.s4),
                             Text(
                               profile.isLoading && user == null
                                   ? ' '
                                   : (user?.displayName ?? 'rider'),
-                              style: SpdText.headlineLarge.copyWith(fontSize: 24),
+                              style: SpdText.headlineLarge.copyWith(
+                                fontSize: 24,
+                              ),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
@@ -119,14 +128,18 @@ class HomePage extends ConsumerWidget {
                 loading: () => const Center(
                   child: Padding(
                     padding: EdgeInsets.all(SpdSpacing.s24),
-                    child: CircularProgressIndicator(color: SpdColors.textPrimary),
+                    child: CircularProgressIndicator(
+                      color: SpdColors.textPrimary,
+                    ),
                   ),
                 ),
                 error: (error, _) => _StatusCard(
                   icon: Symbols.error,
                   accent: SpdColors.danger,
                   title: 'Could not load your rider status',
-                  body: error is Failure ? error.message : 'Pull down to try again.',
+                  body: error is Failure
+                      ? error.message
+                      : 'Pull down to try again.',
                 ),
                 data: (row) => _VerificationState(row: row),
               ),
@@ -145,8 +158,9 @@ class HomePage extends ConsumerWidget {
 }
 
 /// The rider's own verification row, or null when they have not applied yet.
-final riderProfileProvider =
-    FutureProvider.autoDispose<Map<String, dynamic>?>((ref) async {
+final riderProfileProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((
+  ref,
+) async {
   // Depending on the profile means this refetches after a sign in rather than
   // holding a previous rider's row.
   final user = await ref.watch(currentProfileProvider.future);
@@ -155,7 +169,9 @@ final riderProfileProvider =
   final client = ref.watch(supabaseClientProvider);
   return client
       .from('rider_profiles')
-      .select('id, status, vehicle_type, is_online, rating_average, completed_pickups, rejection_reason')
+      .select(
+        'id, status, vehicle_type, is_online, rating_average, completed_pickups, rejection_reason',
+      )
       .eq('id', user.id)
       .maybeSingle();
 });
@@ -172,43 +188,47 @@ class _VerificationState extends StatelessWidget {
         icon: Symbols.assignment,
         accent: SpdColors.info,
         title: 'Apply to ride',
-        body: 'Submit your vehicle and licence details to start accepting jobs.',
+        body:
+            'Submit your vehicle and licence details to start accepting jobs.',
       );
     }
 
     return switch (row!['status'] as String?) {
       'approved' => _StatusCard(
-          icon: Symbols.verified,
-          accent: SpdColors.success,
-          title: 'You are approved',
-          body: 'Completed jobs: ${row!['completed_pickups'] ?? 0}. '
-              'Go online to start seeing pickups near you.',
-        ),
+        icon: Symbols.verified,
+        accent: SpdColors.success,
+        title: 'You are approved',
+        body:
+            'Completed jobs: ${row!['completed_pickups'] ?? 0}. '
+            'Go online to start seeing pickups near you.',
+      ),
       'in_review' => const _StatusCard(
-          icon: Symbols.hourglass_top,
-          accent: SpdColors.warning,
-          title: 'Under review',
-          body: 'We are checking your documents. This usually takes a day.',
-        ),
+        icon: Symbols.hourglass_top,
+        accent: SpdColors.warning,
+        title: 'Under review',
+        body: 'We are checking your documents. This usually takes a day.',
+      ),
       'rejected' => _StatusCard(
-          icon: Symbols.cancel,
-          accent: SpdColors.danger,
-          title: 'Application not approved',
-          body: (row!['rejection_reason'] as String?) ??
-              'Contact support to find out what is needed.',
-        ),
+        icon: Symbols.cancel,
+        accent: SpdColors.danger,
+        title: 'Application not approved',
+        body:
+            (row!['rejection_reason'] as String?) ??
+            'Contact support to find out what is needed.',
+      ),
       'suspended' => const _StatusCard(
-          icon: Symbols.block,
-          accent: SpdColors.danger,
-          title: 'Account suspended',
-          body: 'Contact support to restore your account.',
-        ),
+        icon: Symbols.block,
+        accent: SpdColors.danger,
+        title: 'Account suspended',
+        body: 'Contact support to restore your account.',
+      ),
       _ => const _StatusCard(
-          icon: Symbols.pending,
-          accent: SpdColors.warning,
-          title: 'Awaiting review',
-          body: 'Your application is with our team. We will let you know shortly.',
-        ),
+        icon: Symbols.pending,
+        accent: SpdColors.warning,
+        title: 'Awaiting review',
+        body:
+            'Your application is with our team. We will let you know shortly.',
+      ),
     };
   }
 }

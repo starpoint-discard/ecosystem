@@ -58,13 +58,19 @@ class SpdFadeIn extends StatelessWidget {
       curve: Interval(
         // Expressing the delay as a curve interval avoids a Timer per item,
         // which matters on long lists.
-        (delay.inMilliseconds / (duration + delay).inMilliseconds).clamp(0.0, 0.95),
+        (delay.inMilliseconds / (duration + delay).inMilliseconds).clamp(
+          0.0,
+          0.95,
+        ),
         1,
         curve: SpdMotion.enter,
       ),
       builder: (context, t, child) => Opacity(
         opacity: t,
-        child: Transform.translate(offset: Offset(0, (1 - t) * offset), child: child),
+        child: Transform.translate(
+          offset: Offset(0, (1 - t) * offset),
+          child: child,
+        ),
       ),
       child: child,
     );

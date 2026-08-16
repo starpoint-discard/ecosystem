@@ -11,33 +11,32 @@ import 'app/app.dart';
 Future<void> main() async {
   // runZonedGuarded must own the binding it reports for, so initialisation and
   // runApp both happen inside the zone. Otherwise async errors escape unlogged.
-  runZonedGuarded(
-    () async {
-      WidgetsFlutterBinding.ensureInitialized();
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
 
-      FlutterError.onError = (details) {
-        FlutterError.presentError(details);
-        _report(details.exception, details.stack);
-      };
-      PlatformDispatcher.instance.onError = (error, stack) {
-        _report(error, stack);
-        return true;
-      };
+    FlutterError.onError = (details) {
+      FlutterError.presentError(details);
+      _report(details.exception, details.stack);
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      _report(error, stack);
+      return true;
+    };
 
-      await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-      SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         systemNavigationBarColor: SpdColors.background,
         systemNavigationBarIconBrightness: Brightness.light,
-      ));
+      ),
+    );
 
-      await initSupabase();
+    await initSupabase();
 
-      runApp(const ProviderScope(child: StarpointUserApp()));
-    },
-    (error, stack) => _report(error, stack),
-  );
+    runApp(const ProviderScope(child: StarpointUserApp()));
+  }, (error, stack) => _report(error, stack));
 }
 
 /// Single funnel for uncaught errors.

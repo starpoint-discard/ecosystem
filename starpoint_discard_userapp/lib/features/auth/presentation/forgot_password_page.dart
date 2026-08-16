@@ -59,7 +59,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
 
   Future<void> _resetPassword() async {
     FocusScope.of(context).unfocus();
-    final ok = await ref.read(authControllerProvider.notifier).completePasswordReset(
+    final ok = await ref
+        .read(authControllerProvider.notifier)
+        .completePasswordReset(
           email: _email.text,
           code: _code.text,
           newPassword: _password.text,
@@ -77,7 +79,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(authControllerProvider);
-    final canReset = _code.text.length == AuthRepository.codeLength &&
+    final canReset =
+        _code.text.length == AuthRepository.codeLength &&
         _password.text.isNotEmpty;
 
     return SpdAuthScaffold(
@@ -89,15 +92,27 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 57),
-            Center(child: Image.asset(SpdAssets.logoWordmark, width: 141, height: 86)),
+            Center(
+              child: Image.asset(
+                SpdAssets.logoWordmark,
+                width: 141,
+                height: 86,
+              ),
+            ),
             const SizedBox(height: 21),
-            Text('Reset password', style: SpdText.headlineMedium.copyWith(fontSize: 30)),
+            Text(
+              'Reset password',
+              style: SpdText.headlineMedium.copyWith(fontSize: 30),
+            ),
             const SizedBox(height: SpdSpacing.s12),
             Text(
               _codeSent
                   ? 'Enter the code we emailed you and choose a new password.'
                   : 'Tell us the email on your account and we will send a code.',
-              style: SpdText.bodySmall.copyWith(fontSize: 14, color: SpdColors.textSecondary),
+              style: SpdText.bodySmall.copyWith(
+                fontSize: 14,
+                color: SpdColors.textSecondary,
+              ),
             ),
             const SizedBox(height: SpdSpacing.s24),
             SpdTextField(
@@ -131,7 +146,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 suffix: IconButton(
                   onPressed: () => setState(() => _obscure = !_obscure),
                   icon: Icon(
-                    _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                    _obscure
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
                     color: SpdColors.textTertiary,
                   ),
                   tooltip: _obscure ? 'Show password' : 'Hide password',
@@ -155,7 +172,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                       : () => setState(() => _codeSent = false),
                   child: Text(
                     'Use a different email',
-                    style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+                    style: SpdText.bodySmall.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
                   ),
                 ),
               ),

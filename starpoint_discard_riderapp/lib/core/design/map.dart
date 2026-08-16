@@ -49,7 +49,9 @@ class SpdMap extends StatelessWidget {
         backgroundColor: SpdColors.neutral850,
         interactionOptions: InteractionOptions(
           flags: interactive
-              ? InteractiveFlag.pinchZoom | InteractiveFlag.drag | InteractiveFlag.doubleTapZoom
+              ? InteractiveFlag.pinchZoom |
+                    InteractiveFlag.drag |
+                    InteractiveFlag.doubleTapZoom
               : InteractiveFlag.none,
         ),
         onTap: onTap == null ? null : (tapPosition, point) => onTap!(point),
@@ -74,10 +76,7 @@ class SpdMap extends StatelessWidget {
         if (polylines.isNotEmpty) PolylineLayer(polylines: polylines),
         if (markers.isNotEmpty) MarkerLayer(markers: markers),
         if (showAttribution)
-          const Align(
-            alignment: Alignment.bottomRight,
-            child: _Attribution(),
-          ),
+          const Align(alignment: Alignment.bottomRight, child: _Attribution()),
       ],
     );
   }
@@ -100,7 +99,10 @@ class _Attribution extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           child: Text(
             'OpenStreetMap',
-            style: SpdText.labelSmall.copyWith(fontSize: 9, color: SpdColors.textSecondary),
+            style: SpdText.labelSmall.copyWith(
+              fontSize: 9,
+              color: SpdColors.textSecondary,
+            ),
           ),
         ),
       ),
@@ -110,46 +112,47 @@ class _Attribution extends StatelessWidget {
 
 /// Pin marking the pickup location, matching the map pin in the Figma frame.
 Marker spdPinMarker(LatLng position, {Color? color}) => Marker(
-      point: position,
-      width: 44,
-      height: 52,
-      alignment: Alignment.topCenter,
-      child: Icon(
-        Symbols.location_on,
-        fill: 1,
-        size: 44,
-        color: color ?? SpdColors.danger,
-      ),
-    );
+  point: position,
+  width: 44,
+  height: 52,
+  alignment: Alignment.topCenter,
+  child: Icon(
+    Symbols.location_on,
+    fill: 1,
+    size: 44,
+    color: color ?? SpdColors.danger,
+  ),
+);
 
 /// Rider marker, rotated to face travel direction.
 ///
 /// Kept separate from the pin because it moves: the tracking screen animates
 /// between position updates rather than teleporting the marker.
 Marker spdRiderMarker(LatLng position, {double heading = 0}) => Marker(
-      point: position,
-      width: 44,
-      height: 44,
-      child: Transform.rotate(
-        angle: heading * 3.1415926535 / 180,
-        child: Container(
-          decoration: const BoxDecoration(
-            color: SpdColors.textPrimary,
-            shape: BoxShape.circle,
-          ),
-          padding: const EdgeInsets.all(6),
-          child: const Icon(Symbols.navigation, fill: 1, size: 24, color: SpdColors.background),
-        ),
+  point: position,
+  width: 44,
+  height: 44,
+  child: Transform.rotate(
+    angle: heading * 3.1415926535 / 180,
+    child: Container(
+      decoration: const BoxDecoration(
+        color: SpdColors.textPrimary,
+        shape: BoxShape.circle,
       ),
-    );
+      padding: const EdgeInsets.all(6),
+      child: const Icon(
+        Symbols.navigation,
+        fill: 1,
+        size: 24,
+        color: SpdColors.background,
+      ),
+    ),
+  ),
+);
 
 /// Zoom and recentre controls, drawn as the 43x108 pill in the Figma map frame.
 class SpdMapControls extends StatelessWidget {
-  const SpdMapControls({
-    super.key,
-    required this.controller,
-    this.onRecentre,
-  });
+  const SpdMapControls({super.key, required this.controller, this.onRecentre});
 
   final MapController controller;
   final VoidCallback? onRecentre;
@@ -186,7 +189,11 @@ class SpdMapControls extends StatelessWidget {
                 onPressed: () => _zoomBy(1),
                 flat: true,
               ),
-              Container(height: 1, width: 24, color: SpdColors.textPrimary.withValues(alpha: 0.3)),
+              Container(
+                height: 1,
+                width: 24,
+                color: SpdColors.textPrimary.withValues(alpha: 0.3),
+              ),
               _ControlButton(
                 icon: Symbols.remove,
                 tooltip: 'Zoom out',

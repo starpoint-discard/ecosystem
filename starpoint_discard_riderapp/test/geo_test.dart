@@ -35,15 +35,24 @@ void main() {
 
   group('bearingDegrees', () {
     test('due north is 0', () {
-      expect(bearingDegrees(const LatLng(0, 0), const LatLng(1, 0)), closeTo(0, 0.5));
+      expect(
+        bearingDegrees(const LatLng(0, 0), const LatLng(1, 0)),
+        closeTo(0, 0.5),
+      );
     });
 
     test('due east is 90', () {
-      expect(bearingDegrees(const LatLng(0, 0), const LatLng(0, 1)), closeTo(90, 0.5));
+      expect(
+        bearingDegrees(const LatLng(0, 0), const LatLng(0, 1)),
+        closeTo(90, 0.5),
+      );
     });
 
     test('due south is 180', () {
-      expect(bearingDegrees(const LatLng(1, 0), const LatLng(0, 0)), closeTo(180, 0.5));
+      expect(
+        bearingDegrees(const LatLng(1, 0), const LatLng(0, 0)),
+        closeTo(180, 0.5),
+      );
     });
 
     test('always falls within 0 to 360', () {
@@ -62,11 +71,20 @@ void main() {
     test('normalises case, spaces and en dashes before validating', () {
       expect(DigitalAddress.isValid('ga-183-9425'), isTrue);
       expect(DigitalAddress.isValid(' GA - 183 - 9425 '), isTrue);
-      expect(DigitalAddress.normalise('ga 183 9425'.replaceAll(' ', '-')), 'GA-183-9425');
+      expect(
+        DigitalAddress.normalise('ga 183 9425'.replaceAll(' ', '-')),
+        'GA-183-9425',
+      );
     });
 
     test('rejects malformed codes', () {
-      for (final code in ['GA-18-9425', 'G-183-9425', 'GA-183-942', '1834-9425', '']) {
+      for (final code in [
+        'GA-18-9425',
+        'G-183-9425',
+        'GA-183-942',
+        '1834-9425',
+        '',
+      ]) {
         expect(DigitalAddress.isValid(code), isFalse, reason: '"$code"');
       }
     });

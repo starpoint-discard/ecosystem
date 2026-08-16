@@ -85,29 +85,41 @@ Failure mapSupabaseError(Object error, [StackTrace? stack]) {
   }
 
   if (error is StorageException) {
-    return Failure(FailureKind.server, 'Upload failed. Please try again.',
-        code: error.statusCode, cause: error);
+    return Failure(
+      FailureKind.server,
+      'Upload failed. Please try again.',
+      code: error.statusCode,
+      cause: error,
+    );
   }
 
   if (error is SocketException || error is HttpException) {
     return const Failure.network();
   }
   if (error is TimeoutException) {
-    return const Failure(FailureKind.timeout, 'That took too long. Please try again.');
+    return const Failure(
+      FailureKind.timeout,
+      'That took too long. Please try again.',
+    );
   }
 
-  return Failure(FailureKind.unknown, 'Something went wrong. Please try again.', cause: error);
+  return Failure(
+    FailureKind.unknown,
+    'Something went wrong. Please try again.',
+    cause: error,
+  );
 }
 
 String _authMessage(AuthApiException error) => switch (error.code) {
-      'invalid_credentials' => 'Those details do not match an account.',
-      'email_not_confirmed' => 'Confirm your email address to continue.',
-      'user_already_exists' => 'An account with those details already exists.',
-      'weak_password' => 'Choose a stronger password.',
-      'over_request_rate_limit' => 'Too many attempts. Wait a moment and try again.',
-      'otp_expired' => 'That code has expired. Request a new one.',
-      _ => error.message,
-    };
+  'invalid_credentials' => 'Those details do not match an account.',
+  'email_not_confirmed' => 'Confirm your email address to continue.',
+  'user_already_exists' => 'An account with those details already exists.',
+  'weak_password' => 'Choose a stronger password.',
+  'over_request_rate_limit' =>
+    'Too many attempts. Wait a moment and try again.',
+  'otp_expired' => 'That code has expired. Request a new one.',
+  _ => error.message,
+};
 
 /// Runs a Supabase call and converts any throw into a [Failure].
 ///

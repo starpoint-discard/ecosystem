@@ -13,10 +13,10 @@ enum MomoProvider {
   final String label;
 
   static MomoProvider fromName(String? value) => switch (value) {
-        'telecel' => MomoProvider.telecel,
-        'airteltigo' => MomoProvider.airteltigo,
-        _ => MomoProvider.mtn,
-      };
+    'telecel' => MomoProvider.telecel,
+    'airteltigo' => MomoProvider.airteltigo,
+    _ => MomoProvider.mtn,
+  };
 
   /// Ghanaian mobile prefixes, used to preselect the likely network so the
   /// customer does not have to know which one their number belongs to.
@@ -46,7 +46,8 @@ class MobileMoneyWallet {
   final String accountName;
   final bool isDefault;
 
-  factory MobileMoneyWallet.fromRow(Map<String, dynamic> row) => MobileMoneyWallet(
+  factory MobileMoneyWallet.fromRow(Map<String, dynamic> row) =>
+      MobileMoneyWallet(
         id: row['id'] as String,
         provider: MomoProvider.fromName(row['provider'] as String?),
         phone: row['phone'] as String,
@@ -64,34 +65,34 @@ enum PaymentStatus {
   cancelled;
 
   static PaymentStatus fromName(String? value) => switch (value) {
-        'processing' => PaymentStatus.processing,
-        'paid' => PaymentStatus.paid,
-        'failed' => PaymentStatus.failed,
-        'refunded' => PaymentStatus.refunded,
-        'cancelled' => PaymentStatus.cancelled,
-        _ => PaymentStatus.pending,
-      };
+    'processing' => PaymentStatus.processing,
+    'paid' => PaymentStatus.paid,
+    'failed' => PaymentStatus.failed,
+    'refunded' => PaymentStatus.refunded,
+    'cancelled' => PaymentStatus.cancelled,
+    _ => PaymentStatus.pending,
+  };
 
   String get label => switch (this) {
-        PaymentStatus.pending => 'Awaiting payment',
-        PaymentStatus.processing => 'Waiting for approval',
-        PaymentStatus.paid => 'Paid',
-        PaymentStatus.failed => 'Failed',
-        PaymentStatus.refunded => 'Refunded',
-        PaymentStatus.cancelled => 'Cancelled',
-      };
+    PaymentStatus.pending => 'Awaiting payment',
+    PaymentStatus.processing => 'Waiting for approval',
+    PaymentStatus.paid => 'Paid',
+    PaymentStatus.failed => 'Failed',
+    PaymentStatus.refunded => 'Refunded',
+    PaymentStatus.cancelled => 'Cancelled',
+  };
 
   /// While processing, the customer is expected to approve on their handset,
   /// so the screen waits rather than offering another action.
   bool get isSettled => switch (this) {
-        PaymentStatus.paid || PaymentStatus.refunded => true,
-        _ => false,
-      };
+    PaymentStatus.paid || PaymentStatus.refunded => true,
+    _ => false,
+  };
 
   bool get isRetryable => switch (this) {
-        PaymentStatus.failed || PaymentStatus.cancelled => true,
-        _ => false,
-      };
+    PaymentStatus.failed || PaymentStatus.cancelled => true,
+    _ => false,
+  };
 }
 
 class Payment {
@@ -124,24 +125,24 @@ class Payment {
   String get amountLabel => 'GHS ${amount.toStringAsFixed(2)}';
 
   factory Payment.fromRow(Map<String, dynamic> row) => Payment(
-        id: row['id'] as String,
-        reference: (row['reference'] as String?) ?? '',
-        status: PaymentStatus.fromName(row['status'] as String?),
-        amount: (row['amount'] as num?)?.toDouble() ?? 0,
-        currency: (row['currency'] as String?) ?? 'GHS',
-        method: row['method'] as String?,
-        pickupId: row['pickup_id'] as String?,
-        subscriptionId: row['subscription_id'] as String?,
-        failureReason: row['failure_reason'] as String?,
-        paidAt: switch (row['paid_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-        createdAt: switch (row['created_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-      );
+    id: row['id'] as String,
+    reference: (row['reference'] as String?) ?? '',
+    status: PaymentStatus.fromName(row['status'] as String?),
+    amount: (row['amount'] as num?)?.toDouble() ?? 0,
+    currency: (row['currency'] as String?) ?? 'GHS',
+    method: row['method'] as String?,
+    pickupId: row['pickup_id'] as String?,
+    subscriptionId: row['subscription_id'] as String?,
+    failureReason: row['failure_reason'] as String?,
+    paidAt: switch (row['paid_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+    createdAt: switch (row['created_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+  );
 }
 
 class SubscriptionPlan {
@@ -170,10 +171,12 @@ class SubscriptionPlan {
 
   bool get isUnlimited => pickupsIncluded == 0;
 
-  String get allowanceLabel =>
-      isUnlimited ? 'Unlimited pickups' : '$pickupsIncluded pickups a $billingInterval';
+  String get allowanceLabel => isUnlimited
+      ? 'Unlimited pickups'
+      : '$pickupsIncluded pickups a $billingInterval';
 
-  factory SubscriptionPlan.fromRow(Map<String, dynamic> row) => SubscriptionPlan(
+  factory SubscriptionPlan.fromRow(Map<String, dynamic> row) =>
+      SubscriptionPlan(
         id: row['id'] as String,
         slug: row['slug'] as String,
         name: row['name'] as String,
@@ -195,18 +198,18 @@ enum SubscriptionStatus {
   expired;
 
   static SubscriptionStatus fromName(String? value) => switch (value) {
-        'past_due' => SubscriptionStatus.pastDue,
-        'cancelled' => SubscriptionStatus.cancelled,
-        'expired' => SubscriptionStatus.expired,
-        _ => SubscriptionStatus.active,
-      };
+    'past_due' => SubscriptionStatus.pastDue,
+    'cancelled' => SubscriptionStatus.cancelled,
+    'expired' => SubscriptionStatus.expired,
+    _ => SubscriptionStatus.active,
+  };
 
   String get label => switch (this) {
-        SubscriptionStatus.active => 'Active',
-        SubscriptionStatus.pastDue => 'Awaiting payment',
-        SubscriptionStatus.cancelled => 'Cancelled',
-        SubscriptionStatus.expired => 'Expired',
-      };
+    SubscriptionStatus.active => 'Active',
+    SubscriptionStatus.pastDue => 'Awaiting payment',
+    SubscriptionStatus.cancelled => 'Cancelled',
+    SubscriptionStatus.expired => 'Expired',
+  };
 }
 
 class Subscription {
@@ -233,8 +236,9 @@ class Subscription {
   final bool autoRenew;
 
   bool get isUnlimited => pickupsIncluded == 0;
-  int get pickupsRemaining =>
-      isUnlimited ? -1 : (pickupsIncluded - pickupsUsed).clamp(0, pickupsIncluded);
+  int get pickupsRemaining => isUnlimited
+      ? -1
+      : (pickupsIncluded - pickupsUsed).clamp(0, pickupsIncluded);
 
   /// Only an active subscription inside its period actually covers a booking,
   /// which is the same condition `create_pickup` applies.
@@ -252,7 +256,9 @@ class Subscription {
       price: (row['price'] as num?)?.toDouble() ?? 0,
       pickupsIncluded: (row['pickups_included'] as num?)?.toInt() ?? 0,
       pickupsUsed: (row['pickups_used'] as num?)?.toInt() ?? 0,
-      currentPeriodEnd: DateTime.parse(row['current_period_end'] as String).toLocal(),
+      currentPeriodEnd: DateTime.parse(
+        row['current_period_end'] as String,
+      ).toLocal(),
       planName: (plan?['name'] as String?) ?? '',
       autoRenew: (row['auto_renew'] as bool?) ?? true,
     );
@@ -289,31 +295,31 @@ class EventPlan {
   final DateTime? createdAt;
 
   String get statusLabel => switch (status) {
-        'quoted' => 'Quoted',
-        'confirmed' => 'Confirmed',
-        'completed' => 'Completed',
-        'cancelled' => 'Cancelled',
-        _ => 'Awaiting quote',
-      };
+    'quoted' => 'Quoted',
+    'confirmed' => 'Confirmed',
+    'completed' => 'Completed',
+    'cancelled' => 'Cancelled',
+    _ => 'Awaiting quote',
+  };
 
   factory EventPlan.fromRow(Map<String, dynamic> row) => EventPlan(
-        id: row['id'] as String,
-        reference: (row['reference'] as String?) ?? '',
-        eventType: (row['event_type'] as String?) ?? '',
-        locationText: (row['location_text'] as String?) ?? '',
-        startsAt: DateTime.parse(row['starts_at'] as String).toLocal(),
-        contactName: (row['contact_name'] as String?) ?? '',
-        contactPhone: (row['contact_phone'] as String?) ?? '',
-        status: (row['status'] as String?) ?? 'requested',
-        description: (row['description'] as String?) ?? '',
-        endsAt: switch (row['ends_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-        quotedPrice: (row['quoted_price'] as num?)?.toDouble(),
-        createdAt: switch (row['created_at']) {
-          final String value => DateTime.tryParse(value)?.toLocal(),
-          _ => null,
-        },
-      );
+    id: row['id'] as String,
+    reference: (row['reference'] as String?) ?? '',
+    eventType: (row['event_type'] as String?) ?? '',
+    locationText: (row['location_text'] as String?) ?? '',
+    startsAt: DateTime.parse(row['starts_at'] as String).toLocal(),
+    contactName: (row['contact_name'] as String?) ?? '',
+    contactPhone: (row['contact_phone'] as String?) ?? '',
+    status: (row['status'] as String?) ?? 'requested',
+    description: (row['description'] as String?) ?? '',
+    endsAt: switch (row['ends_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+    quotedPrice: (row['quoted_price'] as num?)?.toDouble(),
+    createdAt: switch (row['created_at']) {
+      final String value => DateTime.tryParse(value)?.toLocal(),
+      _ => null,
+    },
+  );
 }

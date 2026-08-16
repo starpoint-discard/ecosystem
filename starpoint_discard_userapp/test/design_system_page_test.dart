@@ -14,13 +14,19 @@ void main() {
   // reason that has nothing to do with the design system. A tall viewport
   // builds the whole page in one pass.
   setUp(() {
-    final view = TestWidgetsFlutterBinding.ensureInitialized().platformDispatcher.views.first;
+    final view = TestWidgetsFlutterBinding.ensureInitialized()
+        .platformDispatcher
+        .views
+        .first;
     view.physicalSize = const Size(400, 3200);
     view.devicePixelRatio = 1.0;
   });
 
   tearDown(() {
-    final view = TestWidgetsFlutterBinding.ensureInitialized().platformDispatcher.views.first;
+    final view = TestWidgetsFlutterBinding.ensureInitialized()
+        .platformDispatcher
+        .views
+        .first;
     view.resetPhysicalSize();
     view.resetDevicePixelRatio();
   });
@@ -50,7 +56,9 @@ void main() {
     }
   });
 
-  testWidgets('shows all four waste streams with their Figma accents', (tester) async {
+  testWidgets('shows all four waste streams with their Figma accents', (
+    tester,
+  ) async {
     await pumpPage(tester);
 
     for (final stream in WasteStream.values) {
@@ -64,17 +72,23 @@ void main() {
     expect(WasteStream.agricultural.accent, const Color(0xFFD5F7D5));
   });
 
-  testWidgets('applies the dark design rather than a Material default', (tester) async {
+  testWidgets('applies the dark design rather than a Material default', (
+    tester,
+  ) async {
     await pumpPage(tester);
 
     final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
     final context = tester.element(find.byType(Scaffold));
-    expect(scaffold.backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
-        SpdColors.background);
+    expect(
+      scaffold.backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+      SpdColors.background,
+    );
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 
-  testWidgets('type styles resolve to the bundled package font', (tester) async {
+  testWidgets('type styles resolve to the bundled package font', (
+    tester,
+  ) async {
     await pumpPage(tester);
 
     final heading = tester.widget<Text>(find.text('Starpoint Discard'));
@@ -85,10 +99,16 @@ void main() {
     expect(SpdText.labelLarge.fontFamily, 'Poppins');
   });
 
-  testWidgets('renders the Material Symbols the design actually uses', (tester) async {
+  testWidgets('renders the Material Symbols the design actually uses', (
+    tester,
+  ) async {
     await pumpPage(tester);
 
-    for (final icon in [Symbols.home, Symbols.notifications, Symbols.location_on]) {
+    for (final icon in [
+      Symbols.home,
+      Symbols.notifications,
+      Symbols.location_on,
+    ]) {
       expect(find.byIcon(icon), findsWidgets, reason: icon.toString());
     }
   });
@@ -111,7 +131,9 @@ void main() {
     expect(disabled.onPressed, isNull);
   });
 
-  testWidgets('honours reduced motion by collapsing entry animations', (tester) async {
+  testWidgets('honours reduced motion by collapsing entry animations', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(disableAnimations: true),
