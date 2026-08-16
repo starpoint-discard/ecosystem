@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
-import '../../auth/presentation/auth_controller.dart';
+import '../../support/data/support_repository.dart';
 
 /// Rider home.
 ///
@@ -43,7 +43,32 @@ class HomePage extends ConsumerWidget {
               SpdSpacing.s40,
             ),
             children: [
-              Text('Welcome', style: SpdText.headlineLarge.copyWith(fontSize: 24)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Welcome',
+                      style: SpdText.headlineLarge.copyWith(fontSize: 24),
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    onPressed: () => context.push(Routes.notifications),
+                    tooltip: 'Notifications',
+                    icon: Badge(
+                      isLabelVisible: ref.watch(unreadCountProvider) > 0,
+                      label: Text('${ref.watch(unreadCountProvider)}'),
+                      backgroundColor: SpdColors.danger,
+                      child: const Icon(Symbols.notifications),
+                    ),
+                  ),
+                  const SizedBox(width: SpdSpacing.s8),
+                  IconButton.filledTonal(
+                    onPressed: () => context.push(Routes.settings),
+                    tooltip: 'Settings',
+                    icon: const Icon(Symbols.settings),
+                  ),
+                ],
+              ),
               const SizedBox(height: SpdSpacing.s24),
               SpdFadeIn(
                 child: Container(
@@ -110,16 +135,7 @@ class HomePage extends ConsumerWidget {
                 label: 'Available Pickups',
                 onPressed: () => context.push(Routes.availableJobs),
               ),
-              const SizedBox(height: SpdSpacing.s32),
-              Center(
-                child: TextButton.icon(
-                  onPressed: () async {
-                    await ref.read(authControllerProvider.notifier).signOut();
-                  },
-                  icon: const Icon(Symbols.logout, size: 20),
-                  label: const Text('Sign out'),
-                ),
-              ),
+              const SizedBox(height: SpdSpacing.s24),
             ],
           ),
         ),

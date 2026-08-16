@@ -5,7 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
-import '../../auth/presentation/auth_controller.dart';
+import '../../support/data/support_repository.dart';
 
 /// Customer home.
 ///
@@ -59,6 +59,8 @@ class HomePage extends ConsumerWidget {
                 SpdSpacing.s40,
               ),
               children: [
+                const _TopBar(),
+                const SizedBox(height: SpdSpacing.s16),
                 _GreetingCard(user: user, isLoading: profile.isLoading),
                 const SizedBox(height: SpdSpacing.s48),
                 Text(
@@ -67,21 +69,46 @@ class HomePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: SpdSpacing.s20),
                 const _ActionGrid(),
-                const SizedBox(height: SpdSpacing.s32),
-                Center(
-                  child: TextButton.icon(
-                    onPressed: () async {
-                      await ref.read(authControllerProvider.notifier).signOut();
-                    },
-                    icon: const Icon(Symbols.logout, size: 20),
-                    label: const Text('Sign out'),
-                  ),
-                ),
+                const SizedBox(height: SpdSpacing.s24),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Notification bell and settings, as the bottom bar in the Figma frames
+/// carries. Placed at the top here because the customer home is a single
+/// scrolling page rather than a tabbed shell.
+class _TopBar extends ConsumerWidget {
+  const _TopBar();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadCountProvider);
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        IconButton.filledTonal(
+          onPressed: () => context.push(Routes.notifications),
+          tooltip: unread == 0 ? 'Notifications' : '$unread unread notifications',
+          icon: Badge(
+            isLabelVisible: unread > 0,
+            label: Text('$unread'),
+            backgroundColor: SpdColors.danger,
+            child: const Icon(Symbols.notifications),
+          ),
+        ),
+        const SizedBox(width: SpdSpacing.s8),
+        IconButton.filledTonal(
+          onPressed: () => context.push(Routes.settings),
+          tooltip: 'Settings',
+          icon: const Icon(Symbols.settings),
+        ),
+      ],
     );
   }
 }

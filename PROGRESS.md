@@ -15,7 +15,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 3 | Request pickup + rider claim | **done and verified** |
 | 4 | Fulfilment, tracking, completion | **done and verified** |
 | 5 | Payments, subscriptions, event plans | **done and verified** |
-| 6 | Support and content | not started |
+| 6 | Support and content | **done and verified** |
 | 7 | Admin operations | not started |
 | 8 | Hardening and release | not started |
 
@@ -575,3 +575,46 @@ target text, boolean or timestamp columns where the coercion is legitimate.
 | rider app | analyze clean, 77 tests, debug APK built |
 
 Every tile on the customer home screen now leads to a working feature.
+
+---
+
+## Slice 6
+
+Notifications, the Report an Issue Form, the Waste Types reference, and profile
+and settings, in both apps.
+
+### What was built
+
+**Notifications** stream over Realtime, so the list updates while it is open and
+the bell badge on both home screens reflects the unread count without polling.
+Everything is marked read on open, which is what a notification centre is for,
+rather than hiding a "mark all read" action to hunt for. Unread is carried by
+font weight rather than a dot, which stays legible at any text scale. A pickup
+notification opens the customer's tracking screen, or the rider's job navigation,
+which is each app's equivalent of the same destination.
+
+**Report an Issue Form** follows the Figma "RIF" frame, including its exact
+copy, and lists the reporter's previous reports with their status underneath. A
+report can carry a pickup id, so support gets the context rather than a bare
+complaint.
+
+**Waste Types** reads its copy and its tints from `waste_types`, so the
+reference screen and the booking screen can never disagree about what a stream
+is or what colour it uses.
+
+**Settings** groups payment, help and legal, with a wallet sheet that adds and
+removes mobile money accounts. Typing a number **preselects the network it
+belongs to**, so a customer does not have to know which prefix maps to which
+operator. The Call support row is only offered when a number is actually
+configured in `app_settings`, rather than opening an empty dialler.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite | 135 tests, 132 pass, 3 skipped, 0 fail |
+| user app | analyze clean, 77 tests, debug APK built |
+| rider app | analyze clean, 77 tests, debug APK built |
+
+Both apps now have a complete navigable surface: every home tile, the bell and
+settings all lead to working screens rather than placeholders.

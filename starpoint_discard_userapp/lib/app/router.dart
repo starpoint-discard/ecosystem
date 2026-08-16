@@ -10,6 +10,8 @@ import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/content/presentation/content_page_view.dart';
 import '../features/pickups/presentation/request_pickup_page.dart';
+import '../features/profile/presentation/settings_page.dart';
+import '../features/support/presentation/support_pages.dart';
 import '../features/payments/presentation/event_plan_page.dart';
 import '../features/payments/presentation/subscription_page.dart';
 import '../features/pickups/presentation/manage_pickups_page.dart';
@@ -28,6 +30,10 @@ abstract final class Routes {
   static const legal = '/legal';
   static const home = '/home';
   static const requestPickup = '/request-pickup';
+  static const notifications = '/notifications';
+  static const reportIssue = '/report-issue';
+  static const wasteTypes = '/waste-types';
+  static const settings = '/settings';
   static const subscription = '/subscription';
   static const eventPlan = '/event-plan';
   static const managePickups = '/manage-pickups';
@@ -123,6 +129,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.requestPickup,
         name: 'requestPickup',
         builder: (context, state) => const RequestPickupPage(),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        name: 'notifications',
+        builder: (context, state) => const NotificationsPage(),
+      ),
+      GoRoute(
+        path: Routes.reportIssue,
+        name: 'reportIssue',
+        builder: (context, state) => ReportIssuePage(
+          pickupId: state.uri.queryParameters['pickup'],
+        ),
+      ),
+      GoRoute(
+        path: Routes.wasteTypes,
+        name: 'wasteTypes',
+        builder: (context, state) => const WasteTypesPage(),
+      ),
+      GoRoute(
+        path: Routes.settings,
+        name: 'settings',
+        builder: (context, state) => const SettingsPage(),
       ),
       GoRoute(
         path: Routes.subscription,
