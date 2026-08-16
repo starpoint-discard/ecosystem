@@ -66,7 +66,7 @@ Inter and Poppins bundled rather than fetched at runtime.
 
 ```
 node tools/check-characters.mjs                    # banned characters
-cd starpoint_backend      && npm test              # 152 database and RLS tests
+cd starpoint_backend      && npm test              # 163 database, RLS and realtime tests
 cd starpoint_discard_userapp  && flutter test      # 77 tests
 cd starpoint_discard_riderapp && flutter test      # 77 tests
 cd starpoint_discard_admin    && npm run typecheck && npm run lint && npm test
@@ -76,6 +76,11 @@ The row level security suite runs as real signed in users over HTTP rather than
 through the service role, because testing policies with a key that bypasses them
 proves nothing. Every policy is asserted on both sides: what a user may do, and
 what they must not.
+
+The Realtime suite opens real websockets with real user JWTs and asserts the
+same thing on the streaming path: subscribing with no client side filter must
+not deliver another customer's notifications, pickups, live trip position,
+payment settlements or private job messages.
 
 ## Before launch
 

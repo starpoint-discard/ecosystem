@@ -800,3 +800,70 @@ pickups list.
 Google OAuth, FCM push (Realtime and local notifications cover the app while it
 is open), a live payment provider (the flow is complete against a pluggable
 interface and settles through the same code path), and offline write queuing.
+
+---
+
+## Realtime, verified
+
+Asked directly whether Realtime was production grade, the honest answer at that
+point was **no**: the apps claimed to stream rather than poll, and none of it
+had been tested. `tests/realtime.test.mjs` now covers it over real websockets
+with real user JWTs.
+
+### The bug that verification found
+
+**`payments` was never in the Realtime publication.** The Confirm payment sheet
+subscribes to its payment row so it reacts the moment the provider settles,
+rather than closing optimistically and telling a customer they have paid when
+they might not have. That design was right, but the table was not published.
+
+The failure mode was quietly bad rather than obvious: `.stream()` still returns
+the initial row, so the sheet looked like it worked. It simply never received
+the update. A customer who approved the prompt on their handset would sit on
+"Waiting for approval" indefinitely, reasonably conclude the payment had failed,
+and pay again. Fixed in `0018`, along with `subscriptions`, which activate on
+settlement and should reflect that without a pull to refresh.
+
+### Row level security is enforced on the socket
+
+This was the thing most worth proving. If Realtime delivered rows a subscriber
+could not `SELECT`, every claim that the database is the security boundary would
+be false for the streaming path.
+
+Five tests subscribe **without any client side filter**, which is what a
+careless client does, and assert nothing leaks: another customer's
+notifications, another customer's pickup updates, another customer's live trip
+position (which is location data about a named person's home), another
+customer's payment settlement, and a private job conversation. All clean.
+
+### What the library already handles
+
+Checked rather than assumed, in the resolved package sources:
+
+- **Token refresh reaches the socket.** `supabase` wires
+  `auth.onAuthStateChangeSync` into `realtime.setAuth(token)`, and falls back to
+  the anon key on sign out. Without this, subscriptions would silently stop
+  delivering once the JWT expired.
+- **Reconnection** uses `RetryTimer` with stepped backoff in `realtime_client`.
+
+### Known limits, deliberate
+
+- **`REPLICA IDENTITY` is `default`** on the published tables, so DELETE events
+  carry only the primary key and cannot be filtered by RLS. Nothing in either
+  app consumes DELETE events, and raising it to `FULL` would increase WAL volume
+  on `trip_progress`, which is the highest frequency table in the system. Left
+  as is deliberately; if a future feature needs deletes or the previous row, it
+  needs `REPLICA IDENTITY FULL` on that table first.
+- **`messages` is published and RLS verified, but no client subscribes yet**,
+  because the in-pickup chat UI is not built. The backend side is proven and
+  ready for it.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| Realtime suite | 11 tests, all pass |
+| Full backend suite | 163 tests, 160 pass, 3 skipped, 0 fail, two consecutive clean runs |
+
+The suite remains sensitive to Supabase's two-per-hour email cap, which is the
+same SMTP blocker recorded above.
