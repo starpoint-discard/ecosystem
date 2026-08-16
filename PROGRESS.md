@@ -947,3 +947,66 @@ OSRM is called once per leg rather than per GPS tick. **Clean architecture**:
 offline fallback, cache isolation on clear, paging state transitions, debounce
 collapsing and cancel-on-dispose, and the scroll trigger not firing on a short
 list.
+
+---
+
+## Device testing: three defects found on real hardware
+
+Running on a Galaxy S21 surfaced three faults that no automated check had
+caught, because all of them live in startup and platform packaging rather than
+in logic.
+
+### The app hung on the splash screen forever
+
+`main` awaited `initSupabase()` **before** `runApp`. Running without
+`--dart-define-from-file=env.json` made `assertConfigured` throw, the zone
+handler logged it, and `runApp` was never reached. The native splash therefore
+stayed on screen indefinitely:
+
+    Uncaught: Bad state: SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are not set.
+    #2  main.<anonymous closure> (main.dart:37:11)
+
+An infinite splash is the worst failure mode available: it reads as a hang,
+gives the user nothing to act on and support nothing to work from.
+
+The fix is structural rather than a patch to the config check. `_start()` now
+wraps the whole bootstrap and **always calls `runApp`**, rendering
+`BootstrapFailurePage` on failure. It distinguishes a configuration mistake from
+a connection problem, because telling a developer with an unconfigured build to
+"check your connection" sends them looking in entirely the wrong place. It shows
+the raw error, and retry re-runs the bootstrap.
+
+To stop the trap being hit at all: each app now has `.vscode/launch.json`,
+`run.ps1` and `run.sh` that pass the flag, and the scripts copy
+`env.example.json` into place when it is missing.
+
+### The logo was cut off
+
+`logo.png` is 2100x1500 with artwork running edge to edge. Both the launcher
+mask and the Android 12 splash place a source image on a fixed canvas and clip
+the overflow, so the wordmark rendered as "R POINT DISCAR".
+
+The fix is a correctly shaped source rather than different splash settings:
+`tools/make_splash_asset.dart` composes a 1152x1152 canvas with the artwork
+inset to 60 percent, so nothing sits near an edge for the platform to clip.
+Android 12 masks the splash to a circle over roughly the middle third, which is
+what sets that ratio. Both the splash and the launcher icon now use it.
+
+### The launcher name was the package name
+
+Both apps showed their Dart package name under the icon. Now **Starpoint
+Discard** and **SPD Rider**, set on Android and iOS. Short enough not to be
+truncated, and distinct so a rider with both installed can tell them apart.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| user app | analyze `--fatal-infos` clean, 106 tests, APK built |
+| rider app | analyze `--fatal-infos` clean, 106 tests, APK built |
+| splash images | 1152x1152 square, artwork inset 691x494 |
+| backend and admin | unchanged and green |
+
+Six new tests pin the startup behaviour: that a frame always renders, that a
+configuration error is named as one rather than blamed on the network, that the
+raw error is shown, and that retry actually re-runs the bootstrap.

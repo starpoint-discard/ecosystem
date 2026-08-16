@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <application
-        android:label="starpoint_discard_userapp"
+        android:label="Starpoint Discard"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

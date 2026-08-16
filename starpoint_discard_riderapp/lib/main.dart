@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:starpoint_discard_riderapp/core/core.dart';
 
 import 'app/app.dart';
+import 'app/bootstrap_failure_page.dart';
 
 Future<void> main() async {
   // runZonedGuarded must own the binding it reports for, so initialisation and
@@ -34,9 +35,23 @@ Future<void> main() async {
       ),
     );
 
+    await _start();
+  }, (error, stack) => _report(error, stack));
+}
+
+/// Boots the app, and renders a screen whichever way it goes.
+///
+/// Nothing here may leave the process without a frame on screen. A startup
+/// failure used to skip runApp entirely, which left the native splash up
+/// indefinitely: it looked like a hang, told the user nothing, and told support
+/// nothing either.
+Future<void> _start() async {
+  try {
+    // Supabase is required, so a failure here ends the session and has to be
+    // surfaced rather than swallowed.
     await initSupabase();
 
-    // Resolved before the first frame so every consumer reads the cache
+    // Resolved before the first frame so consumers read the cache
     // synchronously rather than awaiting it in the middle of a build.
     final preferences = await SharedPreferences.getInstance();
 
@@ -48,7 +63,17 @@ Future<void> main() async {
         child: const StarpointRiderApp(),
       ),
     );
-  }, (error, stack) => _report(error, stack));
+  } catch (error, stack) {
+    _report(error, stack);
+    runApp(
+      BootstrapFailurePage(
+        error: error,
+        // Retrying re-runs the whole bootstrap, which is what a user wants
+        // after connectivity comes back.
+        onRetry: _start,
+      ),
+    );
+  }
 }
 
 /// Single funnel for uncaught errors.
