@@ -80,16 +80,32 @@
           <table role="presentation" class="spd-wrap" width="600" cellpadding="0" cellspacing="0"
             border="0" style="width:600px; max-width:600px;">
 
-            <!-- Masthead -->
+            <!--
+              Masthead.
+
+              The logo is a hosted image because the alternatives do not work:
+              Gmail strips data: URIs from img src, and CID attachments are not
+              available since Supabase auth sends these messages itself.
+
+              Many clients still block remote images until the reader allows
+              them, so the alt text is styled to read as the wordmark. When the
+              image is blocked the masthead degrades to exactly the typographic
+              lockup it replaced, rather than to a broken icon.
+
+              width and height are set as attributes as well as in CSS, because
+              Outlook ignores the CSS and would otherwise reserve no space.
+            -->
             <tr>
               <td class="spd-hero" align="center"
                 style="background:#111111; border-radius:16px 16px 0 0; padding:36px 32px 28px 32px;">
-                <div style="font-family:'Poppins',Helvetica,Arial,sans-serif; font-size:22px;
-                  font-weight:700; letter-spacing:2px; color:#ffffff;">
-                  STARPOINT DISCARD
-                </div>
+                <img src="{{LOGO_URL}}" width="180" height="129"
+                  alt="STARPOINT DISCARD"
+                  style="display:block; margin:0 auto; width:180px; height:129px;
+                    border:0; outline:none; text-decoration:none;
+                    font-family:'Poppins',Helvetica,Arial,sans-serif; font-size:20px;
+                    font-weight:700; letter-spacing:2px; color:#ffffff;" />
                 <div style="font-family:Helvetica,Arial,sans-serif; font-size:12px;
-                  color:#aeaaaa; padding-top:6px;">
+                  color:#aeaaaa; padding-top:10px;">
                   Your Smart Waste Disposal
                 </div>
               </td>

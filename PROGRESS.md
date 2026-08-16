@@ -1080,3 +1080,50 @@ account allows roughly **500 messages a day** (2000 on Workspace), and
 deliverability from a personal mailbox degrades as volume rises. When signups
 outgrow that, move `smtp_*` to a real transactional provider; nothing else has
 to change, since the templates and the code path stay identical.
+
+### The logo in email
+
+The masthead now carries the real logo. Getting it there needed a decision,
+because the obvious options do not work:
+
+- **`data:` URI.** Gmail strips these from `img src` outright. Not viable.
+- **CID attachment.** Works well, but Supabase auth composes and sends these
+  messages itself and exposes no way to attach. Not available.
+- **Hosted image.** The only option that works, so that is what is used.
+
+`tools/make_email_logo.dart` produces a 360x257 PNG at 8.2KB, twice its 180px
+display size because email has no `srcset` and retina sharpness comes only from
+over-sizing and scaling down with explicit `width` and `height` attributes,
+which Outlook needs as attributes rather than CSS. Transparency is kept so it
+sits on the animated gradient without a box behind it; the masthead is always
+dark regardless of the reader's colour scheme, so light artwork on transparency
+is safe.
+
+It is served from a dedicated **public** `email-assets` bucket, because an email
+client fetches with no session. Keeping it out of the app buckets makes that
+exposure deliberate rather than buried. The URL is derived from `SUPABASE_URL`
+at render time, so changing project does not leave every email pointing at the
+old one.
+
+**Blocked images are handled rather than ignored.** Many clients hide remote
+images until the reader allows them, so the `alt` text is styled as the
+wordmark. When the image is blocked the masthead degrades to exactly the
+typographic lockup it replaced, not a broken icon.
+
+### Two faults found while wiring this up
+
+**Subjects were silently not saving.** Content lives under
+`mailer_templates_<type>_content` but the subject is `mailer_subjects_<type>`,
+not the symmetric name. The Management API accepts unknown keys and drops them,
+so the first upload returned 200 while every subject stayed at the Supabase
+default. Caught by reading the stored config back rather than trusting the
+response code.
+
+**Every security notification was disabled.** Supabase ships
+`mailer_notifications_password_changed_enabled` and its siblings off. "Your
+password was changed" is frequently the only warning a user gets that their
+account has been taken over, so both are now branded, enabled, and uploaded with
+the rest rather than left to a dashboard toggle nobody remembers.
+
+Eight auth templates now live on the project, all carrying the logo and their
+own subjects, verified by reading the config back.

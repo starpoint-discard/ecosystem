@@ -228,6 +228,43 @@ This code expires in 15 minutes.
 If you did not trigger this, change your password immediately.`,
   },
 
+  password_changed: {
+    supabaseType: 'mailer_templates_password_changed_notification',
+    subject: 'Your Starpoint Discard password was changed',
+    preheader: 'If this was not you, act now.',
+    footer: 'You are receiving this because security notifications are always on.',
+    html: `
+      ${heading('Your password was changed')}
+      ${paragraph('The password on your Starpoint Discard account was just changed.')}
+      ${reassure('If you made this change, there is nothing to do.')}
+      ${paragraph('<strong>If this was not you</strong>, someone else may have access. Reset your password immediately and reply to this email so we can help.')}`,
+    text: `Your password was changed
+
+The password on your Starpoint Discard account was just changed.
+
+If you made this change, there is nothing to do.
+
+If this was NOT you, someone else may have access. Reset your password
+immediately and reply to this email so we can help.`,
+  },
+
+  email_changed: {
+    supabaseType: 'mailer_templates_email_changed_notification',
+    subject: 'The email on your account was changed',
+    preheader: 'If this was not you, act now.',
+    footer: 'You are receiving this because security notifications are always on.',
+    html: `
+      ${heading('Your email address was changed')}
+      ${paragraph('The address on your Starpoint Discard account was changed to {{ .NewEmail }}.')}
+      ${paragraph('<strong>If this was not you</strong>, reply to this email immediately. This message was sent to your old address so that you would see it.')}`,
+    text: `Your email address was changed
+
+The address on your Starpoint Discard account was changed to {{ .NewEmail }}.
+
+If this was NOT you, reply to this email immediately. This message was sent to
+your old address so that you would see it.`,
+  },
+
   // ---------------------------------------------------------------------------
   // Transactional templates, sent by the app rather than by Supabase auth.
   // Placeholders are {{name}} and are filled by the sending Edge Function.

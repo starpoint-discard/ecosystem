@@ -39,11 +39,23 @@ function loadEnv() {
 const env = loadEnv();
 const log = (...a) => console.log('[emails]', ...a);
 
+/**
+ * Where the masthead logo is fetched from.
+ *
+ * A public bucket, because an email client fetches it with no session. Derived
+ * from SUPABASE_URL so a project change does not silently leave every email
+ * pointing at the old one.
+ */
+const logoUrl = () =>
+  process.env.SPD_EMAIL_LOGO_URL ??
+  `${env.SUPABASE_URL}/storage/v1/object/public/email-assets/logo.png`;
+
 async function render(template) {
   const layout = await readFile(resolve(BACKEND, 'emails/layout.html'), 'utf8');
   return layout
     .replace('{{SUBJECT}}', template.subject)
     .replace('{{PREHEADER}}', template.preheader)
+    .replace('{{LOGO_URL}}', logoUrl())
     .replace('{{CONTENT}}', template.html.trim())
     .replace('{{FOOTER_NOTE}}', template.footer);
 }
@@ -109,11 +121,24 @@ async function upload() {
 
   // One PATCH carrying every template. Sending them one at a time would leave
   // the project half updated if a later call failed.
+  //
+  // Content and subject live under different key shapes: the body is
+  // `mailer_templates_<type>_content` while the subject is
+  // `mailer_subjects_<type>`. Guessing a symmetric name silently does nothing,
+  // since the API accepts unknown keys and drops them.
   const body = {};
   for (const template of AUTH_TEMPLATES) {
     body[`${template.supabaseType}_content`] = await render(template);
-    body[`${template.supabaseType}_subject`] = template.subject;
+    body[template.supabaseType.replace('mailer_templates_', 'mailer_subjects_')] =
+      template.subject;
   }
+
+  // Supabase ships the security notifications disabled. "Your password was
+  // changed" is often the only warning a user gets that their account was taken
+  // over, so they are turned on here rather than left to a dashboard toggle
+  // nobody remembers.
+  body.mailer_notifications_password_changed_enabled = true;
+  body.mailer_notifications_email_changed_enabled = true;
 
   const res = await fetch(`https://api.supabase.com/v1/projects/${ref}/config/auth`, {
     method: 'PATCH',
