@@ -1,0 +1,16 @@
+{
+  "name": "@spd/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Starpoint Discard backend: Postgres schema, row level security, business functions, storage policies and Edge Functions.",
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs up",
+    "migrate:status": "node scripts/migrate.mjs status",
+    "seed": "node scripts/migrate.mjs seed",
+    "reset": "node scripts/migrate.mjs reset",
+    "test": "node --test tests/",
+    "test:rls": "node --test tests/rls.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

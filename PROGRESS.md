@@ -10,7 +10,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | Slice | Scope | State |
 |-------|-------|-------|
 | 0 | Figma pull, design tokens, scaffolding | **done and verified** |
-| 1 | Schema, RLS, storage | not started |
+| 1 | Schema, RLS, storage, navigation | **done and verified** |
 | 2 | Auth end to end | not started |
 | 3 | Request pickup + rider claim | not started |
 | 4 | Fulfilment, tracking, completion | not started |
@@ -136,3 +136,102 @@ gitignored; `env.example.json` is the template.
 Rotate these, all shared in plaintext: Supabase `service_role` key, DB password, S3
 secret, Management PAT, and the Figma PAT. Everything reads from `.env`, so rotation is
 a one-line change.
+
+---
+
+## Slice 1
+
+Backend lives in `starpoint_backend/`. Applied to the live project and verified.
+
+### Migration runner
+
+`starpoint_backend/scripts/migrate.mjs` drives the Supabase Management API, so no
+CLI and no Docker is needed. It tracks applied migrations in `schema_migrations`
+with a checksum and refuses to run if an already applied file was edited, which
+is what stops two environments quietly diverging.
+
+    npm run migrate          apply pending migrations
+    npm run migrate:status   show what is pending
+    npm run seed             refresh reference data (idempotent)
+    npm run test             run the row level security suite
+
+### Schema
+
+11 migrations, 24 tables, PostGIS 3.3.7 on Postgres 17.
+
+Catalogue (`waste_types`, `bin_sizes`, `service_addons`, `subscription_plans`),
+identity (`profiles`, `rider_profiles`, `addresses`), operations
+(`pickup_requests`, `pickup_addons`, `pickup_status_events`), money (`payments`,
+`payment_methods`, `subscriptions`, `event_plans`, `rider_earnings`,
+`rider_payouts`), navigation (`pickup_routes`, `trip_progress`,
+`rider_locations`) and support (`notifications`, `messages`, `issue_reports`,
+`content_pages`, `app_settings`, `admin_audit_logs`).
+
+Two rules shape the design. **Money is computed in the database**: `quote_pickup`
+prices a job from the catalogue and a trigger refuses any client attempt to alter
+`base_price`, `addons_price` or `discount`. **Status moves only along legal
+edges**: `pickup_status_allowed` defines the state machine and a trigger enforces
+it, writing an immutable audit row on every transition.
+
+### Live navigation, comparable to Bolt or Yango
+
+Built entirely on free open source services. The app calls OSRM for a route and
+hands the result to `save_pickup_route`, which caches the polyline, distance,
+duration and turn by turn steps. `push_rider_position` is then the single
+heartbeat the rider app calls every few seconds: it records the position, advances
+progress along the cached route, and recomputes the ETA in one round trip.
+
+ETA is smoothed rather than trusted from the original estimate. An exponential
+moving average over observed speed (weighted 0.7 to history) drives the countdown,
+falling back to the routed estimate scaled by remaining distance, and then to
+`estimate_duration_s` using a configurable Accra detour factor of 1.35 when no
+route exists yet. That layering is what stops the countdown jumping around at
+traffic lights.
+
+`pickup_tracking` is the single call the customer's map screen makes, returning
+rider position, heading, distance and time remaining, ETA, route geometry and the
+current turn instruction. `trip_progress`, `pickup_requests`, `notifications` and
+`messages` are in the Realtime publication, so the screen streams rather than
+polls. The rider's phone number is exposed only while a job is actually in
+flight.
+
+`rider_performance` backs the rider app's performance screen with completion
+counts, acceptance rate, distance driven and earnings over a window.
+
+### Storage
+
+Four private buckets with per-object policies keyed on the path's first segment,
+so ownership is decided from the path without a lookup: `avatars`,
+`pickup-photos`, `rider-documents`, `app-media`. Identity documents are readable
+only by the uploader and an admin. Customer and rider can see each other's avatar
+only while a job is live.
+
+### Verification: 51 row level security tests, all passing
+
+Run as real signed in users over HTTP against the live project, never through the
+service role, because testing policies with a key that bypasses them proves
+nothing. Every policy is asserted on both sides: what the user may do, and what
+they must not.
+
+Covered denials include: reading another customer's profile, pickups, addresses
+or wallets; self promotion to admin; a rider approving themselves, going online
+while unapproved, or inflating their own rating; editing catalogue pricing;
+rewriting a booked price; assigning your own rider; skipping a status step;
+forging a notification; writing to the audit log; and reading the migration
+ledger. Concurrency is covered too: two riders claiming the same job resolve to
+exactly one winner, and completing twice pays exactly once.
+
+**The suite found three real bugs before any client code existed:**
+
+1. **The service role was locked out of its own database.** Every guard trigger
+   asked `is_admin()`, which reads `auth.uid()`. The service role has none, so
+   Edge Functions, scheduled jobs and support tooling could never change a role
+   or approve a rider. Fixed with `is_privileged()` in `0010`.
+2. **`SECURITY DEFINER` changes privileges, not identity.** Inside
+   `complete_pickup` the caller is still the rider, so bumping the rider's
+   completed count tripped the verification guard and completion always failed.
+   Fixed in `0011` with a transaction local flag the trusted functions set, which
+   no client can forge because PostgREST exposes no way to call `set_config`.
+3. **`review_rider` never worked.** A `case` over string literals is `text`, and
+   Postgres will not coerce that into the `rider_status` enum, so approving a
+   rider failed on every call. Fixed with an explicit cast.
