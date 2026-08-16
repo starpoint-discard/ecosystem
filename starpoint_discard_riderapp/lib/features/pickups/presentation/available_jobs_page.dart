@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../../app/router.dart';
 import '../../../core/core.dart';
 import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
@@ -142,7 +143,9 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
         // feed and the rider's own list are stale.
         ref.invalidate(nearbyJobsProvider);
         ref.invalidate(myJobsProvider);
-        showSpdError(context, 'Job ${value.reference} is yours.');
+        // Straight into navigation: a rider who has just accepted a job wants
+        // directions, not a list to hunt through.
+        context.push('${Routes.navigateJob}/${value.id}');
       case Err(:final failure):
         // Losing a race is ordinary, not an error worth alarming anyone about.
         showSpdError(context, failure.message);

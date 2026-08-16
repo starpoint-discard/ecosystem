@@ -20,3 +20,4 @@ export 'design/tokens.g.dart';
 export 'design/widgets.dart';
 export 'geo/geo_models.dart';
 export 'geo/geo_service.dart';
+export 'geo/navigation_engine.dart';

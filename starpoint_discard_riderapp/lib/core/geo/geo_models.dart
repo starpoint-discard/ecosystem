@@ -46,6 +46,8 @@ class GeoRoute {
     required this.distanceMetres,
     required this.duration,
     this.steps = const [],
+    this.encodedGeometry,
+    this.geometryPrecision = 6,
   });
 
   /// Decoded polyline, ready to draw straight onto the map.
@@ -53,6 +55,11 @@ class GeoRoute {
   final double distanceMetres;
   final Duration duration;
   final List<RouteStep> steps;
+
+  /// The polyline exactly as OSRM returned it. Cached verbatim so the customer's
+  /// tracking screen decodes the same geometry the ETA was computed from.
+  final String? encodedGeometry;
+  final int geometryPrecision;
 
   bool get isEmpty => points.isEmpty;
 }

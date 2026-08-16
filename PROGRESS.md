@@ -13,7 +13,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 | 1 | Schema, RLS, storage, navigation | **done and verified** |
 | 2 | Auth end to end | **done and verified** |
 | 3 | Request pickup + rider claim | **done and verified** |
-| 4 | Fulfilment, tracking, completion | not started |
+| 4 | Fulfilment, tracking, completion | **done and verified** |
 | 5 | Payments, subscriptions, event plans | not started |
 | 6 | Support and content | not started |
 | 7 | Admin operations | not started |
@@ -406,3 +406,85 @@ distant jobs, an offline rider sees nothing, a claimed job leaves the pool, the
 full claim to complete walk records all six status events, earnings are net of
 the configured commission, the rider can see the address only while the job is
 live, and completing straight from `claimed` is refused.
+
+---
+
+## Slice 4
+
+Live tracking for the customer, turn by turn navigation for the rider, and
+completion. This is the slice that makes the service feel like Bolt or Yango.
+
+### How navigation works
+
+A route is fetched from OSRM **once per leg** and cached in `pickup_routes`.
+Everything after that is computed locally by `NavigationEngine`:
+
+- **Snapping.** Each GPS fix is projected onto the route line, so the marker
+  follows the road instead of sitting in the building beside it. The projection
+  works in a local flat approximation with longitude scaled by `cos(latitude)`,
+  which over a segment of tens of metres is far more accurate than GPS itself.
+- **Progress.** Cumulative distances are precomputed, so "how far is left" is a
+  lookup rather than a walk over the whole line on every fix.
+- **Off route.** A deviation over 45 m counts as off route, but a reroute needs
+  **three consecutive** bad fixes. One dropout under a bridge must not trigger a
+  reroute, and one wrong turn must.
+- **ETA smoothing.** `EtaEstimator` keeps an exponential moving average of
+  observed speed weighted 0.7 to history, with a floor below which the rider is
+  treated as stopped. Raw distance over current speed is unusable: a rider at a
+  red light has a speed near zero and an ETA near infinity. It falls back to the
+  routed estimate scaled by remaining distance, then to a typical Accra pace.
+
+The customer's screen reads `pickup_tracking` and re-reads it whenever
+`trip_progress` changes over Realtime, then **interpolates the marker between
+fixes** so the rider glides rather than teleporting every ten metres.
+
+### Screens
+
+`TrackPickupPage` follows the Figma "Check Pickups Status" frame: the stepper
+with its check circles and rules, the 280x342 detail card at radius 25, and the
+Edit and Delete pair at 129x38 radius 11. `NavigateJobPage` follows "map/
+contact": the 121x46 Map View pill at radius 40 and the 360x144 sheet rounded 30
+at the top. Completion opens the "Approval" card with its 90px mark, 32/900
+heading and two 117x44 buttons at radius 18.
+
+`ManagePickupsPage` backs both Manage Pickups and Request History, which the
+design implies by giving both tiles a list of the same shape.
+
+### Gap found and closed
+
+**The rider had no way to contact the customer.** The Figma screen shows the
+customer's name and a call button, but the profiles policy is
+`id = auth.uid() or is_admin()`, so a rider cannot read a customer's row. That
+default is right: a rider has no business browsing customers.
+
+`job_details` in `0014` is the mirror of `pickup_tracking`, which already gives
+the customer the rider's number only while a job is live. Same rule, opposite
+direction: the assigned rider gets the customer's name and number for exactly as
+long as they are working the job, and the number disappears the moment it ends.
+Both directions are asserted in the tests.
+
+### Extrapolated screens, added to the list for your review
+
+The live map on the customer's status screen (the design has no map there, but
+the backend streams position and watching a rider approach is the point of
+tracking), the rider's instruction banner and status action button, and
+`ManagePickupsPage`'s card layout.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend suite | 104 tests, 101 pass, 3 skipped, 0 fail |
+| user app | analyze clean, 77 tests, debug APK built |
+| rider app | analyze clean, 77 tests, debug APK built |
+
+24 of those app tests cover the navigation engine alone: snapping, progress
+summing to the route length, clamping past the end, off route hysteresis,
+instruction advance, degenerate routes (empty, single point, repeated point),
+and ETA behaviour including the red light case and the no-data fallback.
+
+The tracking suite proves the route is cached and superseded rather than
+duplicated on reroute, that the heartbeat records position and recomputes ETA in
+one call, that one slow sample cannot swing the countdown, that a rider cannot
+push against someone else's job, and that contact details appear and disappear
+with the job on both sides.

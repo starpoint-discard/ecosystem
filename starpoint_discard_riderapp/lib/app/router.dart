@@ -10,6 +10,7 @@ import '../features/auth/presentation/sign_up_page.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/content/presentation/content_page_view.dart';
 import '../features/pickups/presentation/available_jobs_page.dart';
+import '../features/navigation/presentation/navigate_job_page.dart';
 import '../features/design_system/presentation/design_system_page.dart';
 import '../features/home/presentation/home_page.dart';
 
@@ -24,6 +25,7 @@ abstract final class Routes {
   static const legal = '/legal';
   static const home = '/home';
   static const availableJobs = '/available-jobs';
+  static const navigateJob = '/navigate';
   static const designSystem = '/design-system';
 }
 
@@ -114,6 +116,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.availableJobs,
         name: 'availableJobs',
         builder: (context, state) => const AvailableJobsPage(),
+      ),
+      GoRoute(
+        path: '${Routes.navigateJob}/:id',
+        name: 'navigateJob',
+        builder: (context, state) =>
+            NavigateJobPage(pickupId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.designSystem,

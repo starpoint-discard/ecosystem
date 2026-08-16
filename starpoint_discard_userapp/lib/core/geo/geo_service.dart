@@ -94,11 +94,13 @@ class GeoService {
         ));
       }
     }
+    final geometry = route['geometry'] as String;
     return Ok(GeoRoute(
-      points: decodePolyline(route['geometry'] as String, precision: 6),
+      points: decodePolyline(geometry, precision: 6),
       distanceMetres: (route['distance'] as num).toDouble(),
       duration: Duration(seconds: (route['duration'] as num).round()),
       steps: steps,
+      encodedGeometry: geometry,
     ));
   }
 

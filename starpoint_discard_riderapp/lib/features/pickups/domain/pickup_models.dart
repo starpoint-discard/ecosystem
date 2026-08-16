@@ -269,6 +269,8 @@ class Pickup {
     this.addressSummary = '',
     this.riderId,
     this.riderName,
+    this.customerName,
+    this.customerPhone,
     this.notes,
     this.createdAt,
   });
@@ -285,6 +287,12 @@ class Pickup {
   final String addressSummary;
   final String? riderId;
   final String? riderName;
+
+  /// Present only when the pickup was read through `job_details`, and only
+  /// while the job is live. The database withholds contact details otherwise.
+  final String? customerName;
+  final String? customerPhone;
+
   final String? notes;
   final DateTime? createdAt;
 
@@ -309,6 +317,8 @@ class Pickup {
       addressSummary: address == null ? '' : Address.fromRow(address).summary,
       riderId: row['rider_id'] as String?,
       riderName: rider?['full_name'] as String?,
+      customerName: row['customer_name'] as String?,
+      customerPhone: row['customer_phone'] as String?,
       notes: row['notes'] as String?,
       createdAt: switch (row['created_at']) {
         final String value => DateTime.tryParse(value)?.toLocal(),

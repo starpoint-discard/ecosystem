@@ -180,11 +180,11 @@ class _ActionGrid extends StatelessWidget {
   /// later slice and the tile says so rather than opening an empty screen.
   static const _actions = <(String, IconData, String?)>[
     ('Request Pickup', Symbols.add_task, Routes.requestPickup),
-    ('Manage Pickups', Symbols.task_alt, null),
+    ('Manage Pickups', Symbols.task_alt, Routes.managePickups),
     ('SPD Subscription', Symbols.workspace_premium, null),
     ('Event Plan', Symbols.stadium, null),
     ('Learn More', Symbols.developer_guide, '${Routes.legal}?slug=learn_more'),
-    ('Request History', Symbols.history, null),
+    ('Request History', Symbols.history, Routes.requestHistory),
   ];
 
   @override

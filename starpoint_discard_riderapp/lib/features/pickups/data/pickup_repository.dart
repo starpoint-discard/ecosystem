@@ -272,6 +272,67 @@ class PickupRepository {
         return Pickup.fromRow(row);
       });
 
+  /// Everything the assigned rider needs for one job, including the customer's
+  /// contact details while the job is live.
+  Future<Result<Pickup>> loadJobDetails(String pickupId) => guard(() async {
+        final rows = await _client
+            .rpc('job_details', params: {'p_pickup_id': pickupId}) as List;
+        if (rows.isEmpty) {
+          throw const Failure(FailureKind.notFound, 'That job no longer exists.');
+        }
+        final row = rows.first as Map<String, dynamic>;
+        return Pickup(
+          id: row['pickup_id'] as String,
+          reference: (row['reference'] as String?) ?? '',
+          status: PickupStatus.fromName(row['status'] as String?),
+          scheduledFor: DateTime.parse(row['scheduled_for'] as String).toLocal(),
+          totalPrice: (row['total_price'] as num?)?.toDouble() ?? 0,
+          paymentMethod: PaymentMethod.fromName(row['payment_method'] as String?),
+          position: LatLng(
+            (row['pickup_lat'] as num).toDouble(),
+            (row['pickup_lng'] as num).toDouble(),
+          ),
+          wasteTypeName: (row['waste_type'] as String?) ?? '',
+          binSizeName: (row['bin_size'] as String?) ?? '',
+          addressSummary: [row['street'], row['locality'], row['region']]
+              .whereType<String>()
+              .where((p) => p.isNotEmpty)
+              .join(', '),
+          customerName: row['customer_name'] as String?,
+          customerPhone: row['customer_phone'] as String?,
+          notes: row['notes'] as String?,
+        );
+      });
+
+  /// Caches a computed route so the customer's tracking screen can draw the
+  /// same line and read the same instruction the rider is following.
+  Future<Result<void>> saveRoute({
+    required String pickupId,
+    required String geometry,
+    required double distanceMetres,
+    required int durationSeconds,
+    List<RouteStep> steps = const [],
+    LatLng? origin,
+  }) =>
+      guard(() => _client.rpc('save_pickup_route', params: {
+            'p_pickup_id': pickupId,
+            'p_geometry': geometry,
+            'p_distance_m': distanceMetres,
+            'p_duration_s': durationSeconds,
+            'p_steps': [
+              for (final step in steps)
+                {
+                  'instruction': step.instruction,
+                  'distance_m': step.distanceMetres,
+                  'duration_s': step.duration.inSeconds,
+                  'lat': step.location.latitude,
+                  'lng': step.location.longitude,
+                },
+            ],
+            'p_origin_lat': origin?.latitude,
+            'p_origin_lng': origin?.longitude,
+          }));
+
   Future<Result<void>> setOnline(bool online) => guard(() async {
         final riderId = _client.auth.currentUser?.id;
         if (riderId == null) {
