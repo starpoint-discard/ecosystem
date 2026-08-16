@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:spd_core/spd_core.dart';
+import 'package:starpoint_discard_riderapp/core/core.dart';
 import 'package:starpoint_discard_riderapp/features/design_system/presentation/design_system_page.dart';
 
 /// Slice 0 gate: the generated Figma tokens have to survive the trip into a real
@@ -80,9 +80,9 @@ void main() {
     final heading = tester.widget<Text>(find.text('Starpoint Discard'));
     // Fonts ship inside spd_core, so the family must stay package qualified or
     // it silently falls back to the platform face.
-    expect(heading.style?.fontFamily, 'packages/spd_core/Inter');
+    expect(heading.style?.fontFamily, 'Inter');
     expect(heading.style?.fontSize, SpdText.headlineMedium.fontSize);
-    expect(SpdText.labelLarge.fontFamily, 'packages/spd_core/Poppins');
+    expect(SpdText.labelLarge.fontFamily, 'Poppins');
   });
 
   testWidgets('renders the Material Symbols the design actually uses', (tester) async {

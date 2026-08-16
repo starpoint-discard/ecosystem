@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:spd_core/spd_core.dart';
+import 'package:starpoint_discard_userapp/core/core.dart';
 
 /// Living style guide for the tokens generated from Figma.
 ///

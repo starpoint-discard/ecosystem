@@ -14,13 +14,19 @@ import {
 } from './src/assets.mjs';
 import { generateDart, generateCss, checkContrast, writeFileEnsured } from './src/generate.mjs';
 import { renderAppPreview } from './src/preview.mjs';
+import { copyNamedAssets, generateAssetsDart } from './src/named-assets.mjs';
 
 const FILE_CACHE = resolve(CACHE_DIR, 'file.json');
 const TOKENS_JSON = resolve(DESIGN_DIR, 'tokens.json');
 const SCREENS_DIR = resolve(DESIGN_DIR, 'screens');
 const ASSETS_DIR = resolve(DESIGN_DIR, 'assets');
 
-const DART_OUT = resolve(REPO_ROOT, 'packages/spd_core/lib/src/design/tokens.g.dart');
+// Each app is standalone and carries its own copy of the design layer, so the
+// generated files are written into every app rather than into a shared package.
+// This is what keeps duplication from turning into drift: nothing here is typed
+// by hand in either app.
+const FLUTTER_APPS = ['starpoint_discard_userapp', 'starpoint_discard_riderapp'];
+const appPath = (app, ...parts) => resolve(REPO_ROOT, app, ...parts);
 const CSS_OUT = resolve(REPO_ROOT, 'starpoint_discard_admin/src/styles/tokens.css');
 
 const log = (...a) => console.log('[figma-sync]', ...a);
@@ -153,8 +159,10 @@ async function cmdGenerate() {
   if (!existsSync(TOKENS_JSON)) await cmdTokens();
   const tokens = JSON.parse(await readFile(TOKENS_JSON, 'utf8'));
 
-  await writeFileEnsured(DART_OUT, generateDart(tokens));
-  log('wrote packages/spd_core/lib/src/design/tokens.g.dart');
+  for (const app of FLUTTER_APPS) {
+    await writeFileEnsured(appPath(app, 'lib/core/design/tokens.g.dart'), generateDart(tokens));
+    log(`wrote ${app}/lib/core/design/tokens.g.dart`);
+  }
   await writeFileEnsured(CSS_OUT, generateCss(tokens));
   log('wrote starpoint_discard_admin/src/styles/tokens.css');
 
@@ -181,12 +189,36 @@ async function cmdPreview() {
   }
 }
 
+/**
+ * Copies the artwork the apps use into spd_core under readable names and emits a
+ * Dart class for it, so screens reference SpdAssets.tricycle rather than a hash.
+ */
+async function cmdNamedAssets() {
+  const file = await loadFile();
+  for (const app of FLUTTER_APPS) {
+    const assets = await copyNamedAssets(file, {
+      sourceDir: resolve(ASSETS_DIR, 'images'),
+      targetDir: appPath(app, 'assets/images'),
+    });
+    await writeFileEnsured(
+      appPath(app, 'lib/core/design/assets.g.dart'),
+      generateAssetsDart(assets),
+    );
+    const ok = assets.filter((a) => a.ok).length;
+    log(`${app}: ${ok}/${assets.length} named assets`);
+    for (const missing of assets.filter((a) => !a.ok)) {
+      log(`  MISSING ${missing.name}: ${missing.reason}`);
+    }
+  }
+}
+
 const COMMANDS = {
   pull: cmdPull,
   tokens: cmdTokens,
   screens: cmdScreens,
   assets: cmdAssets,
   generate: cmdGenerate,
+  namedAssets: cmdNamedAssets,
   preview: cmdPreview,
   all: async () => {
     await cmdPull();
@@ -194,6 +226,7 @@ const COMMANDS = {
     await cmdScreens();
     await cmdAssets();
     await cmdGenerate();
+    await cmdNamedAssets();
     await cmdPreview();
   },
 };

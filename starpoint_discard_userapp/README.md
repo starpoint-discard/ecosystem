@@ -1,17 +1,48 @@
-# starpoint_discard_userapp
+# Starpoint Discard (customer app)
 
-A new Flutter project.
+Book and track waste pickups.
+Part of Starpoint Discard, a smart waste disposal service operating in Ghana.
 
-## Getting Started
+## This folder is self contained
 
-This project is a starting point for a Flutter application.
+It carries its own copy of the design system, artwork, fonts and Supabase
+wiring under `lib/core/`, and depends on no sibling folder and no shared
+package. You can copy this directory on its own and it will still build.
 
-A few resources to get you started if this is your first Flutter project:
+The generated files `lib/core/design/tokens.g.dart` and
+`lib/core/design/assets.g.dart` are written by `tools/figma-sync` in the
+parent repo. That tool is only needed when the Figma design changes; building
+and releasing never touches it.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Setup
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+cp env.example.json env.json    # then fill in your Supabase URL and publishable key
+flutter pub get
+```
+
+`env.json` is gitignored. It holds no secret: the publishable key is safe to
+ship, and every table is protected by row level security.
+
+## Run
+
+```
+flutter run --dart-define-from-file=env.json
+```
+
+## Test
+
+```
+flutter test
+```
+
+## Build
+
+```
+flutter build apk    --release --dart-define-from-file=env.json   # Android APK
+flutter build appbundle --release --dart-define-from-file=env.json   # Play Store
+flutter build ipa    --release --dart-define-from-file=env.json   # App Store
+```
+
+Release signing is configured in `android/app/build.gradle.kts`. Until real
+keys are added it signs with the debug key so `--release` runs locally.

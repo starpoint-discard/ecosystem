@@ -84,10 +84,18 @@ background. All four contrast checks pass.
 Nominatim and OSRM both need an identifying user agent, so `GeoService` sends one
 and throttles itself to their stated request rates.
 
-**`packages/spd_core`.** Design system (`SpdTheme`, `SpdMotion`, `SpdFadeIn`), the
-generated tokens, `Result` and `Failure`, Supabase bootstrap with full Postgres and
-auth error mapping, and the geo stack (`GeoService`, distance, bearing, Ghana Post
-digital address validation, polyline decoding). 27 unit tests, all passing.
+**Each app is fully standalone.** There is no shared package. Every app carries its
+own copy of the foundation under `lib/core/`: design system (`SpdTheme`, `SpdMotion`,
+`SpdFadeIn`), generated tokens and assets, `Result` and `Failure`, Supabase bootstrap
+with full Postgres and auth error mapping, the geo stack (`GeoService`, distance,
+bearing, Ghana Post digital address validation, polyline decoding), and the shared UI
+primitives. Each app also has its own fonts, artwork, `env.json` and README, and
+references no sibling folder, so a directory can be copied out on its own and still
+build, test and release.
+
+Duplication is bounded rather than open ended: `tools/figma-sync` writes
+`tokens.g.dart` and `assets.g.dart` into **both** apps, so the entire design layer is
+generated and cannot drift. Only the hand written core files are genuinely duplicated.
 
 **Both Flutter apps.** Feature-based clean architecture skeleton, Riverpod, go_router,
 and a design system page that doubles as a living style guide and as the Slice 0
@@ -95,10 +103,10 @@ proof that tokens, bundled fonts, Material Symbols and motion all resolve on dev
 
 | Check | Result |
 |-------|--------|
-| `flutter analyze` on all three packages | no issues |
-| `spd_core` unit tests | 27 passed |
-| user app widget tests | 8 passed |
-| rider app widget tests | 8 passed |
+| `flutter analyze` on both apps | no issues |
+| user app tests | 35 passed |
+| rider app tests | 35 passed |
+| cross-app or shared-package references | none |
 | user app debug APK | built |
 | rider app debug APK | built |
 | user app release APK, minified and shrunk | built, 50.4 MB universal |

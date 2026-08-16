@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:spd_core/spd_core.dart';
+import 'package:starpoint_discard_userapp/core/core.dart';
 
 import 'router.dart';
 

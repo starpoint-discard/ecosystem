@@ -24,11 +24,11 @@ const dartWeight = (w) =>
  * resolve to nothing when the style is used from either app rather than from inside
  * spd_core itself.
  */
-const FONT_PACKAGE = 'spd_core';
+const FONT_PACKAGE = null;
 
 function dartTextStyle(name, s) {
   const parts = [
-    `fontFamily: 'packages/${FONT_PACKAGE}/${s.family}'`,
+    FONT_PACKAGE ? `fontFamily: 'packages/${FONT_PACKAGE}/${s.family}'` : `fontFamily: '${s.family}'`,
     `fontSize: ${s.size.toFixed(1)}`,
     `fontWeight: ${dartWeight(s.weight)}`,
   ];
