@@ -59,3 +59,7 @@ env.json
 # Flutter build output
 */build/
 packages/*/build/
+
+# Rendered email output is generated from emails/templates.mjs
+emails/dist/
+emails/preview.html

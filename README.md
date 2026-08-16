@@ -66,7 +66,7 @@ Inter and Poppins bundled rather than fetched at runtime.
 
 ```
 node tools/check-characters.mjs                    # banned characters
-cd starpoint_backend      && npm test              # 163 database, RLS and realtime tests
+cd starpoint_backend      && npm test              # 169 database, RLS and realtime tests
 cd starpoint_discard_userapp  && flutter test      # 77 tests
 cd starpoint_discard_riderapp && flutter test      # 77 tests
 cd starpoint_discard_admin    && npm run typecheck && npm run lint && npm test
@@ -85,10 +85,13 @@ payment settlements or private job messages.
 ## Before launch
 
 See `PROGRESS.md` for the full record, including every deviation from the Figma
-design. Two things need you:
+design.
 
-1. **Custom SMTP.** Supabase's built in email is capped at two messages an hour
-   and cannot be raised without it, which makes sign up unusable in production.
-2. **Rotate the credentials** that were shared in plaintext: the Supabase
-   `service_role` key, database password, S3 secret, Management PAT and Figma
-   PAT.
+**Custom SMTP is configured** (Gmail), so sign up works and the test suite runs
+with nothing skipped. Gmail allows roughly 500 messages a day and is not a
+transactional sender, so move `smtp_*` to a real provider before volume grows.
+
+Still needs you: **rotate the credentials** that were shared in plaintext, which
+now includes the Gmail app password alongside the Supabase `service_role` key,
+database password, S3 secret, Management PAT and Figma PAT. An app password is
+revocable from the Google account security page.

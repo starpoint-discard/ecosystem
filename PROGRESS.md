@@ -1010,3 +1010,73 @@ truncated, and distinct so a rider with both installed can tell them apart.
 Six new tests pin the startup behaviour: that a frame always renders, that a
 configuration error is named as one rather than blamed on the network, that the
 raw error is shown, and that retry actually re-runs the bootstrap.
+
+---
+
+## SMTP configured, and the launch blocker closed
+
+Gmail SMTP is live on the project and **the suite now runs fully green with
+nothing skipped for the first time: 169 tests, 169 pass, 0 skipped.**
+
+The three auth tests that had been skipping since Slice 2 now execute, which is
+the real proof rather than a 200 from a config call: they send several genuine
+confirmation emails in a single run, which the old two-per-hour cap made
+impossible.
+
+| Setting | Value |
+|---|---|
+| Host | `smtp.gmail.com:587` |
+| Sender | `asuleimanxcelsz@gmail.com`, as "Starpoint Discard" |
+| `rate_limit_email_sent` | raised 2 to 100 per hour, which Supabase refused outright before SMTP existed |
+
+The sender address has to match the authenticated mailbox, because Gmail
+rewrites a From that does not and the message then misattributes.
+
+## Email templates
+
+14 templates in `starpoint_backend/emails/`, each written as **both HTML and
+plain text**. The text part is not a courtesy: without it spam filters score the
+message worse, and clients set to refuse HTML show nothing at all.
+
+    npm run emails:preview   render every template into one reviewable page
+    npm run emails:upload    push the six auth templates to the project
+
+Six are Supabase auth templates (confirmation, recovery, magic link, email
+change, invite, reauthentication) and are uploaded to the project. Eight are
+transactional (pickup booked, pickup completed, payment receipt, payment failed,
+subscription active, rider approved, issue resolved, event quote) and are
+rendered by the sending code.
+
+Keeping the source in the repository rather than only in a dashboard textarea is
+what makes them reviewable and diffable.
+
+### Why they are built the way they are
+
+Email is not the web, and designing as though it were is how templates break in
+the clients that matter most.
+
+- **Table based layout.** Flexbox and grid are unreliable across clients; tables
+  are the one primitive every client renders the same way.
+- **The animated masthead is progressive enhancement.** Apple Mail and iOS Mail
+  animate the drifting gradient. Gmail and Outlook strip `@keyframes` entirely
+  and show the solid brand background set inline underneath. Both read as
+  intentional, which is the bar: an animation that breaks the layout when
+  stripped is worse than no animation.
+- **No external images.** Many clients block remote images by default or route
+  them through a proxy, so a template that depends on one arrives broken. The
+  identity is type and colour only.
+- **Preheader text** so the inbox list shows a useful line rather than the first
+  words of the body.
+- **Light mode override** via `prefers-color-scheme`, since a dark-only email
+  looks wrong in a light inbox.
+- **Reduced motion respected.**
+- The one time code is rendered large, monospaced and selectable, because
+  copying it is the single most common thing anyone does with these messages.
+
+### Gmail's limits, which matter at scale
+
+Gmail is fine for launch and testing but is not a transactional sender. A free
+account allows roughly **500 messages a day** (2000 on Workspace), and
+deliverability from a personal mailbox degrades as volume rises. When signups
+outgrow that, move `smtp_*` to a real transactional provider; nothing else has
+to change, since the templates and the code path stay identical.

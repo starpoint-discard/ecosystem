@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="supported-color-schemes" content="dark light" />
+    <title>{{SUBJECT}}</title>
+    <!--
+      Email is not the web. Gmail and Outlook strip most of a <style> block,
+      flexbox and grid are unreliable, and external images are blocked by
+      default in many clients. So this layout is:
+
+        - table based, because tables are the only layout primitive every
+          client renders the same way
+        - inline styled on every element that matters, with the <style> block
+          used only for enhancement that is safe to lose
+        - free of external images, so nothing depends on a proxy or a
+          "display images" click
+
+      The animated gradient below is deliberate progressive enhancement. Apple
+      Mail and iOS Mail animate it; Gmail and Outlook show the solid brand
+      background underneath. Both look intentional, which is the bar: an
+      animation that breaks the layout when stripped is worse than none.
+    -->
+    <style>
+      @media (prefers-color-scheme: light) {
+        .spd-body { background: #f4f4f5 !important; }
+        .spd-card { background: #ffffff !important; }
+        .spd-text { color: #111111 !important; }
+        .spd-muted { color: #52525b !important; }
+        .spd-hairline { border-color: #e4e4e7 !important; }
+        .spd-code { background: #f4f4f5 !important; color: #111111 !important; }
+      }
+
+      /* Stripped by Gmail and Outlook, which fall back to the solid colour
+         already set inline on the same element. */
+      @keyframes spdDrift {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .spd-hero {
+        background-image: linear-gradient(120deg, #111111, #1d2b24, #14304a, #111111);
+        background-size: 300% 300%;
+        animation: spdDrift 12s ease infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spd-hero { animation: none; }
+      }
+
+      @media only screen and (max-width: 620px) {
+        .spd-wrap { width: 100% !important; }
+        .spd-pad { padding-left: 24px !important; padding-right: 24px !important; }
+        .spd-code { font-size: 32px !important; letter-spacing: 8px !important; }
+        .spd-h1 { font-size: 24px !important; }
+      }
+
+      a { text-decoration: none; }
+    </style>
+  </head>
+
+  <body
+    class="spd-body"
+    style="margin:0; padding:0; background:#111111; -webkit-font-smoothing:antialiased;"
+  >
+    <!-- Preheader: the line shown next to the subject in an inbox list. Hidden
+         in the message itself, and padded so the client does not pull body copy
+         in after it. -->
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+      {{PREHEADER}}
+      &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+      style="background:#111111;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+
+          <table role="presentation" class="spd-wrap" width="600" cellpadding="0" cellspacing="0"
+            border="0" style="width:600px; max-width:600px;">
+
+            <!-- Masthead -->
+            <tr>
+              <td class="spd-hero" align="center"
+                style="background:#111111; border-radius:16px 16px 0 0; padding:36px 32px 28px 32px;">
+                <div style="font-family:'Poppins',Helvetica,Arial,sans-serif; font-size:22px;
+                  font-weight:700; letter-spacing:2px; color:#ffffff;">
+                  STARPOINT DISCARD
+                </div>
+                <div style="font-family:Helvetica,Arial,sans-serif; font-size:12px;
+                  color:#aeaaaa; padding-top:6px;">
+                  Your Smart Waste Disposal
+                </div>
+              </td>
+            </tr>
+
+            <!-- Body -->
+            <tr>
+              <td class="spd-card spd-pad"
+                style="background:#1b1b1b; padding:36px 40px 32px 40px;">
+                {{CONTENT}}
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td class="spd-card spd-pad"
+                style="background:#1b1b1b; border-radius:0 0 16px 16px;
+                  padding:0 40px 32px 40px;">
+                <div class="spd-hairline"
+                  style="border-top:1px solid #2f2f2f; padding-top:24px;"></div>
+                <p class="spd-muted"
+                  style="margin:0 0 8px 0; font-family:Helvetica,Arial,sans-serif;
+                    font-size:12px; line-height:20px; color:#8a8a8a;">
+                  {{FOOTER_NOTE}}
+                </p>
+                <p class="spd-muted"
+                  style="margin:0; font-family:Helvetica,Arial,sans-serif; font-size:12px;
+                    line-height:20px; color:#8a8a8a;">
+                  Starpoint Discard, Accra, Ghana<br />
+                  Need help? Reply to this email and a person will read it.
+                </p>
+              </td>
+            </tr>
+
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

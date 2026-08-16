@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Starpoint Discard email templates</title>
+<style>
+  body { margin:0; padding:32px; background:#0a0a0a; color:#eee;
+         font:14px/1.5 Inter,system-ui,sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.note { color:#9a9a9a; margin:0 0 28px; }
+  .grid { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { font-weight:600; margin-bottom:8px; }
+  figcaption span { display:block; font-weight:400; font-size:12px; color:#8a8a8a; }
+  iframe { width:620px; height:760px; border:0; border-radius:12px; background:#111; }
+</style>
+<h1>Email templates</h1>
+<p class="note">
+  Rendered locally. The animated masthead plays in Apple Mail and iOS Mail;
+  Gmail and Outlook strip the keyframes and show the solid brand background,
+  which is the intended fallback.
+</p>
+<div class="grid">
+  <figure>
+    <figcaption>confirmation<span>Your Starpoint Discard code is {{ .Token }}</span></figcaption>
+    <iframe src="./dist/confirmation.html" title="confirmation"></iframe>
+  </figure>
+  <figure>
+    <figcaption>recovery<span>Reset your Starpoint Discard password</span></figcaption>
+    <iframe src="./dist/recovery.html" title="recovery"></iframe>
+  </figure>
+  <figure>
+    <figcaption>magic_link<span>Your Starpoint Discard sign in link</span></figcaption>
+    <iframe src="./dist/magic_link.html" title="magic_link"></iframe>
+  </figure>
+  <figure>
+    <figcaption>email_change<span>Confirm your new email address</span></figcaption>
+    <iframe src="./dist/email_change.html" title="email_change"></iframe>
+  </figure>
+  <figure>
+    <figcaption>invite<span>You have been invited to Starpoint Discard</span></figcaption>
+    <iframe src="./dist/invite.html" title="invite"></iframe>
+  </figure>
+  <figure>
+    <figcaption>reauthentication<span>Confirm it is you</span></figcaption>
+    <iframe src="./dist/reauthentication.html" title="reauthentication"></iframe>
+  </figure>
+  <figure>
+    <figcaption>pickup_booked<span>Pickup {{reference}} is booked</span></figcaption>
+    <iframe src="./dist/pickup_booked.html" title="pickup_booked"></iframe>
+  </figure>
+  <figure>
+    <figcaption>pickup_completed<span>Pickup {{reference}} is complete</span></figcaption>
+    <iframe src="./dist/pickup_completed.html" title="pickup_completed"></iframe>
+  </figure>
+  <figure>
+    <figcaption>payment_receipt<span>Payment received: {{amount}}</span></figcaption>
+    <iframe src="./dist/payment_receipt.html" title="payment_receipt"></iframe>
+  </figure>
+  <figure>
+    <figcaption>payment_failed<span>Your payment did not go through</span></figcaption>
+    <iframe src="./dist/payment_failed.html" title="payment_failed"></iframe>
+  </figure>
+  <figure>
+    <figcaption>subscription_active<span>Your {{plan}} subscription is active</span></figcaption>
+    <iframe src="./dist/subscription_active.html" title="subscription_active"></iframe>
+  </figure>
+  <figure>
+    <figcaption>rider_approved<span>You are approved to ride</span></figcaption>
+    <iframe src="./dist/rider_approved.html" title="rider_approved"></iframe>
+  </figure>
+  <figure>
+    <figcaption>issue_resolved<span>Update on your report {{reference}}</span></figcaption>
+    <iframe src="./dist/issue_resolved.html" title="issue_resolved"></iframe>
+  </figure>
+  <figure>
+    <figcaption>event_quote<span>Your event plan quote: {{quote}}</span></figcaption>
+    <iframe src="./dist/event_quote.html" title="event_quote"></iframe>
+  </figure>
+</div>
