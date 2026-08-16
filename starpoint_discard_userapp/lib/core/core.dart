@@ -11,6 +11,8 @@ export 'auth/auth_models.dart';
 export 'auth/auth_repository.dart';
 export 'core/env.dart';
 export 'core/result.dart';
+export 'data/local_cache.dart';
+export 'data/paging.dart';
 export 'data/supabase_bootstrap.dart';
 export 'design/assets.g.dart';
 export 'design/map.dart';

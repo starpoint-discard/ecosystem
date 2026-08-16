@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -79,6 +80,25 @@ class RequestPickupController extends StateNotifier<RequestPickupState> {
 
   final PickupRepository _repository;
   Timer? _quoteDebounce;
+
+  /// Identifies this booking attempt to the database.
+  ///
+  /// Held for the life of the form and reused across retries, so a double tap
+  /// or a retry after a timeout resolves to the same booking rather than a
+  /// second collection the customer pays for. Regenerated only after a booking
+  /// actually succeeds, since the next one is genuinely a new request.
+  String _requestId = _newRequestId();
+
+  static String _newRequestId() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    // Version 4 UUID: the database column is a uuid, so the shape matters.
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-'
+        '${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
+  }
 
   @override
   void dispose() {
@@ -168,6 +188,7 @@ class RequestPickupController extends StateNotifier<RequestPickupState> {
       paymentMethod: state.paymentMethod,
       addonIds: state.selectedAddonIds.toList(),
       notes: state.notes,
+      clientRequestId: _requestId,
     );
     if (!mounted) return null;
 
@@ -179,6 +200,8 @@ class RequestPickupController extends StateNotifier<RequestPickupState> {
 
   Pickup _finish(Pickup pickup) {
     state = state.copyWith(isSubmitting: false, clearError: true);
+    // The booking landed, so the next submission is a genuinely new request.
+    _requestId = _newRequestId();
     return pickup;
   }
 

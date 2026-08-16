@@ -49,9 +49,10 @@ class AuthUiState {
 }
 
 class AuthController extends StateNotifier<AuthUiState> {
-  AuthController(this._repository) : super(const AuthUiState());
+  AuthController(this._repository, this._cache) : super(const AuthUiState());
 
   final AuthRepository _repository;
+  final LocalCache _cache;
 
   /// Runs an auth call, mapping the outcome onto the UI state.
   ///
@@ -200,12 +201,23 @@ class AuthController extends StateNotifier<AuthUiState> {
     return result.map((_) {});
   });
 
-  Future<bool> signOut() => _run(() => _repository.signOut());
+  Future<bool> signOut() => _run(() async {
+    final result = await _repository.signOut();
+    // One person's pickups, addresses and profile must not be sitting on the
+    // handset when the next person signs in on it. Cleared regardless of the
+    // sign out result, because a failed sign out still ends the session
+    // locally and leaving the data would be worse than clearing it twice.
+    await _cache.clear();
+    return result;
+  });
 
   void clearErrors() => state = state.copyWith(clearError: true);
 }
 
 final authControllerProvider =
     StateNotifierProvider.autoDispose<AuthController, AuthUiState>(
-      (ref) => AuthController(ref.watch(authRepositoryProvider)),
+      (ref) => AuthController(
+        ref.watch(authRepositoryProvider),
+        ref.watch(localCacheProvider),
+      ),
     );

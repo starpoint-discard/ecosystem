@@ -867,3 +867,83 @@ Checked rather than assumed, in the resolved package sources:
 
 The suite remains sensitive to Supabase's two-per-hour email cap, which is the
 same SMTP blocker recorded above.
+
+---
+
+## Cross-cutting concerns
+
+Audited each of the seven against the actual code rather than assumed. Four were
+already in place; three were genuine gaps, and one of those was a live bug.
+
+### Idempotency: was broken, proven and fixed
+
+**A double tap booked two pickups and charged the customer twice.** Demonstrated
+before fixing, with two concurrent `create_pickup` calls producing
+`SPD-5B5AF0` and `SPD-2E3B65`. That is not a rare edge: it is what an impatient
+tap on a slow connection produces, which is the normal case for this service.
+Payments were already guarded by a partial unique index; booking was not.
+
+The fix is a client generated request id, held for the life of the form and
+reused across retries. A partial unique index makes the guarantee real under
+true concurrency, where a read-then-write check would still race, and the insert
+catches `unique_violation` to return the winner's row and hand back the
+subscription allowance it had provisionally consumed.
+
+**Adding the parameter caused a second, worse fault.** `create or replace
+function` matches on signature, so adding `p_client_request_id` produced an
+*overload* rather than replacing the function, and PostgREST refused to call
+either: booking failed outright. Dropped explicitly in `0020`, which also adds a
+guard that raises if either function ever has more than one signature again.
+
+### Caching and local storage: was absent, now built
+
+There was no on-device cache at all. On the connections this service runs on,
+a cold start showing nothing until the network answers is a usability failure
+rather than a polish item.
+
+`LocalCache` stores reference data and list snapshots in `shared_preferences`
+with per-entry expiry. Deliberately not a database: nothing in it is a source of
+truth, and losing it costs one refetch. `cachedFetch` paints from cache first
+and refreshes behind it, and **falls back to cache when the fetch fails**, so an
+offline customer sees what was true last time rather than an error over data
+they can perfectly well read. Cleared on sign out, because one person's pickups
+must not sit on the handset when the next person signs in.
+
+### Lazy loading: was absent, now paged
+
+Every list fetched its full result set. `loadMyPickups` is now paged, requesting
+one extra row to learn whether another page exists without a second count query.
+`InfiniteScroll` triggers on pixels rather than an item index, because rows here
+vary in height. The load-more guards matter more than the fetch: without them a
+fast scroll queues several requests for the same page and appends it repeatedly.
+
+### Debouncing: was partial, now applied where it matters
+
+Only quoting was debounced. The pickup search now debounces too, so typing costs
+one rebuild rather than one per keystroke, and `Debouncer.dispose` cancels
+pending work, because a timer firing into a disposed widget is a crash rather
+than a wasted call.
+
+### Already in place
+
+**State management**: Riverpod throughout the apps with `autoDispose` on
+screen-scoped providers; React Server Components in the admin with client
+components only where interactivity requires them. **Optimized API calls**:
+PostgREST embeds avoid N+1, the dashboard runs its counts as parallel `head`
+queries rather than downloading rows to count them, and routes are cached so
+OSRM is called once per leg rather than per GPS tick. **Clean architecture**:
+`domain / data / presentation` per feature with dependencies pointing inward.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| backend | 169 tests, 166 pass, 3 skipped, 0 fail |
+| user app | analyze `--fatal-infos` clean, 100 tests |
+| rider app | analyze `--fatal-infos` clean, 100 tests |
+| admin | typecheck clean, 6 tests |
+
+23 new app tests cover the primitives directly: expiry, corrupt entries,
+offline fallback, cache isolation on clear, paging state transitions, debounce
+collapsing and cancel-on-dispose, and the scroll trigger not firing on a short
+list.

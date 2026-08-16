@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/core.dart';
 import '../../pickups/data/pickup_repository.dart';
 import '../../pickups/domain/pickup_models.dart';
+import '../../pickups/presentation/manage_pickups_controller.dart';
 import '../data/tracking_repository.dart';
 
 /// Live pickup tracking.
@@ -168,7 +169,7 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
     switch (result) {
       case Ok():
         ref.invalidate(pickupProvider(widget.pickupId));
-        ref.invalidate(myPickupsProvider);
+        ref.invalidate(managePickupsProvider);
         showSpdError(context, 'Pickup ${pickup.reference} cancelled.');
       case Err(:final failure):
         showSpdError(context, failure.message);

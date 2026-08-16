@@ -172,6 +172,7 @@ class PickupRepository {
     List<String> addonIds = const [],
     String? notes,
     List<String> photoPaths = const [],
+    required String clientRequestId,
   }) => guard(() async {
     final row =
         await _client.rpc(
@@ -185,29 +186,52 @@ class PickupRepository {
                 'p_addon_ids': addonIds,
                 'p_notes': notes,
                 'p_photo_paths': photoPaths,
+                // Generated once per attempt and reused on retry, so a double
+                // tap or a retry after a timeout returns the existing booking
+                // rather than creating and charging for a second one.
+                'p_client_request_id': clientRequestId,
               },
             )
             as Map<String, dynamic>;
     return Pickup.fromRow(row);
   });
 
-  Future<Result<List<Pickup>>> loadMyPickups({bool activeOnly = false}) =>
-      guard(() async {
-        var query = _client.from('pickup_requests').select(_pickupSelect);
-        if (activeOnly) {
-          query = query.inFilter('status', [
-            'pending',
-            'claimed',
-            'en_route',
-            'arrived',
-            'collecting',
-          ]);
-        }
-        final rows = await query.order('created_at', ascending: false) as List;
-        return rows
-            .map((r) => Pickup.fromRow(r as Map<String, dynamic>))
-            .toList();
-      });
+  /// One page of the customer's pickups.
+  ///
+  /// Paged rather than unbounded because a long standing customer accumulates
+  /// hundreds, and fetching all of them costs bandwidth on a connection the
+  /// customer pays for by the megabyte. One extra row is requested so the
+  /// caller learns whether another page exists without a second count query.
+  Future<Result<Page<Pickup>>> loadMyPickups({
+    bool activeOnly = false,
+    int offset = 0,
+    int limit = Page.defaultSize,
+  }) => guard(() async {
+    var query = _client.from('pickup_requests').select(_pickupSelect);
+    if (activeOnly) {
+      query = query.inFilter('status', [
+        'pending',
+        'claimed',
+        'en_route',
+        'arrived',
+        'collecting',
+      ]);
+    }
+    final rows =
+        await query
+                .order('created_at', ascending: false)
+                .range(offset, offset + limit)
+            as List;
+
+    final hasMore = rows.length > limit;
+    final page = hasMore ? rows.sublist(0, limit) : rows;
+    return Page(
+      items: page
+          .map((r) => Pickup.fromRow(r as Map<String, dynamic>))
+          .toList(),
+      hasMore: hasMore,
+    );
+  });
 
   Future<Result<Pickup>> loadPickup(String id) => guard(() async {
     final row = await _client
@@ -437,14 +461,85 @@ final pickupRepositoryProvider = Provider<PickupRepository>(
   (ref) => PickupRepository(ref.watch(supabaseClientProvider)),
 );
 
-/// The catalogue rarely changes, so it is fetched once and kept for the session.
+/// The catalogue rarely changes, so it is cached on device and refreshed behind
+/// whatever was shown. Without this the booking screen cannot render its waste
+/// types or prices until the network answers, which on a poor connection means
+/// staring at a spinner before you can even start a booking.
 final catalogueProvider = FutureProvider<PickupCatalogue>((ref) async {
-  final result = await ref.watch(pickupRepositoryProvider).loadCatalogue();
+  final repository = ref.watch(pickupRepositoryProvider);
+  final cache = ref.watch(localCacheProvider);
+
+  final cached = cache.read<PickupCatalogue>(
+    LocalCache.catalogue,
+    (json) => _catalogueFromJson(json as Map<String, dynamic>),
+    maxAge: const Duration(days: 1),
+  );
+
+  final result = await repository.loadCatalogue();
   return switch (result) {
-    Ok(:final value) => value,
-    Err(:final failure) => throw failure,
+    Ok(:final value) => () {
+      cache.write(
+        LocalCache.catalogue,
+        _catalogueToJson(value),
+        ttl: const Duration(days: 1),
+      );
+      return value;
+    }(),
+    // Falling back to cache rather than failing is the point: an offline
+    // customer can still see what the service offers.
+    Err(:final failure) => cached ?? (throw failure),
   };
 });
+
+Map<String, dynamic> _catalogueToJson(PickupCatalogue c) => {
+  'wasteTypes': [
+    for (final w in c.wasteTypes)
+      {
+        'id': w.id,
+        'slug': w.slug,
+        'name': w.name,
+        'description': w.description,
+        'accent_color': w.accentColor,
+        'base_price': w.basePrice,
+      },
+  ],
+  'binSizes': [
+    for (final b in c.binSizes)
+      {
+        'id': b.id,
+        'slug': b.slug,
+        'name': b.name,
+        'capacity_litres': b.capacityLitres,
+        'price_multiplier': b.priceMultiplier,
+      },
+  ],
+  'addons': [
+    for (final a in c.addons)
+      {
+        'id': a.id,
+        'slug': a.slug,
+        'name': a.name,
+        'description': a.description,
+        'price': a.price,
+      },
+  ],
+};
+
+PickupCatalogue _catalogueFromJson(Map<String, dynamic> json) =>
+    PickupCatalogue(
+      wasteTypes: [
+        for (final w in json['wasteTypes'] as List)
+          WasteType.fromRow(w as Map<String, dynamic>),
+      ],
+      binSizes: [
+        for (final b in json['binSizes'] as List)
+          BinSize.fromRow(b as Map<String, dynamic>),
+      ],
+      addons: [
+        for (final a in json['addons'] as List)
+          ServiceAddon.fromRow(a as Map<String, dynamic>),
+      ],
+    );
 
 final addressesProvider = FutureProvider.autoDispose<List<Address>>((
   ref,
@@ -456,7 +551,9 @@ final addressesProvider = FutureProvider.autoDispose<List<Address>>((
   };
 });
 
-final myPickupsProvider = FutureProvider.autoDispose.family<List<Pickup>, bool>(
+/// First page of the customer's pickups. Later pages are pulled by the screen's
+/// own paging controller rather than by widening this provider.
+final myPickupsProvider = FutureProvider.autoDispose.family<Page<Pickup>, bool>(
   (ref, activeOnly) async {
     final result = await ref
         .watch(pickupRepositoryProvider)

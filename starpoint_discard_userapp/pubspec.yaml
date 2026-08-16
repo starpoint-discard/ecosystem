@@ -24,6 +24,8 @@ dependencies:
   geolocator: ^13.0.2
   flutter_local_notifications: ^18.0.1
   intl: ^0.20.0
+  # On-device cache so a cold start paints before the network answers.
+  shared_preferences: ^2.3.5
   # Opens the platform dialler for the support call action.
   url_launcher: ^6.3.1
 

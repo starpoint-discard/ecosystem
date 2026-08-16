@@ -6,8 +6,8 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
-import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
+import 'manage_pickups_controller.dart';
 
 /// Manage Pickups, and Request History behind the same screen.
 ///
@@ -28,20 +28,33 @@ class ManagePickupsPage extends ConsumerStatefulWidget {
 class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
   final _search = TextEditingController();
 
+  /// Filtering runs against loaded pages, but it still rebuilds a long list on
+  /// every keystroke. Debouncing means one rebuild after typing stops rather
+  /// than one per character, and keeps the shape ready for a server side search.
+  final _debouncer = Debouncer();
+  String _query = '';
+
   @override
   void initState() {
     super.initState();
-    _search.addListener(() => setState(() {}));
+    _search.addListener(() {
+      _debouncer.run(() {
+        if (!mounted) return;
+        setState(() => _query = _search.text.trim().toLowerCase());
+      });
+    });
   }
 
   @override
   void dispose() {
+    // Cancelling first: a timer that fires into a disposed widget crashes.
+    _debouncer.dispose();
     _search.dispose();
     super.dispose();
   }
 
   List<Pickup> _filter(List<Pickup> all) {
-    final query = _search.text.trim().toLowerCase();
+    final query = _query;
     if (query.isEmpty) return all;
     return all
         .where(
@@ -55,7 +68,11 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final pickups = ref.watch(myPickupsProvider(!widget.historyMode));
+    final paged = ref.watch(managePickupsProvider(!widget.historyMode));
+    final controller = ref.read(
+      managePickupsProvider(!widget.historyMode).notifier,
+    );
+    final list = _filter(paged.items);
 
     return Scaffold(
       backgroundColor: SpdColors.background,
@@ -87,62 +104,103 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
             child: RefreshIndicator(
               color: SpdColors.textPrimary,
               backgroundColor: SpdColors.surface,
-              onRefresh: () async => ref.invalidate(myPickupsProvider),
-              child: pickups.when(
-                loading: () => const Center(
-                  child: CircularProgressIndicator(
-                    color: SpdColors.textPrimary,
-                  ),
-                ),
-                error: (error, _) => _Empty(
-                  icon: Symbols.cloud_off,
-                  title: 'Could not load your pickups',
-                  body: error is Failure
-                      ? error.message
-                      : 'Pull down to try again.',
-                ),
-                data: (all) {
-                  final list = _filter(all);
-                  if (list.isEmpty) {
-                    return _Empty(
-                      icon: Symbols.inbox,
-                      title: all.isEmpty
-                          ? (widget.historyMode
-                                ? 'No history yet'
-                                : 'No active pickups')
-                          : 'Nothing matches that search',
-                      body: all.isEmpty
-                          ? 'Book a pickup and it will appear here.'
-                          : 'Try a different reference or location.',
-                    );
-                  }
-                  return ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(
-                      SpdSpacing.s20,
-                      0,
-                      SpdSpacing.s20,
-                      SpdSpacing.s40,
-                    ),
-                    itemCount: list.length,
-                    separatorBuilder: (_, __) =>
-                        const SizedBox(height: SpdSpacing.s12),
-                    itemBuilder: (context, index) => SpdFadeIn(
-                      delay: SpdMotion.stagger(index),
-                      child: _PickupCard(
-                        pickup: list[index],
-                        onTap: () => context.push(
-                          '${Routes.trackPickup}/${list[index].id}',
-                        ),
+              onRefresh: controller.loadFirst,
+              child: paged.isLoadingFirst
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: SpdColors.textPrimary,
                       ),
+                    )
+                  : InfiniteScroll(
+                      onLoadMore: controller.loadMore,
+                      child: list.isEmpty
+                          ? _Empty(
+                              icon: paged.error != null
+                                  ? Symbols.cloud_off
+                                  : Symbols.inbox,
+                              title: paged.error != null
+                                  ? 'Could not load your pickups'
+                                  : paged.items.isEmpty
+                                  ? (widget.historyMode
+                                        ? 'No history yet'
+                                        : 'No active pickups')
+                                  : 'Nothing matches that search',
+                              body:
+                                  paged.error ??
+                                  (paged.items.isEmpty
+                                      ? 'Book a pickup and it will appear here.'
+                                      : 'Try a different reference or location.'),
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.fromLTRB(
+                                SpdSpacing.s20,
+                                0,
+                                SpdSpacing.s20,
+                                SpdSpacing.s40,
+                              ),
+                              // One extra row carries the paging footer.
+                              itemCount: list.length + 1,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: SpdSpacing.s12),
+                              itemBuilder: (context, index) {
+                                if (index == list.length) {
+                                  return _PagingFooter(state: paged);
+                                }
+                                return SpdFadeIn(
+                                  delay: SpdMotion.stagger(index),
+                                  child: _PickupCard(
+                                    pickup: list[index],
+                                    onTap: () => context.push(
+                                      '${Routes.trackPickup}/${list[index].id}',
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
                     ),
-                  );
-                },
-              ),
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+/// Foot of the list: a spinner while a page loads, and nothing once the end is
+/// reached, so the customer is never left wondering whether more is coming.
+class _PagingFooter extends StatelessWidget {
+  const _PagingFooter({required this.state});
+
+  final PagedState<Pickup> state;
+
+  @override
+  Widget build(BuildContext context) {
+    if (state.isLoadingMore) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: SpdSpacing.s20),
+        child: Center(
+          child: SizedBox(
+            width: 22,
+            height: 22,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: SpdColors.textPrimary,
+            ),
+          ),
+        ),
+      );
+    }
+    if (state.error != null && state.items.isNotEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s16),
+        child: Text(
+          state.error!,
+          textAlign: TextAlign.center,
+          style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+        ),
+      );
+    }
+    return const SizedBox(height: SpdSpacing.s8);
   }
 }
 

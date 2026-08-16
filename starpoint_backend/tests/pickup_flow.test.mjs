@@ -7,6 +7,7 @@
  */
 import { test, before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import {
   serviceClient,
   createUser,
@@ -169,6 +170,97 @@ describe('booking', () => {
       scheduled_for: new Date(Date.now() + 9 * 3600_000).toISOString(),
     });
     assert.ok(editAgain.status >= 400, 'a claimed pickup must not be editable');
+  });
+});
+
+describe('idempotency', () => {
+  test('two taps with the same key book once, not twice', async () => {
+    const key = randomUUID();
+    const args = { p_client_request_id: key };
+
+    // Concurrent, because that is what an impatient tap on a slow connection
+    // actually produces. A read-then-write check alone would still race here.
+    const [first, second] = await Promise.all([
+      bookPickup(args),
+      bookPickup(args),
+    ]);
+
+    assert.equal(first.status, 200, JSON.stringify(first.data));
+    assert.equal(second.status, 200, JSON.stringify(second.data));
+    assert.equal(
+      first.data.reference,
+      second.data.reference,
+      'both calls must resolve to the same booking',
+    );
+
+    const rows = await serviceClient.select(
+      'pickup_requests',
+      `client_request_id=eq.${key}&select=id`,
+    );
+    assert.equal(rows.data.length, 1, 'a double tap must not charge twice');
+  });
+
+  test('a retry after the fact still returns the original booking', async () => {
+    const key = randomUUID();
+    const first = await bookPickup({ p_client_request_id: key });
+    const retry = await bookPickup({ p_client_request_id: key });
+
+    assert.equal(retry.status, 200);
+    assert.equal(retry.data.id, first.data.id);
+  });
+
+  test('a new key books a genuinely new pickup', async () => {
+    const a = await bookPickup({ p_client_request_id: randomUUID() });
+    const b = await bookPickup({ p_client_request_id: randomUUID() });
+    assert.notEqual(a.data.id, b.data.id, 'deduplication must not swallow real bookings');
+  });
+
+  test('omitting the key still works, so an older client is not broken', async () => {
+    const res = await bookPickup();
+    assert.equal(res.status, 200);
+    assert.ok(res.data.id);
+  });
+
+  test('one customer key does not collide with another customer', async () => {
+    const key = randomUUID();
+    await bookPickup({ p_client_request_id: key });
+
+    // Scoped per user, so the same uuid from a different customer is a
+    // different booking rather than a silent no-op.
+    const theirAddress = await createAddress(customer, {
+      lat: DANSOMAN.lat,
+      lng: DANSOMAN.lng,
+      isDefault: false,
+    });
+    const other = await customer.rpc('create_pickup', {
+      p_address_id: theirAddress.id,
+      p_waste_type_id: catalog.wasteType.id,
+      p_bin_size_id: catalog.binSize.id,
+      p_scheduled_for: new Date(Date.now() + 2 * 3600_000).toISOString(),
+      p_payment_method: 'cash_on_pickup',
+      p_client_request_id: key,
+    });
+    assert.equal(other.status, 200);
+  });
+
+  test('event plans deduplicate on the same terms', async () => {
+    const key = randomUUID();
+    const args = {
+      p_event_type: 'Idempotent wedding',
+      p_location_text: 'Dansoman',
+      p_starts_at: new Date(Date.now() + 7 * 86400_000).toISOString(),
+      p_contact_name: 'Kwabena Nto',
+      p_contact_phone: '+233547499601',
+      p_client_request_id: key,
+    };
+    const [a, b] = await Promise.all([
+      customer.rpc('book_event_plan', args),
+      customer.rpc('book_event_plan', args),
+    ]);
+
+    assert.equal(a.status, 200, JSON.stringify(a.data));
+    assert.equal(b.status, 200, JSON.stringify(b.data));
+    assert.equal(a.data.reference, b.data.reference);
   });
 });
 

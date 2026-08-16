@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:starpoint_discard_riderapp/core/core.dart';
 
 import 'app/app.dart';
@@ -35,7 +36,18 @@ Future<void> main() async {
 
     await initSupabase();
 
-    runApp(const ProviderScope(child: StarpointRiderApp()));
+    // Resolved before the first frame so every consumer reads the cache
+    // synchronously rather than awaiting it in the middle of a build.
+    final preferences = await SharedPreferences.getInstance();
+
+    runApp(
+      ProviderScope(
+        overrides: [
+          localCacheProvider.overrideWithValue(LocalCache(preferences)),
+        ],
+        child: const StarpointRiderApp(),
+      ),
+    );
   }, (error, stack) => _report(error, stack));
 }
 

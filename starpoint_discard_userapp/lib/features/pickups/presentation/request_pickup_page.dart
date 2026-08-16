@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/core.dart';
 import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
+import 'manage_pickups_controller.dart';
 import 'request_pickup_controller.dart';
 
 /// Request a pickup.
@@ -168,7 +169,7 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
     }
     // Refresh the lists the home and manage screens read so the new booking is
     // there when the user arrives rather than one pull-to-refresh later.
-    ref.invalidate(myPickupsProvider);
+    ref.invalidate(managePickupsProvider);
     showSpdError(context, 'Pickup ${pickup.reference} booked.');
     context.pop(pickup);
   }
