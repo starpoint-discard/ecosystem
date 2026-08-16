@@ -19,9 +19,16 @@ function dartColor(hex) {
 const dartWeight = (w) =>
   `FontWeight.w${Math.min(900, Math.max(100, Math.round((w ?? 400) / 100) * 100))}`;
 
+/**
+ * Fonts bundled by a package must be referenced as "packages/<pkg>/<family>", or they
+ * resolve to nothing when the style is used from either app rather than from inside
+ * spd_core itself.
+ */
+const FONT_PACKAGE = 'spd_core';
+
 function dartTextStyle(name, s) {
   const parts = [
-    `fontFamily: '${s.family}'`,
+    `fontFamily: 'packages/${FONT_PACKAGE}/${s.family}'`,
     `fontSize: ${s.size.toFixed(1)}`,
     `fontWeight: ${dartWeight(s.weight)}`,
   ];

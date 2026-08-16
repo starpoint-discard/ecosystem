@@ -9,7 +9,7 @@ Plan of record: `.claude/plans/meticulously-go-through-it-binary-hummingbird.md`
 
 | Slice | Scope | State |
 |-------|-------|-------|
-| 0 | Figma pull, design tokens, scaffolding | design pipeline done, scaffolding in progress |
+| 0 | Figma pull, design tokens, scaffolding | **done and verified** |
 | 1 | Schema, RLS, storage | not started |
 | 2 | Auth end to end | not started |
 | 3 | Request pickup + rider claim | not started |
@@ -64,6 +64,52 @@ household `#d5e7f7`, bulky `#f0d5f7`, industrial `#f7f6d5`, agricultural `#d5f7d
 Type ramp is 13 roles built from the most-used styles (Inter, plus Poppins 14/700 for
 labels). Status colours are not in the file and were chosen to clear 4.5:1 on the dark
 background. All four contrast checks pass.
+
+### Scaffolding, verified
+
+**Open source only.** No proprietary or keyed service is used anywhere in the stack:
+
+| Need | Choice | Licence and cost |
+|------|--------|------------------|
+| Map rendering | `flutter_map` (Leaflet port) | BSD-3, free |
+| Map tiles | OpenFreeMap | free at any volume, no key, self-hostable |
+| Geocoding | Nominatim (OpenStreetMap) | free, attribution and user agent required |
+| Routing and turn by turn | OSRM (FOSSGIS instance) | BSD-2, free, self-hostable |
+| Device location | `geolocator` | MIT |
+| Icons | Material Symbols font | Apache-2.0 |
+| Fonts | Inter and Poppins, bundled | SIL OFL |
+| Notifications | `flutter_local_notifications` + Supabase Realtime | BSD-3 |
+| Error tracking (Slice 8) | GlitchTip, Sentry compatible | self-hostable |
+
+Nominatim and OSRM both need an identifying user agent, so `GeoService` sends one
+and throttles itself to their stated request rates.
+
+**`packages/spd_core`.** Design system (`SpdTheme`, `SpdMotion`, `SpdFadeIn`), the
+generated tokens, `Result` and `Failure`, Supabase bootstrap with full Postgres and
+auth error mapping, and the geo stack (`GeoService`, distance, bearing, Ghana Post
+digital address validation, polyline decoding). 27 unit tests, all passing.
+
+**Both Flutter apps.** Feature-based clean architecture skeleton, Riverpod, go_router,
+and a design system page that doubles as a living style guide and as the Slice 0
+proof that tokens, bundled fonts, Material Symbols and motion all resolve on device.
+
+| Check | Result |
+|-------|--------|
+| `flutter analyze` on all three packages | no issues |
+| `spd_core` unit tests | 27 passed |
+| user app widget tests | 8 passed |
+| rider app widget tests | 8 passed |
+| user app debug APK | built |
+| rider app debug APK | built |
+| user app release APK, minified and shrunk | built, 50.4 MB universal |
+
+Android needed three fixes to build: core library desugaring for
+`flutter_local_notifications`, a `minSdk` floor of 23, and proguard keep rules. The
+release APK is a universal build carrying every ABI; Slice 8 switches releases to an
+app bundle, which cuts the delivered size to roughly a third.
+
+Run either app with `flutter run --dart-define-from-file=../env.json`. `env.json` is
+gitignored; `env.example.json` is the template.
 
 ### Known limits, carried forward
 

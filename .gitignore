@@ -52,3 +52,10 @@ supabase/.temp/
 .DS_Store
 Thumbs.db
 *.log
+
+# Flutter --dart-define-from-file (contains project URL and publishable key)
+env.json
+
+# Flutter build output
+*/build/
+packages/*/build/

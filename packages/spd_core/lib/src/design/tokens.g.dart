@@ -52,7 +52,7 @@ abstract final class SpdColors {
 abstract final class SpdText {
   /// Inter 900 36px, used 31 times in Figma.
   static const TextStyle display = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 36.0,
     fontWeight: FontWeight.w900,
     height: 1.222,
@@ -60,7 +60,7 @@ abstract final class SpdText {
 
   /// Inter 700 24px, used 40 times in Figma.
   static const TextStyle headlineLarge = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 24.0,
     fontWeight: FontWeight.w700,
     height: 1.208,
@@ -68,7 +68,7 @@ abstract final class SpdText {
 
   /// Inter 700 20px, used 49 times in Figma.
   static const TextStyle headlineMedium = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 20.0,
     fontWeight: FontWeight.w700,
     height: 1.200,
@@ -76,7 +76,7 @@ abstract final class SpdText {
 
   /// Inter 600 20px, used 125 times in Figma.
   static const TextStyle headlineSmall = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 20.0,
     fontWeight: FontWeight.w600,
     height: 1.200,
@@ -84,7 +84,7 @@ abstract final class SpdText {
 
   /// Inter 400 20px, used 38 times in Figma.
   static const TextStyle titleLarge = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 20.0,
     fontWeight: FontWeight.w400,
     height: 1.200,
@@ -92,7 +92,7 @@ abstract final class SpdText {
 
   /// Inter 800 16px, used 53 times in Figma.
   static const TextStyle titleMedium = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 16.0,
     fontWeight: FontWeight.w800,
     height: 1.188,
@@ -100,7 +100,7 @@ abstract final class SpdText {
 
   /// Inter 600 16px, used 115 times in Figma.
   static const TextStyle titleSmall = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 16.0,
     fontWeight: FontWeight.w600,
     height: 1.188,
@@ -108,7 +108,7 @@ abstract final class SpdText {
 
   /// Inter 400 16px, used 73 times in Figma.
   static const TextStyle bodyLarge = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 16.0,
     fontWeight: FontWeight.w400,
     height: 1.188,
@@ -116,7 +116,7 @@ abstract final class SpdText {
 
   /// Inter 600 15px, used 49 times in Figma.
   static const TextStyle bodyMedium = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 15.0,
     fontWeight: FontWeight.w600,
     height: 1.200,
@@ -124,7 +124,7 @@ abstract final class SpdText {
 
   /// Inter 400 15px, used 67 times in Figma.
   static const TextStyle bodySmall = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 15.0,
     fontWeight: FontWeight.w400,
     height: 1.200,
@@ -132,7 +132,7 @@ abstract final class SpdText {
 
   /// Poppins 700 14px, used 127 times in Figma.
   static const TextStyle labelLarge = TextStyle(
-    fontFamily: 'Poppins',
+    fontFamily: 'packages/spd_core/Poppins',
     fontSize: 14.0,
     fontWeight: FontWeight.w700,
     height: 1.500,
@@ -140,7 +140,7 @@ abstract final class SpdText {
 
   /// Inter 600 13px, used 51 times in Figma.
   static const TextStyle labelMedium = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 13.0,
     fontWeight: FontWeight.w600,
     height: 1.231,
@@ -148,7 +148,7 @@ abstract final class SpdText {
 
   /// Inter 500 12px, used 30 times in Figma.
   static const TextStyle labelSmall = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'packages/spd_core/Inter',
     fontSize: 12.0,
     fontWeight: FontWeight.w500,
     height: 1.250,

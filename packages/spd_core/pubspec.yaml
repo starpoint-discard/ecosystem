@@ -1,0 +1,72 @@
+name: spd_core
+description: Shared design system, Supabase wiring, domain models and auth for the Starpoint Discard user and rider apps.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Backend. Supabase is the security boundary, so clients talk to PostgREST,
+  # Realtime and Storage directly rather than through an API tier.
+  supabase_flutter: ^2.8.0
+
+  # State and dependency injection. Riverpod covers both, so no separate
+  # service locator is needed.
+  flutter_riverpod: ^2.6.1
+
+  # The Figma file uses Google Material Symbols throughout. This ships the font
+  # so all 26 symbols render without bundling a single SVG.
+  material_symbols_icons: ^4.2799.0
+
+  # Mapping stack, deliberately all free and open source with no vendor keys.
+  # flutter_map is the Leaflet port (BSD-3) and renders OpenStreetMap data; tiles
+  # come from OpenFreeMap, which is free for any volume and self-hostable, so
+  # there is no API key, no quota and no billing risk.
+  flutter_map: ^8.1.1
+  flutter_map_cancellable_tile_provider: ^3.1.0
+  latlong2: ^0.9.1
+  geolocator: ^13.0.2
+
+  # Local notification presentation (BSD-3). Delivery rides on Supabase Realtime,
+  # so no proprietary push service is required for the app to work in foreground.
+  flutter_local_notifications: ^18.0.1
+
+  intl: ^0.20.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  # Fonts are bundled rather than fetched at runtime: google_fonts would make
+  # first paint depend on the network, which is wrong for an app used in the
+  # field with patchy connectivity.
+  fonts:
+    # Inter ships only as a variable font. Declaring the one file per weight lets
+    # Flutter drive the wght axis, so ordinary FontWeight values keep working and
+    # the design's 400 through 900 range is covered by a single 857 KB asset.
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 800
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 900
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
