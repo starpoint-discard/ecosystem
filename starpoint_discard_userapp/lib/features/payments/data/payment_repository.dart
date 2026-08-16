@@ -173,6 +173,8 @@ class PaymentRepository {
     String description = '',
     DateTime? endsAt,
     int? attendees,
+    double? latitude,
+    double? longitude,
   }) => guard(() async {
     final phone = GhanaPhone.normalise(contactPhone);
     if (phone == null) {
@@ -194,6 +196,10 @@ class PaymentRepository {
                 'p_description': description,
                 'p_ends_at': endsAt?.toUtc().toIso8601String(),
                 'p_attendees': attendees,
+                // Only sent together: the function stores a point or nothing,
+                // and half a coordinate pair would be worse than none.
+                'p_lat': longitude == null ? null : latitude,
+                'p_lng': latitude == null ? null : longitude,
               },
             )
             as Map<String, dynamic>;

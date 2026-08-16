@@ -1127,3 +1127,109 @@ the rest rather than left to a dashboard toggle nobody remembers.
 
 Eight auth templates now live on the project, all carrying the logo and their
 own subjects, verified by reading the config back.
+
+---
+
+## Maps fixed, and address autocomplete built
+
+Reported: maps not working anywhere, and address fields should suggest places as
+the user types.
+
+### The maps were pointed at the wrong kind of tile
+
+`SPD_TILE_URL` defaulted to `tiles.openfreemap.org/planet/{z}/{x}/{y}.png`.
+OpenFreeMap serves **vector** tiles only. Every raster request came back
+**HTTP 200 with a zero byte body**, so flutter_map handed nothing to the Android
+image decoder, which is the whole of the reported log:
+
+```
+Failed to create image decoder with message 'unimplemented'
+Exception: Invalid image data
+```
+
+repeated once per tile, forever, on every screen with a map.
+
+Three things made this survive a full build and test pass:
+
+1. **The status code said success.** No error handling anywhere in the stack
+   looks past a 200, so nothing retried, logged or reported.
+2. **`errorTileCallback` was empty.** The one hook that could have surfaced it
+   discarded every failure.
+3. **A blank grey map is plausible.** It reads as "no data here" rather than
+   "this is broken".
+
+**Fixed** by moving to CARTO's `dark_all` basemap, which renders the same
+OpenStreetMap data, needs no key, and is dark so the map sits inside the palette
+instead of fighting it. `{s}` spreads load over four hosts and `{r}` requests
+@2x tiles on dense screens, so the map is no longer the one soft thing on a
+sharp display. Verified live to zoom 20 over Accra.
+
+Also fixed alongside it:
+
+- `errorTileCallback` now counts failures and, after six consecutive ones, logs
+  once with the configured URL and shows a small "Map not loading" notice. A
+  blank map now explains itself.
+- `maxNativeZoom` raised from 19 to 20, which the source serves.
+- Attribution reads from `SpdEnv.tileAttribution` and credits CARTO as well as
+  OpenStreetMap, which both licences require. Pointing the app at another source
+  can no longer leave it crediting one it stopped using.
+
+Nominatim and OSRM were checked at the same time and were working correctly.
+Only the tile source was broken.
+
+### The test that would have caught it
+
+`starpoint_backend/tests/geo_services.test.mjs`, 9 tests. It reads the configured
+URLs **out of `env.dart`** rather than restating them, fetches a real tile over
+Accra, and asserts the bytes carry a PNG, JPEG or WebP signature and exceed a
+kilobyte. Subdomains, the @2x variant and zoom 20 are each fetched too.
+
+Confirmed to fail against the old configuration and pass against the new one, so
+it is a check that can actually fail. An earlier draft of the zoom test asserted
+only `status === 200` and passed against the broken source; it now reads the
+body, because a check that cannot fail is worse than no check.
+
+### Address autocomplete
+
+`GeoService.search` existed and worked, and had **no callers**. Every address
+field was free text or worse:
+
+- **Request Pickup**: the "search bar" was a label that opened a list of already
+  saved addresses. There was no way to add one, so a new account could not
+  save a first address and therefore **could not book at all**. The "Add an
+  address" button opened the same list and reported that it was empty.
+- **Event Plan**: a plain text field. `book_event_plan` has always accepted
+  `p_lat` and `p_lng`, but the screen never sent them, so every event was stored
+  with a null location and no crew could be routed from the record.
+
+**Built** `SpdAddressField` in `core/geo/`, shared by both apps. The visible part
+is a suggestion list; the part that matters is underneath:
+
+- **Debounced** at 400 ms, so a ten letter street costs one request rather than
+  ten. Nominatim's usage policy asks for at most one request a second.
+- **Sequenced.** A response for a superseded query is dropped. Without this, a
+  slow "Osu" can overwrite the results for "Osu Oxford Street" and show the user
+  results for text they have already typed past.
+- **Floored at three characters**, below which results are meaningless and the
+  request is pure cost.
+- **Use my current location**, which reverse geocodes so the user can read a
+  street name and confirm it is right.
+- Empty, error and pending states, since a silent empty list reads as broken.
+
+Wired into both address fields. Request Pickup's sheet now searches, shows the
+picked place for confirmation, takes an optional Ghana Post digital address, and
+saves through the existing `saveAddress`, making the first address reachable.
+Event Plan now sends coordinates with the booking.
+
+`address_field_test.dart`, 10 tests in each app, covers the debounce collapse,
+the stale response guard, selection reporting coordinates, and that a pending
+search after disposal cannot crash the screen the user moved to. Writing them
+surfaced a real defect: the suggestion list painted its own background over the
+`ListTile`s, which suppressed the tap ripple, so a tap gave no feedback at all.
+
+### Verified
+
+- 178 backend tests, 0 skipped
+- 116 tests in each Flutter app, both analyze clean
+- Admin lints and builds
+- 299 tracked files, no banned characters

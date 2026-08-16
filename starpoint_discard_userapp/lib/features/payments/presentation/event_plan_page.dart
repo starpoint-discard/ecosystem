@@ -32,6 +32,13 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
   bool _isSubmitting = false;
   Map<String, String> _errors = const {};
 
+  /// Coordinates for the venue, when the user picked it from a suggestion.
+  ///
+  /// `book_event_plan` has always accepted a latitude and longitude, but the
+  /// screen only ever sent free text, so every event was stored with a null
+  /// location and nobody could route a crew to it from the record alone.
+  GeoPlace? _place;
+
   @override
   void initState() {
     super.initState();
@@ -122,6 +129,8 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
           contactName: _contactName.text,
           contactPhone: _contactPhone.text,
           attendees: int.tryParse(_attendees.text.trim()),
+          latitude: _place?.position.latitude,
+          longitude: _place?.position.longitude,
         );
     if (!mounted) return;
     setState(() => _isSubmitting = false);
@@ -173,11 +182,15 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
             enabled: !_isSubmitting,
           ),
           const SizedBox(height: SpdSpacing.s20),
-          _Field(
+          SpdAddressField(
             label: 'Input location',
             hint: 'Where is it being held?',
-            controller: _location,
+            initialText: _location.text,
             enabled: !_isSubmitting,
+            onSelected: (place) => setState(() {
+              _place = place;
+              _location.text = place.label;
+            }),
           ),
           const SizedBox(height: SpdSpacing.s20),
           _ScheduleField(

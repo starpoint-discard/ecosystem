@@ -277,14 +277,99 @@ class _AddressPicker extends ConsumerWidget {
   }
 
   Future<void> _showAddressSheet(BuildContext context, WidgetRef ref) async {
-    final list = addresses.valueOrNull ?? const <Address>[];
-    if (!context.mounted) return;
-
-    await showModalBottomSheet<void>(
+    final chosen = await showModalBottomSheet<Address>(
       context: context,
       backgroundColor: SpdColors.surface,
       showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
+      // The sheet holds a search field, so it has to sit above the keyboard
+      // and be able to grow rather than being pinned to half the screen.
+      isScrollControlled: true,
+      builder: (sheetContext) => _AddressSheet(
+        saved: addresses.valueOrNull ?? const <Address>[],
+        selectedId: selected?.id,
+      ),
+    );
+    if (chosen != null) onSelect(chosen);
+  }
+}
+
+/// Choose where to collect from: search anywhere, or reuse a saved address.
+///
+/// This replaces a list that could only ever show addresses the user already
+/// had, with no way to add one. A new account therefore had no route to its
+/// first address and so could not book at all: the "Add an address" button
+/// opened the same list and reported that it was empty.
+class _AddressSheet extends ConsumerStatefulWidget {
+  const _AddressSheet({required this.saved, required this.selectedId});
+
+  final List<Address> saved;
+  final String? selectedId;
+
+  @override
+  ConsumerState<_AddressSheet> createState() => _AddressSheetState();
+}
+
+class _AddressSheetState extends ConsumerState<_AddressSheet> {
+  final _digitalAddress = TextEditingController();
+
+  GeoPlace? _picked;
+  bool _isSaving = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _digitalAddress.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final place = _picked;
+    if (place == null) return;
+
+    setState(() {
+      _isSaving = true;
+      _error = null;
+    });
+
+    final result = await ref
+        .read(pickupRepositoryProvider)
+        .saveAddress(
+          label: place.shortLabel,
+          position: place.position,
+          digitalAddress: _digitalAddress.text,
+          street: place.street ?? '',
+          locality: place.locality ?? '',
+          region: place.region ?? '',
+          // The first address a user saves becomes their default, so the next
+          // booking needs no taps at all.
+          isDefault: widget.saved.isEmpty,
+        );
+    if (!mounted) return;
+
+    switch (result) {
+      case Ok(:final value):
+        // The saved list is stale the moment this returns, and the request
+        // screen reads it to show the address under the map.
+        ref.invalidate(addressesProvider);
+        Navigator.of(context).pop(value);
+      case Err(:final failure):
+        setState(() {
+          _isSaving = false;
+          _error = failure.message;
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final place = _picked;
+
+    return Padding(
+      // Lifts the sheet clear of the keyboard while the search field has focus.
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: SafeArea(
         child: ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(
@@ -296,41 +381,108 @@ class _AddressPicker extends ConsumerWidget {
           children: [
             Text('Pickup location', style: SpdText.headlineSmall),
             const SizedBox(height: SpdSpacing.s16),
-            for (final address in list)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  address.isDefault ? Symbols.home : Symbols.location_on,
-                  color: SpdColors.textPrimary,
+            SpdAddressField(
+              label: '',
+              hint: 'Search for a place or street',
+              enabled: !_isSaving,
+              onSelected: (value) => setState(() {
+                _picked = value;
+                _error = null;
+              }),
+            ),
+            if (place != null) ...[
+              const SizedBox(height: SpdSpacing.s16),
+              _PickedPlace(place: place),
+              const SizedBox(height: SpdSpacing.s16),
+              SpdTextField(
+                label: 'Digital address (optional)',
+                hint: 'GA-183-9425',
+                controller: _digitalAddress,
+                enabled: !_isSaving,
+                errorText: _error,
+                textCapitalization: TextCapitalization.characters,
+              ),
+              const SizedBox(height: SpdSpacing.s16),
+              SpdPrimaryButton(
+                label: 'Save and use this address',
+                isLoading: _isSaving,
+                onPressed: _save,
+              ),
+            ],
+            if (widget.saved.isNotEmpty) ...[
+              const SizedBox(height: SpdSpacing.s24),
+              Text(
+                'Saved addresses',
+                style: SpdText.titleMedium.copyWith(fontSize: 16),
+              ),
+              for (final address in widget.saved)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    address.isDefault ? Symbols.home : Symbols.location_on,
+                    color: SpdColors.textPrimary,
+                  ),
+                  title: Text(address.label, style: SpdText.titleSmall),
+                  subtitle: Text(
+                    address.summary,
+                    style: SpdText.bodySmall.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
+                  ),
+                  trailing: widget.selectedId == address.id
+                      ? const Icon(
+                          Symbols.check_circle,
+                          fill: 1,
+                          color: SpdColors.success,
+                        )
+                      : null,
+                  onTap: _isSaving
+                      ? null
+                      : () => Navigator.of(context).pop(address),
                 ),
-                title: Text(address.label, style: SpdText.titleSmall),
-                subtitle: Text(
-                  address.summary,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Confirmation of what the user just picked, so saving is never a guess.
+class _PickedPlace extends StatelessWidget {
+  const _PickedPlace({required this.place});
+
+  final GeoPlace place;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(SpdSpacing.s16),
+      decoration: BoxDecoration(
+        color: SpdColors.neutral850,
+        borderRadius: BorderRadius.circular(SpdRadius.r15),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Symbols.location_on, fill: 1, color: SpdColors.success),
+          const SizedBox(width: SpdSpacing.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(place.shortLabel, style: SpdText.titleSmall),
+                const SizedBox(height: SpdSpacing.s4),
+                Text(
+                  place.label,
                   style: SpdText.bodySmall.copyWith(
                     color: SpdColors.textSecondary,
                   ),
                 ),
-                trailing: selected?.id == address.id
-                    ? const Icon(
-                        Symbols.check_circle,
-                        fill: 1,
-                        color: SpdColors.success,
-                      )
-                    : null,
-                onTap: () {
-                  onSelect(address);
-                  Navigator.of(sheetContext).pop();
-                },
-              ),
-            if (list.isEmpty)
-              Text(
-                'You have no saved addresses yet.',
-                style: SpdText.bodyMedium.copyWith(
-                  color: SpdColors.textSecondary,
-                ),
-              ),
-          ],
-        ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

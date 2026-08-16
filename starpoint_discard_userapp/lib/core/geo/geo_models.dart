@@ -28,6 +28,16 @@ class GeoPlace {
   /// alongside the street address because it is how addresses are given locally.
   final String? digitalAddress;
 
+  /// The name to lead a suggestion with.
+  ///
+  /// Nominatim's full label runs to seven comma separated parts, down to the
+  /// municipal district and the country, which is unreadable as a list title.
+  /// The first part is the place itself, which is what someone scans for.
+  String get shortLabel {
+    final head = label.split(',').first.trim();
+    return head.isEmpty ? label : head;
+  }
+
   GeoPlace copyWith({String? digitalAddress}) => GeoPlace(
     position: position,
     label: label,

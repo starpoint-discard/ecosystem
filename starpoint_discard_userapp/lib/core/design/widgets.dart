@@ -21,6 +21,7 @@ class SpdTextField extends StatelessWidget {
     this.controller,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
     this.obscureText = false,
     this.enabled = true,
     this.autofillHints,
@@ -38,6 +39,9 @@ class SpdTextField extends StatelessWidget {
   final TextEditingController? controller;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+
+  /// Used by the digital address field, which is always written in capitals.
+  final TextCapitalization textCapitalization;
   final bool obscureText;
   final bool enabled;
   final Iterable<String>? autofillHints;
@@ -63,6 +67,7 @@ class SpdTextField extends StatelessWidget {
           focusNode: focusNode,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
+          textCapitalization: textCapitalization,
           obscureText: obscureText,
           enabled: enabled,
           autofillHints: autofillHints,

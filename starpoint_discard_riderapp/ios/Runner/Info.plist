@@ -66,7 +66,15 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>UIStatusBarHidden</key>
+		<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Starpoint Discard uses your location to show you nearby pickup jobs and to navigate you to each collection.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Starpoint Discard shares your location with the customer while a pickup is in progress, including when the app is in the background, so they can track your arrival.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
 </plist>

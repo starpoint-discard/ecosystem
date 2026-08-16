@@ -18,12 +18,35 @@ class SpdEnv {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
-  /// Tile source for every map in both apps. OpenFreeMap serves OpenStreetMap
-  /// data with no API key, no quota and no billing, and can be self-hosted if
-  /// the project ever wants to stop depending on a third party.
+  /// Tile source for every map in both apps.
+  ///
+  /// This must be a *raster* endpoint. The previous default pointed at
+  /// OpenFreeMap, which serves vector tiles only: every request came back
+  /// HTTP 200 with an empty body, so the image decoder was handed zero bytes
+  /// and every map on every screen stayed blank while the log filled with
+  /// "Invalid image data". A 200 with nothing in it is the worst kind of
+  /// failure, because no status code check can see it.
+  ///
+  /// CARTO renders the same OpenStreetMap data, needs no key, and is dark, so
+  /// the map sits inside the app's palette instead of fighting it. `{s}`
+  /// spreads load over four hosts and `{r}` asks for the @2x tile on dense
+  /// screens. Override SPD_TILE_URL to self host; see README for the volume
+  /// ceiling that applies to the public endpoint.
   static const tileUrlTemplate = String.fromEnvironment(
     'SPD_TILE_URL',
-    defaultValue: 'https://tiles.openfreemap.org/planet/{z}/{x}/{y}.png',
+    defaultValue:
+        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  );
+
+  /// Hosts `{s}` cycles through. Empty for sources that do not shard, which is
+  /// why it is configurable alongside the template rather than hardcoded.
+  static const tileSubdomains = <String>['a', 'b', 'c', 'd'];
+
+  /// Credit drawn over every map. OpenStreetMap's licence and CARTO's terms
+  /// both require it, so this is a condition of use rather than a nicety.
+  static const tileAttribution = String.fromEnvironment(
+    'SPD_TILE_ATTRIBUTION',
+    defaultValue: 'OpenStreetMap, CARTO',
   );
 
   /// Forward and reverse geocoding. Nominatim is the OpenStreetMap service and

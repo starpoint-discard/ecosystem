@@ -56,9 +56,38 @@ agree. Settling a payment is closed to clients entirely.
 machine and writes an immutable audit row on every transition, so a client
 cannot skip a step and no code path can forget to record one.
 
-**Everything is open source with no vendor keys**: flutter_map over OpenFreeMap
-tiles, Nominatim geocoding, OSRM routing, geolocator, Material Symbols, and
+**Everything is open source with no vendor keys**: flutter_map over CARTO's dark
+basemap, Nominatim geocoding, OSRM routing, geolocator, Material Symbols, and
 Inter and Poppins bundled rather than fetched at runtime.
+
+### Map tiles
+
+All three services render OpenStreetMap data and need no key. Each is
+overridable at build time so any of them can be self hosted without touching
+app code:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `SPD_TILE_URL` | CARTO `dark_all` | Raster basemap |
+| `SPD_NOMINATIM_URL` | `nominatim.openstreetmap.org` | Address search |
+| `SPD_OSRM_URL` | `routing.openstreetmap.de/routed-car` | Rider routing |
+
+Two things to know before this carries real traffic.
+
+**`SPD_TILE_URL` must be a raster endpoint.** flutter_map decodes tile bytes as
+an image. The original default pointed at OpenFreeMap, which serves vector
+tiles only and answered every raster request with HTTP 200 and an empty body:
+every map in the product rendered blank while the status code said success.
+`starpoint_backend/tests/geo_services.test.mjs` now fetches a real tile over
+Accra and asserts the bytes decode, which is the only kind of check that catches
+this.
+
+**The public endpoints are free but not unmetered.** CARTO's basemaps and the
+public Nominatim and OSRM instances all carry fair use limits that a busy
+ride hailing style service will eventually exceed. None of them will invoice
+you; they will rate limit or block, which looks like the map breaking. Before
+volume grows, self host or move to a paid provider and set the three variables
+above. Nothing else has to change.
 
 ## Verification
 
@@ -66,9 +95,9 @@ Inter and Poppins bundled rather than fetched at runtime.
 
 ```
 node tools/check-characters.mjs                    # banned characters
-cd starpoint_backend      && npm test              # 169 database, RLS and realtime tests
-cd starpoint_discard_userapp  && flutter test      # 77 tests
-cd starpoint_discard_riderapp && flutter test      # 77 tests
+cd starpoint_backend      && npm test              # 178 database, RLS, realtime and geo tests
+cd starpoint_discard_userapp  && flutter test      # 116 tests
+cd starpoint_discard_riderapp && flutter test      # 116 tests
 cd starpoint_discard_admin    && npm run typecheck && npm run lint && npm test
 ```
 
