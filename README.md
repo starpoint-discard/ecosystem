@@ -89,6 +89,33 @@ you; they will rate limit or block, which looks like the map breaking. Before
 volume grows, self host or move to a paid provider and set the three variables
 above. Nothing else has to change.
 
+## Administrators
+
+There is no way to make an admin from any of the three apps, by design. The sign
+up trigger writes `role = 'user'` unconditionally and ignores client supplied
+metadata, because anything else would let a stranger grant themselves the
+operations console during sign up. Elevating a role needs the service role key,
+so it happens here:
+
+```
+cd starpoint_backend
+node scripts/admin.mjs list
+node scripts/admin.mjs promote <email>   # they signed up already: usual case
+node scripts/admin.mjs create <email>    # no account yet: the first admin
+node scripts/admin.mjs invite <email>    # create, then email a set-password link
+node scripts/admin.mjs revoke <email>
+```
+
+`revoke` refuses to remove the last administrator, since that locks everyone out
+of the console and the only way back is this script.
+
+`node scripts/admin.mjs prune` deletes the accounts the test suite leaves behind.
+`cleanup()` runs in an `after` hook, so a suite that fails, times out or is
+interrupted never reaches it, and those users stay on the project. Some of them
+hold the admin or rider role, because the policy tests need something to test
+against. Run `prune:dry` first to see what would go; only the generated
+`spdtest_<uuid>@example.com` pattern is ever matched.
+
 ## Verification
 
 `.github/workflows/ci.yml` runs all of it. Locally:

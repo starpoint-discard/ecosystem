@@ -13,7 +13,10 @@
     "test:rls": "node --test tests/rls.test.mjs",
     "emails:build": "node scripts/emails.mjs build",
     "emails:preview": "node scripts/emails.mjs preview",
-    "emails:upload": "node scripts/emails.mjs upload"
+    "emails:upload": "node scripts/emails.mjs upload",
+    "admin": "node scripts/admin.mjs",
+    "admin:list": "node scripts/admin.mjs list",
+    "admin:prune": "node scripts/admin.mjs prune"
   },
   "engines": {
     "node": ">=20"
