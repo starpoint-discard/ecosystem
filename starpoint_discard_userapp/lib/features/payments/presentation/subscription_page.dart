@@ -77,10 +77,12 @@ class SubscriptionPage extends ConsumerWidget {
                   child: _PlanCard(
                     plan: plan,
                     isCurrent: current.valueOrNull?.planId == plan.id,
-                    // One live subscription at a time, which is what the
-                    // database enforces too.
-                    canSubscribe: current.valueOrNull == null,
-                    onSubscribe: () => _subscribe(context, ref, plan),
+                    // Only a paid up subscription locks the others. An unpaid
+                    // one must stay switchable: choosing a plan created a
+                    // past_due row, and disabling every card on the strength of
+                    // it left the wrong choice permanent with no way back.
+                    canSubscribe: _canChoose(current.valueOrNull),
+                    onSubscribe: () => _choose(context, ref, plan, current),
                   ),
                 ),
               ),
@@ -90,11 +92,41 @@ class SubscriptionPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _subscribe(
+  /// Whether the plan cards should still be tappable.
+  ///
+  /// An unpaid subscription is a choice in progress, not a commitment, so it
+  /// must not lock the list. Only a paid one does, which is also the only state
+  /// the database refuses to subscribe over.
+  static bool _canChoose(Subscription? current) =>
+      current == null || current.status == SubscriptionStatus.pastDue;
+
+  /// Picks a plan, replacing an unpaid choice if there is one.
+  Future<void> _choose(
     BuildContext context,
     WidgetRef ref,
     SubscriptionPlan plan,
+    AsyncValue<Subscription?> current,
   ) async {
+    final pending = current.valueOrNull;
+
+    if (pending != null) {
+      if (pending.planId == plan.id) return;
+      final confirmed = await _confirmSwitch(context, pending, plan);
+      if (confirmed != true || !context.mounted) return;
+
+      // Cancel before subscribing, and not only for tidiness. The unique index
+      // covers active rows only, so a second past_due row is insertable, and
+      // loadMySubscription reads with maybeSingle and would then throw.
+      final cancelled = await ref
+          .read(paymentRepositoryProvider)
+          .cancelSubscription(pending.id);
+      if (!context.mounted) return;
+      if (cancelled case Err(:final failure)) {
+        showSpdError(context, failure.message);
+        return;
+      }
+    }
+
     final result = await ref.read(paymentRepositoryProvider).subscribe(plan.id);
     if (!context.mounted) return;
 
@@ -105,9 +137,37 @@ class SubscriptionPage extends ConsumerWidget {
         // payment sheet opens straight away.
         await _pay(context, ref, value);
       case Err(:final failure):
+        ref.invalidate(mySubscriptionProvider);
         showSpdError(context, failure.message);
     }
   }
+
+  Future<bool?> _confirmSwitch(
+    BuildContext context,
+    Subscription pending,
+    SubscriptionPlan plan,
+  ) => showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: SpdColors.surface,
+      title: Text('Switch to ${plan.name}?', style: SpdText.headlineSmall),
+      content: Text(
+        'Your unpaid ${pending.planName.isEmpty ? 'plan' : pending.planName} '
+        'will be dropped and nothing has been charged for it.',
+        style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Keep it'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Switch'),
+        ),
+      ],
+    ),
+  );
 
   Future<void> _pay(
     BuildContext context,
@@ -132,15 +192,24 @@ class SubscriptionPage extends ConsumerWidget {
     WidgetRef ref,
     Subscription subscription,
   ) async {
+    // An unpaid plan has no period to keep, so promising one would be a lie.
+    final isUnpaid = subscription.status == SubscriptionStatus.pastDue;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: SpdColors.surface,
-        title: Text('Cancel subscription?', style: SpdText.headlineSmall),
+        title: Text(
+          isUnpaid ? 'Discard this plan?' : 'Cancel subscription?',
+          style: SpdText.headlineSmall,
+        ),
         content: Text(
-          'You keep your plan until '
-          '${DateFormat('d MMMM').format(subscription.currentPeriodEnd)}, '
-          'and it will not renew after that.',
+          isUnpaid
+              ? 'Nothing has been charged. You can choose another plan straight '
+                    'away.'
+              : 'You keep your plan until '
+                    '${DateFormat('d MMMM').format(subscription.currentPeriodEnd)}, '
+                    'and it will not renew after that.',
           style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
         ),
         actions: [
@@ -151,7 +220,7 @@ class SubscriptionPage extends ConsumerWidget {
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: FilledButton.styleFrom(backgroundColor: SpdColors.danger),
-            child: const Text('Cancel'),
+            child: Text(isUnpaid ? 'Discard' : 'Cancel'),
           ),
         ],
       ),
@@ -166,7 +235,12 @@ class SubscriptionPage extends ConsumerWidget {
     switch (result) {
       case Ok():
         ref.invalidate(mySubscriptionProvider);
-        showSpdError(context, 'Your subscription will not renew.');
+        showSpdError(
+          context,
+          isUnpaid
+              ? 'Discarded. Choose another plan below.'
+              : 'Your subscription will not renew.',
+        );
       case Err(:final failure):
         showSpdError(context, failure.message);
     }
@@ -231,13 +305,33 @@ class _CurrentSubscription extends StatelessWidget {
             style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
           ),
           const SizedBox(height: SpdSpacing.s16),
-          if (needsPayment)
+          if (needsPayment) ...[
             SpdPrimaryButton(
               label: 'Pay GHS ${subscription.price.toStringAsFixed(2)}',
               height: 48,
               onPressed: onPay,
-            )
-          else
+            ),
+            const SizedBox(height: SpdSpacing.s8),
+            // Cancel used to be hidden in exactly this state, which is the one
+            // state a user needs it: chosen but unpaid, with every other plan
+            // card disabled and no way back.
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Not the right plan? Pick another below.',
+                    style: SpdText.labelMedium.copyWith(
+                      color: SpdColors.textSecondary,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: onCancel,
+                  child: const Text('Discard'),
+                ),
+              ],
+            ),
+          ] else
             OutlinedButton(
               onPressed: onCancel,
               child: const Text('Cancel subscription'),
@@ -347,7 +441,17 @@ class _PlanCard extends StatelessWidget {
           ],
           const SizedBox(height: SpdSpacing.s16),
           SpdPrimaryButton(
-            label: isCurrent ? 'Your current plan' : 'Choose ${plan.name}',
+            // Every plan button reads the same, so the plan id is what tells
+            // them apart to a test or a screen reader.
+            key: ValueKey('choose-${plan.id}'),
+            // "Choose <name>" repeats the heading directly above it and is the
+            // longest label in the app. The card already says which plan this
+            // is, so the button only has to say what tapping does.
+            label: switch ((isCurrent, canSubscribe)) {
+              (true, true) => 'Selected, not paid',
+              (true, false) => 'Your current plan',
+              _ => 'Choose this plan',
+            },
             height: 48,
             onPressed: isCurrent || !canSubscribe ? null : onSubscribe,
           ),

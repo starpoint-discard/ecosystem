@@ -220,7 +220,23 @@ class Address {
   final bool isDefault;
 
   /// One line summary, as shown under the map on the request screen.
-  String get summary {
+  String get summary => summaryFrom(street, locality, region);
+
+  /// The same summary, built straight from an embedded address map.
+  ///
+  /// A pickup embeds only `street, locality, region` and needs nothing else
+  /// from the address, so it must not have to construct a whole [Address] to
+  /// read one line of text. Doing that is what broke every pickup read: the
+  /// embed carries no `id`, and [Address.fromRow] requires one.
+  static String summaryOfRow(Map<String, dynamic>? row) => row == null
+      ? ''
+      : summaryFrom(
+          (row['street'] as String?) ?? '',
+          (row['locality'] as String?) ?? '',
+          (row['region'] as String?) ?? '',
+        );
+
+  static String summaryFrom(String street, String locality, String region) {
     final parts = [street, locality, region].where((p) => p.isNotEmpty);
     return parts.isEmpty ? 'Dropped pin' : parts.join(', ');
   }
@@ -328,7 +344,7 @@ class Pickup {
           Address.parsePoint(row['location']) ?? const LatLng(5.556, -0.1969),
       wasteTypeName: (wasteType?['name'] as String?) ?? '',
       binSizeName: (binSize?['name'] as String?) ?? '',
-      addressSummary: address == null ? '' : Address.fromRow(address).summary,
+      addressSummary: Address.summaryOfRow(address),
       riderId: row['rider_id'] as String?,
       riderName: rider?['full_name'] as String?,
       customerName: row['customer_name'] as String?,

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -100,6 +101,26 @@ Failure mapSupabaseError(Object error, [StackTrace? stack]) {
     return const Failure(
       FailureKind.timeout,
       'That took too long. Please try again.',
+    );
+  }
+
+  // A cast or a missing method is our bug, not the server's. The user still
+  // sees the same sentence, because there is nothing useful they can do either
+  // way, but shipping it silently is how a parse error in every pickup read
+  // came back looking like a backend outage and cost a device session to find.
+  if (error is TypeError || error is NoSuchMethodError) {
+    assert(() {
+      debugPrint(
+        'SPD client fault while parsing a response. This is a bug in the app, '
+        'not the server: $error\n$stack',
+      );
+      return true;
+    }());
+    return Failure(
+      FailureKind.unknown,
+      'Something went wrong. Please try again.',
+      code: 'client_parse',
+      cause: error,
     );
   }
 
