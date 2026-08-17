@@ -14,10 +14,11 @@ import '../features/profile/presentation/settings_page.dart';
 import '../features/support/presentation/support_pages.dart';
 import '../features/payments/presentation/event_plan_page.dart';
 import '../features/payments/presentation/subscription_page.dart';
-import '../features/pickups/presentation/manage_pickups_page.dart';
 import '../features/tracking/presentation/track_pickup_page.dart';
 import '../features/design_system/presentation/design_system_page.dart';
-import '../features/home/presentation/home_page.dart';
+import '../features/home/presentation/dashboard_page.dart';
+import '../features/pickups/presentation/pickups_page.dart';
+import '../features/shell/presentation/app_shell.dart';
 
 /// Route paths, referenced by constant so a rename is a compile error rather
 /// than a link that quietly stops working.
@@ -36,6 +37,11 @@ abstract final class Routes {
   static const settings = '/settings';
   static const subscription = '/subscription';
   static const eventPlan = '/event-plan';
+  /// The Pickups tab. Active and history are two views of one screen rather
+  /// than two routes, which is what they always were underneath.
+  static const pickups = '/pickups';
+
+  /// Kept so existing links and any notification already sent still resolve.
   static const managePickups = '/manage-pickups';
   static const requestHistory = '/request-history';
   static const trackPickup = '/track';
@@ -48,8 +54,17 @@ abstract final class Routes {
 /// navigates itself after signing in or out: it changes auth state, and this
 /// decides where that lands. That is what keeps the back stack sane and stops
 /// two screens racing to push the same destination.
+/// The navigator the whole app lives on.
+///
+/// Named so routes can opt out of the tab shell: anything given this key as its
+/// `parentNavigatorKey` is pushed over the navigation bar instead of inside a
+/// tab. That is the difference between a detail screen that covers the app and
+/// one that appears trapped in a tab with a bar drawn across it.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: _AuthRefresh(ref),
     redirect: (context, state) {
@@ -120,66 +135,113 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             ContentPageView(slug: state.uri.queryParameters['slug'] ?? 'terms'),
       ),
-      GoRoute(
-        path: Routes.home,
-        name: 'home',
-        builder: (context, state) => const HomePage(),
+
+      // The four places a customer comes back to. Each branch keeps its own
+      // navigation stack, so switching tabs does not lose where you were.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                name: 'home',
+                builder: (context, state) => const DashboardPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.pickups,
+                name: 'pickups',
+                builder: (context, state) => PickupsPage(
+                  // Deep links can open straight onto history, which is what
+                  // the old separate route effectively did.
+                  showHistory: state.uri.queryParameters['view'] == 'history',
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.notifications,
+                name: 'notifications',
+                builder: (context, state) => const NotificationsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.settings,
+                name: 'settings',
+                builder: (context, state) => const SettingsPage(),
+              ),
+            ],
+          ),
+        ],
       ),
+
+      // Everything below covers the navigation bar. These are flows and detail
+      // screens: places you finish and leave, rather than return to.
       GoRoute(
         path: Routes.requestPickup,
         name: 'requestPickup',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const RequestPickupPage(),
-      ),
-      GoRoute(
-        path: Routes.notifications,
-        name: 'notifications',
-        builder: (context, state) => const NotificationsPage(),
       ),
       GoRoute(
         path: Routes.reportIssue,
         name: 'reportIssue',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) =>
             ReportIssuePage(pickupId: state.uri.queryParameters['pickup']),
       ),
       GoRoute(
         path: Routes.wasteTypes,
         name: 'wasteTypes',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const WasteTypesPage(),
-      ),
-      GoRoute(
-        path: Routes.settings,
-        name: 'settings',
-        builder: (context, state) => const SettingsPage(),
       ),
       GoRoute(
         path: Routes.subscription,
         name: 'subscription',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const SubscriptionPage(),
       ),
       GoRoute(
         path: Routes.eventPlan,
         name: 'eventPlan',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const EventPlanPage(),
-      ),
-      GoRoute(
-        path: Routes.managePickups,
-        name: 'managePickups',
-        builder: (context, state) => const ManagePickupsPage(),
-      ),
-      GoRoute(
-        path: Routes.requestHistory,
-        name: 'requestHistory',
-        builder: (context, state) => const ManagePickupsPage(historyMode: true),
       ),
       GoRoute(
         path: '${Routes.trackPickup}/:id',
         name: 'trackPickup',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) =>
             TrackPickupPage(pickupId: state.pathParameters['id']!),
       ),
+
+      // The two old pickup paths now point at the one tab that replaced them.
+      // Redirecting rather than deleting means a link already sent to someone
+      // still lands somewhere sensible.
+      GoRoute(
+        path: Routes.managePickups,
+        redirect: (context, state) => Routes.pickups,
+      ),
+      GoRoute(
+        path: Routes.requestHistory,
+        redirect: (context, state) => '${Routes.pickups}?view=history',
+      ),
+
       GoRoute(
         path: Routes.designSystem,
         name: 'designSystem',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const DesignSystemPage(app: 'User app'),
       ),
     ],

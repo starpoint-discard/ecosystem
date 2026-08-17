@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
+import '../../shell/presentation/app_shell.dart';
 import '../data/support_repository.dart';
 import '../domain/support_models.dart';
 
@@ -39,11 +40,9 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     return Scaffold(
       backgroundColor: SpdColors.background,
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-          tooltip: 'Back',
-        ),
+        // No back button: this is a tab root, so there is nothing beneath it
+        // to return to. go_router hides its automatic one for the same reason.
+        automaticallyImplyLeading: false,
         title: const Text('Notifications'),
       ),
       body: notifications.when(
@@ -63,7 +62,11 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                     'Updates about your pickups and payments will appear here.',
               )
             : ListView.separated(
-                padding: const EdgeInsets.all(SpdSpacing.s20),
+                // Clears the floating navigation bar.
+                padding: const EdgeInsets.symmetric(
+                  horizontal: SpdSpacing.s20,
+                  vertical: SpdSpacing.s20,
+                ).add(spdShellScrollPadding(context)),
                 itemCount: list.length,
                 separatorBuilder: (_, __) =>
                     const SizedBox(height: SpdSpacing.s12),

@@ -14,7 +14,9 @@ import '../features/profile/presentation/settings_page.dart';
 import '../features/support/presentation/support_pages.dart';
 import '../features/navigation/presentation/navigate_job_page.dart';
 import '../features/design_system/presentation/design_system_page.dart';
-import '../features/home/presentation/home_page.dart';
+import '../features/earnings/presentation/earnings_page.dart';
+import '../features/home/presentation/dashboard_page.dart';
+import '../features/shell/presentation/app_shell.dart';
 
 /// Route paths, referenced by constant so a rename is a compile error rather
 /// than a link that quietly stops working.
@@ -26,7 +28,10 @@ abstract final class Routes {
   static const forgotPassword = '/forgot-password';
   static const legal = '/legal';
   static const home = '/home';
+  /// The Jobs tab. Kept alongside the old path so existing links resolve.
+  static const jobs = '/jobs';
   static const availableJobs = '/available-jobs';
+  static const earnings = '/earnings';
   static const notifications = '/notifications';
   static const reportIssue = '/report-issue';
   static const wasteTypes = '/waste-types';
@@ -41,8 +46,16 @@ abstract final class Routes {
 /// navigates itself after signing in or out: it changes auth state, and this
 /// decides where that lands. That is what keeps the back stack sane and stops
 /// two screens racing to push the same destination.
+/// The navigator the whole app lives on.
+///
+/// Routes given this as their `parentNavigatorKey` are pushed over the
+/// navigation bar rather than inside a tab, which is what a full screen map
+/// needs: navigating to a pickup should not leave a tab bar across the bottom.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: _AuthRefresh(ref),
     redirect: (context, state) {
@@ -113,46 +126,90 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             ContentPageView(slug: state.uri.queryParameters['slug'] ?? 'terms'),
       ),
-      GoRoute(
-        path: Routes.home,
-        name: 'home',
-        builder: (context, state) => const HomePage(),
+
+      // The four places a rider comes back to.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                name: 'home',
+                builder: (context, state) => const DashboardPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.jobs,
+                name: 'jobs',
+                builder: (context, state) => const AvailableJobsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.earnings,
+                name: 'earnings',
+                builder: (context, state) => const EarningsPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.settings,
+                name: 'settings',
+                builder: (context, state) => const SettingsPage(),
+              ),
+            ],
+          ),
+        ],
       ),
+
+      // Pushed over the bar. Navigation in particular is a full screen map and
+      // must not share the bottom of the screen with anything.
       GoRoute(
-        path: Routes.availableJobs,
-        name: 'availableJobs',
-        builder: (context, state) => const AvailableJobsPage(),
+        path: '${Routes.navigateJob}/:id',
+        name: 'navigateJob',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            NavigateJobPage(pickupId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.notifications,
         name: 'notifications',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const NotificationsPage(),
       ),
       GoRoute(
         path: Routes.reportIssue,
         name: 'reportIssue',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) =>
             ReportIssuePage(pickupId: state.uri.queryParameters['pickup']),
       ),
       GoRoute(
         path: Routes.wasteTypes,
         name: 'wasteTypes',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const WasteTypesPage(),
       ),
+
+      // The old jobs path now points at the tab that replaced it.
       GoRoute(
-        path: Routes.settings,
-        name: 'settings',
-        builder: (context, state) => const SettingsPage(),
+        path: Routes.availableJobs,
+        redirect: (context, state) => Routes.jobs,
       ),
-      GoRoute(
-        path: '${Routes.navigateJob}/:id',
-        name: 'navigateJob',
-        builder: (context, state) =>
-            NavigateJobPage(pickupId: state.pathParameters['id']!),
-      ),
+
       GoRoute(
         path: Routes.designSystem,
         name: 'designSystem',
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const DesignSystemPage(app: 'Rider app'),
       ),
     ],

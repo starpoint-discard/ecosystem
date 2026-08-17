@@ -96,8 +96,8 @@ above. Nothing else has to change.
 ```
 node tools/check-characters.mjs                    # banned characters
 cd starpoint_backend      && npm test              # 178 database, RLS, realtime and geo tests
-cd starpoint_discard_userapp  && flutter test      # 116 tests
-cd starpoint_discard_riderapp && flutter test      # 116 tests
+cd starpoint_discard_userapp  && flutter test      # 163 tests
+cd starpoint_discard_riderapp && flutter test      # 156 tests
 cd starpoint_discard_admin    && npm run typecheck && npm run lint && npm test
 ```
 

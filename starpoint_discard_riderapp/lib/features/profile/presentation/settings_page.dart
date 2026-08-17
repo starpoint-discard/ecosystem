@@ -29,11 +29,9 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: SpdColors.background,
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-          tooltip: 'Back',
-        ),
+        // No back button: this is a tab root, so there is nothing beneath it
+        // to return to. go_router hides its automatic one for the same reason.
+        automaticallyImplyLeading: false,
         title: const Text('Settings'),
       ),
       body: ListView(
@@ -68,6 +66,14 @@ class SettingsPage extends ConsumerWidget {
           _Section(
             title: 'Help',
             children: [
+              // Notifications lost its home screen icon when the dashboard
+              // replaced it, and the Profile tab carries the unread badge, so
+              // this is the way in.
+              _Row(
+                icon: Symbols.notifications,
+                label: 'Notifications',
+                onTap: () => context.push(Routes.notifications),
+              ),
               _Row(
                 icon: Symbols.flag,
                 label: 'Report an Issue',

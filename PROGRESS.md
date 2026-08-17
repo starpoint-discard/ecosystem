@@ -1233,3 +1233,127 @@ surfaced a real defect: the suggestion list painted its own background over the
 - 116 tests in each Flutter app, both analyze clean
 - Admin lints and builds
 - 299 tracked files, no banned characters
+
+---
+
+## Three data failures, the subscription trap, wrapping text, and a bottom nav
+
+Reported from a device: a booked pickup could not be opened anywhere, choosing
+a subscription plan was a one-way trap, words were wrapping and clipping, and
+the landing screens should become a bottom navigation bar with a real
+dashboard.
+
+### One defect broke three screens
+
+The notification opened onto "Something went wrong", and Request History and
+Manage Pickups both showed "Could not load". All three were the same bug.
+
+`_pickupSelect` asks for `addresses(street, locality, region, location)`, with
+no `id`, but `Pickup.fromRow` fed that map into `Address.fromRow`, which casts
+`id` non-nullably. `address_id` is `not null` in the schema, so **every**
+pickup row threw a `TypeError`. `guard()` catches with a bare `catch`, and
+`mapSupabaseError` fell through to its generic branch, so a client side parse
+bug was reported to the user as a server error.
+
+Booking still worked because `create_pickup` returns a flat `pickup_requests`
+row with no `addresses` key, so the crash only ever happened on the way back
+out. That is why a pickup could be created but never read.
+
+**Fixed** by removing the coupling rather than adding `id` to the select. The
+pickup only ever wanted the one line summary, so it now builds that from the
+three fields it already has. `Address.fromRow` stays strict, which is correct
+for reads of the `addresses` table itself. Adding `id` would also have worked
+and would have left the next embed free to break the same way.
+
+`mapSupabaseError` now recognises a `TypeError` or `NoSuchMethodError` as our
+fault and logs it in debug builds. The user sees the same sentence, because
+there is nothing they can do either way, but it no longer looks like an outage.
+
+### The subscription trap
+
+Tapping a plan calls `subscribe`, which creates the row as `past_due` by
+design: entitlement starts when the money lands. The page then treated any live
+row as a commitment and disabled every plan card, and rendered the cancel
+action only when the status was **not** past due, which is exactly the state a
+user is in before paying. An unpaid wrong choice was permanent and survived a
+restart.
+
+The database always allowed the way out: `cancel_subscription` has no status
+guard, and `subscribe` refuses only over an `active` subscription. This was a
+dead end in the UI on top of a backend that was fine.
+
+Unpaid plans are now switchable and discardable; paid ones still lock, which is
+correct. Switching cancels before subscribing, because the unique index covers
+only `active` rows, so two `past_due` rows are insertable and
+`loadMySubscription` reads with `maybeSingle`, which would then throw.
+
+### Text that wrapped and clipped
+
+`SpdPrimaryButton` rendered its label at 20px inside a fixed height box with no
+`maxLines` and no overflow rule, so two word labels broke onto a second line and
+then clipped. The theme's own button style is 16px, so the button widget was the
+outlier rather than the norm.
+
+Added `SpdFittedLabel`: one line, never truncated, shrinks only when it has to.
+Short labels give up a little size instead of their shape; prose still wraps.
+Applied to the shared widgets, then to the label and value rows where an
+unflexed sibling was taking its width first.
+
+### Bottom navigation and two new dashboards
+
+Both apps were flat stacks with no shell: the user landed on a grid of six
+identical tiles, the rider on a screen with one button. Getting between two
+features meant going back to home first.
+
+Both now use `StatefulShellRoute.indexedStack`. The user app has Home, Pickups,
+Alerts and Profile with a raised centre Book action; the rider app has Home,
+Jobs, Earnings and Profile. Flows and detail screens are pushed on the root
+navigator so they cover the bar rather than appearing trapped in a tab.
+
+`/manage-pickups` and `/request-history` were always one screen with a flag
+flipped, so they collapsed into one Pickups tab with an Active / History
+switch. Both old paths redirect, so any link already sent still resolves.
+
+**The bar** is hand rolled, because the theme has no `navigationBarTheme` and
+the Material component fights this palette. A pill slides between slots on an
+overshooting curve, the selected icon fills in by animating the Material
+Symbols `FILL` variable font axis from 0 to 1 rather than swapping glyphs, and
+the label brightens and lifts. The centre action is a circle that breaks the
+line of the bar, with haptics and a press scale. Everything routes through
+`SpdMotion.resolve`, so reduce motion collapses it to its final state, and the
+height adapts to the gesture inset.
+
+The bar has **five slots over four destinations**, so every slot after the
+action is offset by one. That mapping is derived from the slot list rather than
+hardcoded, because getting it wrong does not crash: it quietly selects the
+neighbouring tab.
+
+**The user dashboard** answers questions instead of listing links: a live
+pickup card with a pulsing dot when something is in progress, an allowance ring
+for the subscription, counts from the customer's own history, and the smaller
+features as chips. Every figure comes from a provider that already existed.
+
+**The rider dashboard** leads with the online toggle, whose card changes colour
+with the state so it is readable at a glance, then nearby job count, the active
+job, and earnings. The new **Earnings tab** calls `rider_performance`, which
+has been in the database since the navigation slice, granted to `authenticated`
+and covered by the backend suite, and which **no screen had ever called**. A
+rider could not see a single figure about their own work, including what they
+had been paid. It needed a provider, not a query.
+
+`riderProfileProvider` moved out of the old home screen into
+`features/rider/data/`, absorbing the near duplicate `riderStatusProvider`. With
+every tab mounted at once, the two would have fetched the same row twice on
+every start.
+
+### Verified
+
+- 163 tests in the user app, 156 in the rider app, up from 116 each
+- 178 backend tests, unchanged, since parts one and two were client side
+- Both APKs build; `lib/core` byte identical across the two apps
+- 309 tracked files, no banned characters
+
+The pickup parse, subscription and overflow tests were each run against the old
+code first and confirmed to fail. One of them found a real defect while being
+written: the suggestion list painted its own background over its `ListTile`s,
+which suppressed the tap ripple entirely.

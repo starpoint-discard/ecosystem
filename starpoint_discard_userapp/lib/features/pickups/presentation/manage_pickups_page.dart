@@ -16,10 +16,23 @@ import 'manage_pickups_controller.dart';
 /// same list with the filter flipped, which is what the design implies by
 /// having both tiles lead to a list of the same shape.
 class ManagePickupsPage extends ConsumerStatefulWidget {
-  const ManagePickupsPage({super.key, this.historyMode = false});
+  const ManagePickupsPage({
+    super.key,
+    this.historyMode = false,
+    this.embedded = false,
+    this.scrollPadding,
+  });
 
   /// History shows everything; the default shows only what is still live.
   final bool historyMode;
+
+  /// Rendered inside the Pickups tab, which supplies its own heading and the
+  /// Active / History switch. Without this the screen draws a second title and
+  /// a back button that would pop the whole tab.
+  final bool embedded;
+
+  /// Keeps the last card clear of the floating navigation bar.
+  final EdgeInsets? scrollPadding;
 
   @override
   ConsumerState<ManagePickupsPage> createState() => _ManagePickupsPageState();
@@ -76,14 +89,18 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
 
     return Scaffold(
       backgroundColor: SpdColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-          tooltip: 'Back',
-        ),
-        title: Text(widget.historyMode ? 'Request History' : 'Manage Pickups'),
-      ),
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              leading: IconButton(
+                onPressed: () => context.pop(),
+                icon: const Icon(Icons.arrow_back_ios_new),
+                tooltip: 'Back',
+              ),
+              title: Text(
+                widget.historyMode ? 'Request History' : 'Manage Pickups',
+              ),
+            ),
       body: Column(
         children: [
           Padding(
@@ -132,12 +149,15 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
                                       : 'Try a different reference or location.'),
                             )
                           : ListView.separated(
-                              padding: const EdgeInsets.fromLTRB(
-                                SpdSpacing.s20,
-                                0,
-                                SpdSpacing.s20,
-                                SpdSpacing.s40,
-                              ),
+                              padding:
+                                  const EdgeInsets.symmetric(
+                                    horizontal: SpdSpacing.s20,
+                                  ).add(
+                                    widget.scrollPadding ??
+                                        const EdgeInsets.only(
+                                          bottom: SpdSpacing.s40,
+                                        ),
+                                  ),
                               // One extra row carries the paging footer.
                               itemCount: list.length + 1,
                               separatorBuilder: (_, __) =>

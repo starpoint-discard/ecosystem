@@ -8,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
+import '../../rider/data/rider_repository.dart';
 import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
 
@@ -33,7 +34,7 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
   @override
   Widget build(BuildContext context) {
     final jobs = ref.watch(nearbyJobsProvider);
-    final rider = ref.watch(riderStatusProvider);
+    final rider = ref.watch(riderProfileProvider);
 
     return Scaffold(
       backgroundColor: SpdColors.background,
@@ -130,7 +131,7 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
     }
     await _reportPosition();
     if (!mounted) return;
-    ref.invalidate(riderStatusProvider);
+    ref.invalidate(riderProfileProvider);
     ref.invalidate(nearbyJobsProvider);
   }
 
@@ -381,15 +382,3 @@ final myJobsProvider = FutureProvider.autoDispose<List<Pickup>>((ref) async {
   };
 });
 
-final riderStatusProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((
-  ref,
-) async {
-  final client = ref.watch(supabaseClientProvider);
-  final id = client.auth.currentUser?.id;
-  if (id == null) return null;
-  return client
-      .from('rider_profiles')
-      .select('id, status, is_online, vehicle_type')
-      .eq('id', id)
-      .maybeSingle();
-});

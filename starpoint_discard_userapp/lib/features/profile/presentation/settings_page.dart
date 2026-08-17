@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
+import '../../shell/presentation/app_shell.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../payments/data/payment_repository.dart';
 import '../../payments/domain/payment_models.dart';
@@ -29,20 +30,20 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: SpdColors.background,
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-          tooltip: 'Back',
-        ),
+        // No back button: this is a tab root, so there is nothing beneath it
+        // to return to. go_router hides its automatic one for the same reason.
+        automaticallyImplyLeading: false,
         title: const Text('Settings'),
       ),
       body: ListView(
+        // The navigation bar floats over the content, so the last row would
+        // otherwise sit underneath it and be unreachable.
         padding: const EdgeInsets.fromLTRB(
           SpdSpacing.s20,
           SpdSpacing.s8,
           SpdSpacing.s20,
-          SpdSpacing.s40,
-        ),
+          0,
+        ).add(spdShellScrollPadding(context)),
         children: [
           _ProfileHeader(user: user),
           const SizedBox(height: SpdSpacing.s32),
