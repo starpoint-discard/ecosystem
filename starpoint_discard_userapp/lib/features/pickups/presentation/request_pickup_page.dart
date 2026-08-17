@@ -704,6 +704,8 @@ class _ScheduleField extends StatelessWidget {
                             ? SpdColors.textTertiary
                             : SpdColors.textPrimary,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const Icon(
@@ -818,6 +820,8 @@ class _RadioRow extends StatelessWidget {
                     Text(
                       label,
                       style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     if (subtitle != null)
                       Text(

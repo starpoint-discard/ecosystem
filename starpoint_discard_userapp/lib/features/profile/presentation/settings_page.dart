@@ -268,7 +268,12 @@ class _Row extends StatelessWidget {
       onTap: onTap,
       enabled: onTap != null,
       leading: Icon(icon, color: SpdColors.textPrimary),
-      title: Text(label, style: SpdText.bodyLarge.copyWith(fontSize: 16)),
+      title: Text(
+        label,
+        style: SpdText.bodyLarge.copyWith(fontSize: 16),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing:
           trailing ??
           const Icon(

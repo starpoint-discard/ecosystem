@@ -283,12 +283,20 @@ class _CurrentSubscription extends StatelessWidget {
                       ? 'Your plan'
                       : subscription.planName,
                   style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Text(
-                subscription.status.label,
-                style: SpdText.labelLarge.copyWith(
-                  color: needsPayment ? SpdColors.warning : SpdColors.success,
+              const SizedBox(width: SpdSpacing.s8),
+              // "Awaiting payment" is wide enough to take the plan name's room
+              // and push it onto a second line, so it shrinks first.
+              Flexible(
+                child: SpdFittedLabel(
+                  subscription.status.label,
+                  alignment: Alignment.centerRight,
+                  style: SpdText.labelLarge.copyWith(
+                    color: needsPayment ? SpdColors.warning : SpdColors.success,
+                  ),
                 ),
               ),
             ],

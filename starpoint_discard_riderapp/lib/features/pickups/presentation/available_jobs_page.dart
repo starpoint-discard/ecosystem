@@ -181,7 +181,15 @@ class _JobCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(job.wasteType, style: SpdText.titleSmall)),
+              Expanded(
+              child: Text(
+                job.wasteType,
+                style: SpdText.titleSmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(width: SpdSpacing.s8),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: SpdSpacing.s8,

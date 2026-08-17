@@ -496,14 +496,21 @@ class _JobSheet extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                if (seconds != null)
-                  Text(
-                    formatDuration(Duration(seconds: seconds)),
-                    style: SpdText.headlineSmall.copyWith(
-                      fontSize: 20,
-                      color: SpdColors.success,
+                if (seconds != null) ...[
+                  const SizedBox(width: SpdSpacing.s8),
+                  // Unflexed, this claimed its full width first and squeezed
+                  // the address, which is the more important of the two.
+                  Flexible(
+                    child: SpdFittedLabel(
+                      formatDuration(Duration(seconds: seconds)),
+                      alignment: Alignment.centerRight,
+                      style: SpdText.headlineSmall.copyWith(
+                        fontSize: 20,
+                        color: SpdColors.success,
+                      ),
                     ),
                   ),
+                ],
               ],
             ),
             const SizedBox(height: SpdSpacing.s4),

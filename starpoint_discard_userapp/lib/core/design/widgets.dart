@@ -12,6 +12,43 @@ import 'tokens.g.dart';
 /// screen specs: a field is 62 high with a 15 radius on `#212121`, a primary
 /// button is 62 high on white, and both sit in a 284 wide column.
 
+/// A short label that never wraps and never truncates.
+///
+/// Buttons, tabs, chips and stat values all hold text that is meaningless once
+/// it breaks: "Complete Request" wrapping to "Complete" over "Request" inside a
+/// fixed height button clips the second line, and ellipsising it to "Complete
+/// Requ..." is barely better. Both were happening.
+///
+/// So the text stays on one line and shrinks only when it has to. At normal
+/// sizes nothing changes; at a long label, a narrow screen, or a large system
+/// font it gives up a little size instead of its shape. Real prose is not this
+/// widget's job and should wrap as normal.
+class SpdFittedLabel extends StatelessWidget {
+  const SpdFittedLabel(
+    this.text, {
+    super.key,
+    this.style,
+    this.alignment = Alignment.center,
+  });
+
+  final String text;
+  final TextStyle? style;
+
+  /// Where the text sits once it is smaller than the space it was given.
+  /// Centre suits a button; a row of label and value wants [Alignment.centerLeft]
+  /// or it drifts away from the edge it is supposed to line up with.
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: alignment,
+      child: Text(text, style: style, maxLines: 1, softWrap: false),
+    );
+  }
+}
+
 /// Labelled text field matching the "Text box and place holder" component.
 class SpdTextField extends StatelessWidget {
   const SpdTextField({
@@ -170,10 +207,13 @@ class SpdPrimaryButton extends StatelessWidget {
                     color: SpdColors.background,
                   ),
                 )
-              : Text(
+              : SpdFittedLabel(
                   label,
                   key: const ValueKey('label'),
-                  style: SpdText.headlineMedium.copyWith(
+                  // 16px, matching the theme's own button style. This was 20px,
+                  // which is unusually large for a button and was the single
+                  // biggest cause of labels wrapping across both apps.
+                  style: SpdText.titleMedium.copyWith(
                     color: enabled
                         ? SpdColors.background
                         : SpdColors.neutral600,
@@ -248,7 +288,15 @@ class SpdSocialButton extends StatelessWidget {
           children: [
             Image.asset(iconAsset, width: 26, height: 26),
             const SizedBox(width: SpdSpacing.s12),
-            Text(label, style: SpdText.headlineSmall.copyWith(fontSize: 20)),
+            // The button is a hard 190 wide, so an unflexed label overflows the
+            // row outright rather than wrapping. Flexible plus scale down keeps
+            // any provider name inside it.
+            Flexible(
+              child: SpdFittedLabel(
+                label,
+                style: SpdText.headlineSmall.copyWith(fontSize: 20),
+              ),
+            ),
           ],
         ),
       ),
@@ -534,8 +582,11 @@ class SpdToggleRow extends StatelessWidget {
         Expanded(
           child: GestureDetector(
             onTap: onLabelTap,
-            child: Text(
+            // "Security and Privacy Policy" shares this row with a Switch, so
+            // it had roughly 224dp and broke onto a second line mid phrase.
+            child: SpdFittedLabel(
               label,
+              alignment: Alignment.centerLeft,
               style: SpdText.bodyMedium.copyWith(
                 fontSize: 15,
                 decoration: onLabelTap == null
