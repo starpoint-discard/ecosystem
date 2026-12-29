@@ -34,7 +34,7 @@ class AppShell extends ConsumerWidget {
         navigationShell.goBranch(0);
       },
       child: Scaffold(
-        backgroundColor: SpdColors.background,
+        backgroundColor: context.spd.background,
         // The bar floats over the content rather than shortening it, so a map
         // or a hero image still reaches the bottom of the screen.
         extendBody: true,
@@ -43,7 +43,10 @@ class AppShell extends ConsumerWidget {
           slots: [
             const SpdNavSlot(icon: SpdNavIcons.home, label: 'Home'),
             const SpdNavSlot(icon: SpdNavIcons.pickups, label: 'Pickups'),
-            const SpdNavSlot.action(icon: SpdNavIcons.book, label: 'Book a pickup'),
+            const SpdNavSlot.action(
+              icon: SpdNavIcons.book,
+              label: 'Book a pickup',
+            ),
             SpdNavSlot(
               icon: SpdNavIcons.alerts,
               label: 'Alerts',
@@ -68,9 +71,18 @@ class AppShell extends ConsumerWidget {
 
 /// Padding that keeps scrollable content clear of the floating bar.
 ///
-/// `extendBody` lets content paint underneath the bar, which is what makes the
-/// raised button look like it sits on top of the app. The cost is that the last
-/// list item would otherwise be unreachable, so every tab adds this to the
+/// `extendBody` lets content paint underneath the bar, which is what makes a map
+/// or a hero image reach the bottom of the screen. The cost is that the last
+/// list item would otherwise sit behind the bar, so every tab adds this to the
 /// bottom of its scroll view.
-EdgeInsets spdShellScrollPadding(BuildContext context) =>
-    EdgeInsets.only(bottom: 64 + MediaQuery.paddingOf(context).bottom + SpdSpacing.s24);
+///
+/// One term, not three. Scaffold replaces the bottom padding it hands a body it
+/// is extending with the height the bottom widgets actually occupy, so inside a
+/// tab that padding already is the whole bar: the pill, the gap beneath it, the
+/// raised action's overhang and the gesture inset. Adding the bar's own
+/// constants on top of it counted all of that twice and left about 100dp of
+/// dead space under the last card. Outside the shell the same term falls back
+/// to the real safe area inset, which is what a pushed page wants.
+EdgeInsets spdShellScrollPadding(BuildContext context) => EdgeInsets.only(
+  bottom: MediaQuery.paddingOf(context).bottom + SpdSpacing.s24,
+);

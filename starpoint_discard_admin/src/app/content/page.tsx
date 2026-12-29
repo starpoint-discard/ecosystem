@@ -3,6 +3,11 @@ import { createClient, getCurrentProfile } from '@/shared/supabase/server';
 import { Forbidden } from '@/shared/ui/forbidden';
 import { EditContentButton } from '@/features/content/ui/edit-content-button';
 import { EditPriceButton } from '@/features/content/ui/edit-price-button';
+import {
+  CreateCatalogueRow,
+  RetireCatalogueRow,
+  type CatalogueTable,
+} from '@/features/content/ui/catalogue-admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,11 +37,24 @@ export default async function ContentPage() {
       />
 
       <Card title="Pricing" className="mb-6">
-        <p className="mb-4 text-sm text-[var(--spd-color-text-secondary)]">
+        <p className="mb-4 text-sm text-text-secondary">
           A pickup costs the waste type base price multiplied by the bin size, plus any
           add ons. The apps never compute this; they ask the database.
         </p>
-        <Table headers={['Type', 'Item', 'Value', 'Active', 'Edit']}>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {([
+            ['waste_types', 'waste type'],
+            ['bin_sizes', 'bin size'],
+            ['service_addons', 'add-on'],
+            ['subscription_plans', 'plan'],
+          ] as Array<[CatalogueTable, string]>).map(([table, label]) => (
+            <span key={table} className="inline-flex items-center gap-2">
+              <span className="text-xs text-text-tertiary">{label}</span>
+              <CreateCatalogueRow table={table} />
+            </span>
+          ))}
+        </div>
+        <Table headers={['Type', 'Item', 'Value', 'Active', 'Edit', '']}>
           {(wasteTypes.data ?? []).map((row) => (
             <Row key={row.id}>
               <Cell muted>Waste type</Cell>
@@ -50,6 +68,14 @@ export default async function ContentPage() {
                   column="base_price"
                   current={Number(row.base_price)}
                   label={row.name}
+                />
+              </Cell>
+              <Cell>
+                <RetireCatalogueRow
+                  table="waste_types"
+                  id={row.id}
+                  name={row.name}
+                  isActive={row.is_active}
                 />
               </Cell>
             </Row>
@@ -69,6 +95,14 @@ export default async function ContentPage() {
                   label={row.name}
                 />
               </Cell>
+              <Cell>
+                <RetireCatalogueRow
+                  table="bin_sizes"
+                  id={row.id}
+                  name={row.name}
+                  isActive={row.is_active}
+                />
+              </Cell>
             </Row>
           ))}
           {(addons.data ?? []).map((row) => (
@@ -84,6 +118,14 @@ export default async function ContentPage() {
                   column="price"
                   current={Number(row.price)}
                   label={row.name}
+                />
+              </Cell>
+              <Cell>
+                <RetireCatalogueRow
+                  table="service_addons"
+                  id={row.id}
+                  name={row.name}
+                  isActive={row.is_active}
                 />
               </Cell>
             </Row>
@@ -103,13 +145,21 @@ export default async function ContentPage() {
                   label={row.name}
                 />
               </Cell>
+              <Cell>
+                <RetireCatalogueRow
+                  table="subscription_plans"
+                  id={row.id}
+                  name={row.name}
+                  isActive={row.is_active}
+                />
+              </Cell>
             </Row>
           ))}
         </Table>
       </Card>
 
       <Card title="Pages" className="mb-6">
-        <p className="mb-4 text-sm text-[var(--spd-color-text-secondary)]">
+        <p className="mb-4 text-sm text-text-secondary">
           Legal and help copy shown in both apps. Editing here takes effect without
           shipping a release.
         </p>
@@ -129,7 +179,7 @@ export default async function ContentPage() {
       </Card>
 
       <Card title="Recent administrator actions">
-        <p className="mb-4 text-sm text-[var(--spd-color-text-secondary)]">
+        <p className="mb-4 text-sm text-text-secondary">
           Written by the database, not by this console, and not editable by anyone.
         </p>
         <Table headers={['When', 'Who', 'Action', 'Entity']} empty="Nothing recorded yet.">

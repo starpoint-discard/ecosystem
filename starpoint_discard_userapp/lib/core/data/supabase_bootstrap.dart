@@ -85,6 +85,34 @@ Failure mapSupabaseError(Object error, [StackTrace? stack]) {
     );
   }
 
+  if (error is FunctionException) {
+    // A function that could not be reached at all has status 0, which is a
+    // network problem wearing a different exception.
+    if (error.status == 0) return const Failure.network();
+
+    // The payment function answers with `{"error": "<a sentence>"}`, written
+    // for the customer to read. Anything else gets the generic line: a raw
+    // body is not something to put in front of a user.
+    final details = error.details;
+    final message = details is Map && details['error'] is String
+        ? details['error'] as String
+        : null;
+
+    return Failure(
+      switch (error.status) {
+        401 || 403 => FailureKind.unauthorised,
+        404 => FailureKind.notFound,
+        409 => FailureKind.conflict,
+        400 || 422 => FailureKind.validation,
+        429 => FailureKind.rateLimited,
+        _ => FailureKind.server,
+      },
+      message ?? 'Something went wrong. Please try again.',
+      code: 'function_${error.status}',
+      cause: error,
+    );
+  }
+
   if (error is StorageException) {
     return Failure(
       FailureKind.server,

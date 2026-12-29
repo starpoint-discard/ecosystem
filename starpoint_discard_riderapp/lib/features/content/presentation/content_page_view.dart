@@ -30,7 +30,7 @@ class ContentPageView extends ConsumerWidget {
     final page = ref.watch(contentPageProvider(slug));
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -40,8 +40,8 @@ class ContentPageView extends ConsumerWidget {
         title: Text(page.valueOrNull?['title'] as String? ?? ''),
       ),
       body: page.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => _Message(
           text: error is Failure ? error.message : 'Could not load this page.',
@@ -51,6 +51,7 @@ class ContentPageView extends ConsumerWidget {
           if (row == null) {
             return const _Message(text: 'That page is not available yet.');
           }
+          final updated = row['updated_at'] as String?;
           return ListView(
             padding: const EdgeInsets.fromLTRB(
               SpdSpacing.s24,
@@ -60,17 +61,50 @@ class ContentPageView extends ConsumerWidget {
             ),
             children: [
               Text(row['title'] as String, style: SpdText.headlineMedium),
-              const SizedBox(height: SpdSpacing.s16),
-              Text(
-                row['body'] as String,
-                style: SpdText.bodyLarge.copyWith(height: 1.6),
-              ),
+              if (updated != null) ...[
+                const SizedBox(height: SpdSpacing.s4),
+                Text(
+                  'Last updated ${_shortDate(updated)}',
+                  style: SpdText.labelMedium.copyWith(
+                    color: context.spd.textTertiary,
+                  ),
+                ),
+              ],
+              const SizedBox(height: SpdSpacing.s20),
+              // The body is stored with a little structure (headings, bullets,
+              // emphasis) so legal and marketing copy reads as a document
+              // rather than one grey wall of text.
+              SpdRichDocument(row['body'] as String),
             ],
           );
         },
       ),
     );
   }
+}
+
+/// A plain "14 Nov 2026" from an ISO timestamp, so a reader can see how current
+/// the copy is. Parse failures fall back to the raw date rather than crashing a
+/// legal screen over a formatting detail.
+String _shortDate(String iso) {
+  final when = DateTime.tryParse(iso);
+  if (when == null) return iso;
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  final local = when.toLocal();
+  return '${local.day} ${months[local.month - 1]} ${local.year}';
 }
 
 class _Message extends StatelessWidget {
@@ -90,7 +124,9 @@ class _Message extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+              style: SpdText.bodyLarge.copyWith(
+                color: context.spd.textSecondary,
+              ),
             ),
             if (onRetry != null) ...[
               const SizedBox(height: SpdSpacing.s16),

@@ -67,8 +67,8 @@
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Starpoint Discard uses your location to set your pickup address and to show you where your rider is.</string>
-	<key>UIStatusBarHidden</key>
+		<string>Starpoint Discard uses your location to set your pickup address and to show you where your rider is.</string>
+		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
 </plist>

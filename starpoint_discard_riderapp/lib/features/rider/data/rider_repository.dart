@@ -24,7 +24,10 @@ final riderProfileProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((
       .from('rider_profiles')
       .select(
         'id, status, vehicle_type, is_online, rating_average, '
-        'completed_pickups, rejection_reason',
+        'completed_pickups, rejection_reason, '
+        // Read by the dashboard and the jobs feed to tell "waiting on us" from
+        // "waiting on you", which are different sentences to a rider.
+        'id_document_path, licence_document_path',
       )
       .eq('id', user.id)
       .maybeSingle();

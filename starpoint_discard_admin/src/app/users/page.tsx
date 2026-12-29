@@ -1,6 +1,7 @@
 import { Card, PageHeader, Table, Row, Cell, Badge, shortDate } from '@/shared/ui/primitives';
 import { createClient, getCurrentProfile } from '@/shared/supabase/server';
 import { Forbidden } from '@/shared/ui/forbidden';
+import { SuspendUserButton } from '@/features/users/ui/suspend-user-button';
 import type { AdminProfile } from '@/shared/types';
 
 export const dynamic = 'force-dynamic';
@@ -48,13 +49,13 @@ export default async function UsersPage({
           defaultValue={q}
           placeholder="Search name, email or phone"
           aria-label="Search users"
-          className="min-w-56 flex-1 rounded-[12px] bg-[var(--spd-color-surface)] px-3 py-2 text-sm outline-none"
+          className="min-w-56 flex-1 rounded-control bg-surface px-3 py-2 text-sm outline-none"
         />
         <select
           name="role"
           defaultValue={role}
           aria-label="Filter by role"
-          className="rounded-[12px] bg-[var(--spd-color-surface)] px-3 py-2 text-sm"
+          className="rounded-control bg-surface px-3 py-2 text-sm"
         >
           <option value="all">All roles</option>
           <option value="user">Customers</option>
@@ -63,7 +64,7 @@ export default async function UsersPage({
         </select>
         <button
           type="submit"
-          className="rounded-[12px] bg-white px-4 py-2 text-sm font-semibold text-[var(--spd-color-background)]"
+          className="rounded-control bg-primary px-4 py-2 text-sm font-semibold text-[var(--spd-color-background)]"
         >
           Search
         </button>
@@ -71,12 +72,21 @@ export default async function UsersPage({
 
       <Card>
         {error ? (
-          <p className="py-8 text-center text-sm text-[var(--spd-color-danger)]">
+          <p className="py-8 text-center text-sm text-danger">
             {error.message}
           </p>
         ) : (
           <Table
-            headers={['Name', 'Role', 'Email', 'Phone', 'Terms', 'Active', 'Joined']}
+            headers={[
+              'Name',
+              'Role',
+              'Email',
+              'Phone',
+              'Terms',
+              'Active',
+              'Joined',
+              '',
+            ]}
             empty="No accounts match that search."
           >
             {users.map((user) => (
@@ -90,6 +100,14 @@ export default async function UsersPage({
                 <Cell muted>{user.accepted_terms_at ? 'Accepted' : 'Not yet'}</Cell>
                 <Cell muted>{user.is_active ? 'Yes' : 'Suspended'}</Cell>
                 <Cell muted>{shortDate(user.created_at)}</Cell>
+                <Cell>
+                  <SuspendUserButton
+                    userId={user.id}
+                    isActive={user.is_active}
+                    name={user.full_name || user.email || 'this account'}
+                    isSelf={user.id === profile.id}
+                  />
+                </Cell>
               </Row>
             ))}
           </Table>

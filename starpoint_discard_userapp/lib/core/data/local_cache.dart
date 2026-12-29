@@ -110,6 +110,21 @@ final localCacheProvider = Provider<LocalCache>(
   (ref) => throw StateError('localCacheProvider must be overridden in main()'),
 );
 
+/// The raw preference store, for the few facts that are about the device rather
+/// than about the signed in person.
+///
+/// [LocalCache] is deliberately not the place for those: everything it holds is
+/// namespaced under one prefix and wiped by [LocalCache.clear] on sign out, so
+/// one person's data cannot sit on a shared handset waiting for the next. A
+/// device level fact such as "onboarding has been seen" has to outlive that,
+/// and giving it a cache entry would mean the walkthrough reappeared every time
+/// somebody signed out.
+final sharedPreferencesProvider = Provider<SharedPreferences>(
+  (ref) => throw StateError(
+    'sharedPreferencesProvider must be overridden in main()',
+  ),
+);
+
 /// Wraps a fetch so it serves cache first and refreshes behind it.
 ///
 /// The pattern this encodes: paint immediately with whatever was true last

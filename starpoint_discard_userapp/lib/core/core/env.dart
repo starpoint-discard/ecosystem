@@ -18,67 +18,50 @@ class SpdEnv {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
-  /// Tile source for every map in both apps.
+  /// Mapbox public access token, used by the Maps SDK and the Directions API.
   ///
-  /// This must be a *raster* endpoint. The previous default pointed at
-  /// OpenFreeMap, which serves vector tiles only: every request came back
-  /// HTTP 200 with an empty body, so the image decoder was handed zero bytes
-  /// and every map on every screen stayed blank while the log filled with
-  /// "Invalid image data". A 200 with nothing in it is the worst kind of
-  /// failure, because no status code check can see it.
-  ///
-  /// CARTO renders the same OpenStreetMap data, needs no key, and is dark, so
-  /// the map sits inside the app's palette instead of fighting it. `{s}`
-  /// spreads load over four hosts and `{r}` asks for the @2x tile on dense
-  /// screens. Override SPD_TILE_URL to self host; see README for the volume
-  /// ceiling that applies to the public endpoint.
-  static const tileUrlTemplate = String.fromEnvironment(
-    'SPD_TILE_URL',
-    defaultValue:
-        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  /// A `pk.*` token is safe to ship: it is scoped to public read of Mapbox
+  /// services and is what the SDK expects. Note that it must NOT be used as
+  /// Maven credentials for the Android SDK download: the artifacts are public,
+  /// and supplying a public token there is rejected with HTTP 403 and breaks the
+  /// build. Many guides still tell you to set MAPBOX_DOWNLOADS_TOKEN or
+  /// SDK_REGISTRY_TOKEN. Do not.
+  static const mapboxToken = String.fromEnvironment('MAPBOX_PUBLIC_TOKEN');
+
+  /// Base style. Mapbox Standard carries the 3D basemap and accepts the
+  /// configuration that tints it to the brand palette, which is what stops the
+  /// map looking like stock Mapbox.
+  static const mapboxStyle = String.fromEnvironment(
+    'SPD_MAPBOX_STYLE',
+    defaultValue: 'mapbox://styles/mapbox/standard',
   );
 
-  /// Hosts `{s}` cycles through. Empty for sources that do not shard, which is
-  /// why it is configurable alongside the template rather than hardcoded.
-  static const tileSubdomains = <String>['a', 'b', 'c', 'd'];
-
-  /// Credit drawn over every map. OpenStreetMap's licence and CARTO's terms
-  /// both require it, so this is a condition of use rather than a nicety.
-  static const tileAttribution = String.fromEnvironment(
-    'SPD_TILE_ATTRIBUTION',
-    defaultValue: 'OpenStreetMap, CARTO',
-  );
-
-  /// Forward and reverse geocoding. Nominatim is the OpenStreetMap service and
-  /// is free to use within its usage policy, which requires a real identifying
-  /// user agent on every request.
-  static const nominatimBaseUrl = String.fromEnvironment(
-    'SPD_NOMINATIM_URL',
-    defaultValue: 'https://nominatim.openstreetmap.org',
-  );
-
-  /// Road routing for rider navigation. OSRM is open source and the FOSSGIS
-  /// instance is free to use; self-hosting is a drop in replacement.
-  static const osrmBaseUrl = String.fromEnvironment(
-    'SPD_OSRM_URL',
-    defaultValue: 'https://routing.openstreetmap.de/routed-car',
-  );
-
-  /// Sent to Nominatim and OSRM so operators can identify this traffic, which
-  /// their usage policies require.
+  /// Identifies this client to the services it calls. Mapbox authenticates by
+  /// token, so this is courtesy rather than a requirement now.
   static const userAgent = String.fromEnvironment(
     'SPD_USER_AGENT',
     defaultValue: 'StarpointDiscard/1.0 (support@starpointdiscard.com)',
   );
 
   static bool get isConfigured =>
-      supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
+      supabaseUrl.isNotEmpty &&
+      supabasePublishableKey.isNotEmpty &&
+      mapboxToken.isNotEmpty;
 
-  /// Fails loudly at startup rather than surfacing confusing auth errors later.
+  /// Fails loudly at startup rather than surfacing confusing errors later.
+  ///
+  /// The map token is checked here, not lazily at the first map, because a
+  /// missing one does not throw: it renders an empty map, and an empty map reads
+  /// as "no data here" rather than as a broken build.
   static void assertConfigured() {
     if (isConfigured) return;
+    final missing = <String>[
+      if (supabaseUrl.isEmpty) 'SUPABASE_URL',
+      if (supabasePublishableKey.isEmpty) 'SUPABASE_PUBLISHABLE_KEY',
+      if (mapboxToken.isEmpty) 'MAPBOX_PUBLIC_TOKEN',
+    ];
     throw StateError(
-      'SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are not set. Run with '
+      '${missing.join(', ')} not set. Run with '
       '--dart-define-from-file=env.json (see env.example.json).',
     );
   }

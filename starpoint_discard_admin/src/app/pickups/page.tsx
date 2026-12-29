@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Card, PageHeader, Table, Row, Cell, Badge, money, dateTime } from '@/shared/ui/primitives';
 import { createClient, getCurrentProfile } from '@/shared/supabase/server';
 import { Forbidden } from '@/shared/ui/forbidden';
@@ -51,10 +52,10 @@ export default async function PickupsPage({
           <a
             key={option.key}
             href={`/pickups?filter=${option.key}`}
-            className={`rounded-[12px] px-3 py-2 text-sm ${
+            className={`rounded-control px-3 py-2 text-sm ${
               filter === option.key
-                ? 'bg-white font-semibold text-[var(--spd-color-background)]'
-                : 'bg-[var(--spd-color-surface)] text-[var(--spd-color-text-secondary)]'
+                ? 'bg-primary font-semibold text-[var(--spd-color-background)]'
+                : 'bg-surface text-text-secondary'
             }`}
           >
             {option.label}
@@ -64,7 +65,7 @@ export default async function PickupsPage({
 
       <Card>
         {error ? (
-          <p className="py-8 text-center text-sm text-[var(--spd-color-danger)]">
+          <p className="py-8 text-center text-sm text-danger">
             {error.message}
           </p>
         ) : (
@@ -85,7 +86,14 @@ export default async function PickupsPage({
           >
             {pickups.map((pickup) => (
               <Row key={pickup.id}>
-                <Cell>{pickup.reference}</Cell>
+                <Cell>
+                  <Link
+                    href={`/pickups/${pickup.id}`}
+                    className="font-medium text-primary underline-offset-2 hover:underline"
+                  >
+                    {pickup.reference}
+                  </Link>
+                </Cell>
                 <Cell muted>{pickup.customer?.full_name ?? ''}</Cell>
                 <Cell muted>{pickup.waste_types?.name ?? ''}</Cell>
                 <Cell muted>{pickup.bin_sizes?.name ?? ''}</Cell>

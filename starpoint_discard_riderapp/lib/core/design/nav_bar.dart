@@ -1,20 +1,14 @@
-import 'dart:ui';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import 'motion.dart';
+import 'theme.dart';
 import 'tokens.g.dart';
-import 'widgets.dart';
 
-/// One destination in [SpdNavBar].
-///
-/// A slot is either a branch of the shell or a standalone action. The centre
-/// Book button is an action: it pushes a full screen flow rather than switching
-/// tabs, so it must not participate in the selected index at all. Modelling
-/// that difference here is what keeps the two from being confused, which is the
-/// classic way a five slot bar over four branches selects the wrong tab.
+/// One slot in the bar: a destination, or the raised centre action.
 class SpdNavSlot {
   const SpdNavSlot({
     required this.icon,
@@ -22,7 +16,6 @@ class SpdNavSlot {
     this.badgeCount = 0,
   }) : isAction = false;
 
-  /// A raised centre action. Not a destination, so it is never "selected".
   const SpdNavSlot.action({required this.icon, required this.label})
     : badgeCount = 0,
       isAction = true;
@@ -33,23 +26,30 @@ class SpdNavSlot {
   final bool isAction;
 }
 
-/// The bottom navigation bar for both apps.
+/// The bottom navigation bar for both apps: a floating pill of liquid glass.
 ///
-/// Hand rolled rather than a Material `NavigationBar` because the theme has no
-/// `navigationBarTheme` and the stock component fights this palette: it wants a
-/// light surface tint, its own indicator shape and its own type scale.
+/// Hand rolled rather than a Material `NavigationBar`, because that component
+/// is docked to the bottom edge by design and wants its own surface tint,
+/// indicator shape and type scale, all of which fight this palette.
 ///
-/// The interaction is doing three things at once, all of them cheap:
+/// It floats rather than sitting on the bottom edge, which is the whole point:
+/// the map, the hero image and the list behind it run to the bottom of the
+/// screen and the bar is clearly a layer above the app rather than a border
+/// around it.
 ///
-///   - a pill slides between slots on an overshooting curve, so selection has
-///     a direction rather than just a new colour
-///   - the selected icon fills in, animating the Material Symbols `FILL` axis
-///     from 0 to 1. That is a real variable font axis, so the glyph thickens
-///     continuously instead of being swapped for a different icon
-///   - the label of the selected slot brightens and rises slightly
+/// Four things happen on selection, all of them cheap:
 ///
-/// Everything routes through [SpdMotion.resolve], so with reduce motion turned
-/// on the bar simply arrives in its final state.
+///   - a pill slides between slots on an overshooting curve, so the change has
+///     a direction rather than only a new colour
+///   - the selected icon fills in by animating the Material Symbols `FILL`
+///     variable font axis from 0 to 1, so the glyph thickens continuously
+///     rather than being swapped for a different icon
+///   - the label brightens
+///   - the tap is confirmed with haptics, which matters because the screen
+///     behind may still be loading
+///
+/// Everything routes through [SpdMotion.resolve], so with reduce motion on the
+/// bar simply arrives in its final state.
 class SpdNavBar extends StatelessWidget {
   const SpdNavBar({
     super.key,
@@ -59,24 +59,32 @@ class SpdNavBar extends StatelessWidget {
     this.onAction,
   });
 
-  /// Every slot, in the order they are drawn, including any action.
   final List<SpdNavSlot> slots;
 
-  /// The selected **destination** index, counted over destinations only, so an
-  /// action in the middle does not shift the numbering the caller passes.
+  /// Counts destinations only, so an action slot never shifts it.
   final int currentIndex;
 
-  /// Called with a destination index, never with an action.
   final ValueChanged<int> onSelected;
-
-  /// Called when the raised action is tapped.
   final VoidCallback? onAction;
+
+  /// Height of the glass pill itself.
+  static const double barHeight = 64;
+
+  /// Gap between the pill and the bottom safe area.
+  static const double floatGap = 12;
+
+  /// Inset from the left and right screen edges.
+  static const double sideInset = SpdSpacing.s16;
+
+  /// How far the raised action rises above the top of the pill.
+  static const double actionOverhang = 18;
 
   /// Maps a slot position to its destination index, skipping actions.
   ///
   /// With a centre action at slot 2 over four destinations this gives
   /// `{0:0, 1:1, 3:2, 4:3}`. Deriving it from [slots] rather than hardcoding it
-  /// means adding or moving a slot cannot silently misalign the selection.
+  /// means adding or moving a slot cannot silently misalign the selection,
+  /// which would not crash: it would quietly select the neighbouring tab.
   int? destinationIndexOf(int slot) {
     if (slots[slot].isAction) return null;
     var index = 0;
@@ -104,84 +112,231 @@ class SpdNavBar extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final selectedSlot = slotIndexOf(currentIndex);
     final hasAction = slots.any((s) => s.isAction);
+    final radius = BorderRadius.circular(SpdRadius.r28);
 
-    final bar = DecoratedBox(
-      decoration: const BoxDecoration(
-        color: SpdColors.neutral850,
-        border: Border(
-          top: BorderSide(color: SpdColors.divider, width: 1),
-        ),
-        boxShadow: [SpdShadows.shadow3],
-      ),
+    // The box is tall enough to contain the raised action, so the overhang is
+    // painted inside the navigation bar's own area. Relying on clipBehavior
+    // alone would leave the Scaffold free to clip the top of the button.
+    final totalHeight =
+        (hasAction ? actionOverhang : 0) + barHeight + floatGap + bottomInset;
+
+    return SizedBox(
+      height: totalHeight,
       child: Padding(
-        padding: EdgeInsets.only(bottom: bottomInset),
-        child: SizedBox(
-          height: 64,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final slotWidth = constraints.maxWidth / slots.length;
+        padding: EdgeInsets.only(
+          left: sideInset,
+          right: sideInset,
+          bottom: floatGap + bottomInset,
+        ),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // The glass pill, aligned to the bottom so the action can rise out
+            // of its top edge.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: barHeight,
+              child: _GlassPill(radius: radius),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: barHeight,
+              // One animated value drives the whole bar: the pill's position,
+              // every icon's fill, every colour and the selected icon's lift.
+              //
+              // It used to be an AnimatedPositioned for the pill plus a
+              // separate TweenAnimationBuilder inside each slot, on a
+              // different curve. Four or five independent animations started
+              // on every tap, they drifted apart because easeInOutCubic and an
+              // overshooting spring do not agree about where they are halfway
+              // through, and the pill moved by changing `left`, which relayouts
+              // the row on every frame directly above a BackdropFilter. That
+              // combination is what made the bar feel loose.
+              child: TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: selectedSlot.toDouble()),
+                duration: SpdMotion.resolve(context, SpdMotion.navGlide),
+                curve: SpdMotion.navCurve,
+                builder: (context, position, _) => _Slots(
+                  slots: slots,
+                  position: position,
+                  onTapSlot: (index) {
+                    final destination = destinationIndexOf(index);
+                    if (destination == null) return;
+                    HapticFeedback.selectionClick();
+                    onSelected(destination);
+                  },
+                ),
+              ),
+            ),
+            // The action is positioned over the pill rather than inside the
+            // Row, so it can overhang the top edge without the Row having to
+            // reserve the extra height.
+            //
+            // Positioned over its own slot rather than aligned: Align insets by
+            // the child's own width, which lands a 56dp disc several pixels off
+            // the slot centre. Placing it from the slot geometry is exact, and
+            // it keeps working when the action is not the middle slot.
+            if (hasAction)
+              Positioned.fill(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final slotWidth = constraints.maxWidth / slots.length;
+                    final slot = slots.indexWhere((s) => s.isAction);
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          top: 0,
+                          left: slotWidth * slot,
+                          width: slotWidth,
+                          child: Center(
+                            child: _ActionSlot(
+                              slot: slots[slot],
+                              onTap: onAction,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-              return Stack(
-                children: [
-                  // The pill, drawn under the slots so the icons stay crisp.
-                  AnimatedPositioned(
-                    duration: SpdMotion.resolve(context, SpdMotion.normal),
-                    curve: SpdMotion.emphasised,
-                    left: slotWidth * selectedSlot,
-                    top: 0,
-                    width: slotWidth,
-                    height: 64,
-                    child: Center(
-                      child: Container(
-                        width: slotWidth - SpdSpacing.s20,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          color: SpdColors.textPrimary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(SpdRadius.r20),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      for (final (index, slot) in slots.indexed)
-                        Expanded(
-                          child: slot.isAction
-                              ? _ActionSlot(slot: slot, onTap: onAction)
-                              : _DestinationSlot(
-                                  slot: slot,
-                                  isSelected: index == selectedSlot,
-                                  onTap: () {
-                                    final destination = destinationIndexOf(
-                                      index,
-                                    );
-                                    if (destination == null) return;
-                                    // Confirms the tap even when the screen
-                                    // behind is still loading.
-                                    HapticFeedback.selectionClick();
-                                    onSelected(destination);
-                                  },
-                                ),
-                        ),
-                    ],
-                  ),
-                ],
-              );
-            },
+/// The translucent, blurred surface the bar floats on.
+class _GlassPill extends StatelessWidget {
+  const _GlassPill({required this.radius});
+
+  final BorderRadius radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tint = isDark ? SpdGlass.tintDark : SpdGlass.tintLight;
+    final edge = isDark ? SpdGlass.borderDark : SpdGlass.borderLight;
+    final glint = isDark ? SpdGlass.highlightDark : SpdGlass.highlightLight;
+
+    // The shadow is painted by an outer box: drawn by the same box as the
+    // translucent fill it would show through the surface it is meant to lift.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: const [SpdShadows.shadow5],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: SpdGlass.blurStrong,
+            sigmaY: SpdGlass.blurStrong,
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tint,
+              borderRadius: radius,
+              border: Border.all(color: edge),
+              // Glass catches light along its top edge. Without this the bar
+              // reads as a dimmed panel rather than as a surface.
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [glint, const Color(0x00000000)],
+                stops: const [0, 0.5],
+              ),
+            ),
           ),
         ),
       ),
     );
+  }
+}
 
-    if (!hasAction) return bar;
+/// The row of slots, and the pill that travels between them.
+///
+/// Everything here is a pure function of [position], the animated slot index.
+/// A slot a third of the way from selected is a third selected, in colour, in
+/// icon fill and in lift, all at the same instant, because they are all read
+/// off the same number.
+class _Slots extends StatelessWidget {
+  const _Slots({
+    required this.slots,
+    required this.position,
+    required this.onTapSlot,
+  });
 
-    // The raised action overhangs the bar, so the stack has to be allowed to
-    // paint outside it. Without unbounded clip behaviour the top of the button
-    // is cut off.
-    return Stack(
-      clipBehavior: Clip.none,
-      alignment: Alignment.topCenter,
-      children: [bar],
+  final List<SpdNavSlot> slots;
+
+  /// The selected slot, mid flight. 1.4 means between slots 1 and 2.
+  final double position;
+
+  final ValueChanged<int> onTapSlot;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final slotWidth = constraints.maxWidth / slots.length;
+
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // Translated rather than positioned, so moving the pill is a paint
+            // and not a relayout of the row sitting above a blur.
+            RepaintBoundary(
+              child: Transform.translate(
+                offset: Offset(slotWidth * position, 0),
+                child: SizedBox(
+                  width: slotWidth,
+                  height: SpdNavBar.barHeight,
+                  child: Center(
+                    child: Container(
+                      width: (slotWidth - SpdSpacing.s12).clamp(
+                        0.0,
+                        double.infinity,
+                      ),
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: p.primaryMuted,
+                        borderRadius: BorderRadius.circular(SpdRadius.r20),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                for (final (index, slot) in slots.indexed)
+                  Expanded(
+                    child: slot.isAction
+                        ? const SizedBox.shrink()
+                        : _DestinationSlot(
+                            slot: slot,
+                            // 1 when the pill is here, 0 once it is a whole
+                            // slot away, and in between while it travels.
+                            weight: (1 - (index - position).abs()).clamp(
+                              0.0,
+                              1.0,
+                            ),
+                            onTap: () => onTapSlot(index),
+                          ),
+                  ),
+              ],
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -190,77 +345,98 @@ class SpdNavBar extends StatelessWidget {
 class _DestinationSlot extends StatelessWidget {
   const _DestinationSlot({
     required this.slot,
-    required this.isSelected,
+    required this.weight,
     required this.onTap,
   });
 
   final SpdNavSlot slot;
-  final bool isSelected;
+
+  /// How selected this slot is, from 0 to 1. Not a bool, so the handover
+  /// between two slots is continuous instead of both of them snapping.
+  final double weight;
+
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final duration = SpdMotion.resolve(context, SpdMotion.normal);
+    final p = context.spd;
+    final colour = Color.lerp(p.textTertiary, p.primary, weight)!;
 
     return Semantics(
       button: true,
-      selected: isSelected,
-      label: slot.badgeCount > 0
-          ? '${slot.label}, ${slot.badgeCount} unread'
-          : slot.label,
-      child: InkResponse(
+      selected: weight > 0.5,
+      label: slot.label,
+      child: _PressFeedback(
         onTap: onTap,
-        radius: 44,
-        containedInkWell: false,
-        child: TweenAnimationBuilder<double>(
-          // One value drives fill, colour, scale and the label together, so
-          // they cannot drift out of step with each other.
-          tween: Tween(begin: 0, end: isSelected ? 1 : 0),
-          duration: duration,
-          curve: SpdMotion.standard,
-          builder: (context, t, _) {
-            final colour = Color.lerp(
-              SpdColors.textTertiary,
-              SpdColors.textPrimary,
-              t,
-            )!;
-
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Transform.scale(
-                  // A small lift, not a bounce. Anything larger reads as a
-                  // glitch when tabs are switched quickly.
-                  scale: 1 + (0.12 * t),
-                  child: _BadgedIcon(
-                    icon: slot.icon,
-                    // The variable font axis. This is why the glyph thickens
-                    // rather than swapping to a different icon.
-                    fill: t,
-                    colour: colour,
-                    count: slot.badgeCount,
-                  ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // A small lift and swell as the slot takes the selection. Both are
+            // transforms, so neither disturbs the row's layout.
+            Transform.translate(
+              offset: Offset(0, -2 * weight),
+              child: Transform.scale(
+                scale: 1 + 0.06 * weight,
+                child: _BadgedIcon(
+                  icon: slot.icon,
+                  // A real variable font axis, so the glyph thickens rather
+                  // than being swapped for a filled variant.
+                  fill: weight,
+                  colour: colour,
+                  count: slot.badgeCount,
                 ),
-                const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: SpdFittedLabel(
-                    slot.label,
-                    style: SpdText.labelSmall.copyWith(
-                      fontSize: 10,
-                      color: colour,
-                      fontWeight: FontWeight.lerp(
-                        FontWeight.w500,
-                        FontWeight.w700,
-                        t,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
+              ),
+            ),
+            const SizedBox(height: 2),
+            // The label must not wrap: five slots on a 320dp screen leaves
+            // each one about 57dp wide, and a second line would push the icon
+            // out of the pill.
+            Text(
+              slot.label,
+              maxLines: 1,
+              overflow: TextOverflow.clip,
+              softWrap: false,
+              textAlign: TextAlign.center,
+              style: SpdText.labelSmall.copyWith(color: colour),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+/// A quick squeeze on press, in place of an ink ripple.
+///
+/// A Material ripple spreading across a translucent pill reads as a smear
+/// rather than as a press, and it adds a second animation arguing with the one
+/// that matters.
+class _PressFeedback extends StatefulWidget {
+  const _PressFeedback({required this.child, required this.onTap});
+
+  final Widget child;
+  final VoidCallback onTap;
+
+  @override
+  State<_PressFeedback> createState() => _PressFeedbackState();
+}
+
+class _PressFeedbackState extends State<_PressFeedback> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => _down = true),
+      onTapUp: (_) => setState(() => _down = false),
+      onTapCancel: () => setState(() => _down = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _down ? 0.92 : 1,
+        duration: SpdMotion.resolve(context, SpdMotion.instant),
+        curve: SpdMotion.standard,
+        child: widget.child,
       ),
     );
   }
@@ -281,7 +457,8 @@ class _BadgedIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glyph = Icon(icon, fill: fill, size: 24, color: colour);
+    final p = context.spd;
+    final glyph = Icon(icon, size: 22, color: colour, fill: fill);
     if (count <= 0) return glyph;
 
     return Stack(
@@ -291,30 +468,32 @@ class _BadgedIcon extends StatelessWidget {
         Positioned(
           right: -6,
           top: -4,
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: 1),
-            duration: SpdMotion.resolve(context, SpdMotion.normal),
-            curve: SpdMotion.emphasised,
-            builder: (context, t, child) =>
-                Transform.scale(scale: t, child: child),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-              constraints: const BoxConstraints(minWidth: 16),
-              decoration: BoxDecoration(
-                color: SpdColors.danger,
-                borderRadius: BorderRadius.circular(SpdRadius.r20),
-                border: Border.all(color: SpdColors.neutral850, width: 1.5),
-              ),
-              child: Text(
-                // Past 99 the exact number stops mattering and the pill would
-                // widen enough to cover the icon beside it.
-                count > 99 ? '99+' : '$count',
-                textAlign: TextAlign.center,
-                style: SpdText.labelSmall.copyWith(
-                  fontSize: 9,
-                  height: 1.2,
-                  fontWeight: FontWeight.w700,
-                  color: SpdColors.background,
+          child: Semantics(
+            // Read out, because a number drawn on an icon is invisible to a
+            // screen reader otherwise.
+            label: '$count unread',
+            child: AnimatedScale(
+              scale: 1,
+              duration: SpdMotion.resolve(context, SpdMotion.fast),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                constraints: const BoxConstraints(minWidth: 16),
+                decoration: BoxDecoration(
+                  color: p.danger,
+                  borderRadius: BorderRadius.circular(SpdRadius.r999),
+                  // A ring in the bar's own tone, so the badge reads as
+                  // separate from the icon underneath it.
+                  border: Border.all(color: p.surfaceSunken, width: 1.5),
+                ),
+                child: Text(
+                  // Three digits would be wider than the icon it sits on.
+                  count > 99 ? '99+' : '$count',
+                  textAlign: TextAlign.center,
+                  style: SpdText.labelSmall.copyWith(
+                    color: p.textInverse,
+                    fontSize: 9,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ),
@@ -325,12 +504,7 @@ class _BadgedIcon extends StatelessWidget {
   }
 }
 
-/// The raised centre action.
-///
-/// Booking is the thing this app exists to do, so it is given the one control
-/// that is impossible to miss: a circle that breaks the line of the bar. It is
-/// deliberately not a tab, because it opens a flow the user finishes and leaves
-/// rather than a place they come back to.
+/// The raised centre action: a brand coloured disc breaking the line of the bar.
 class _ActionSlot extends StatefulWidget {
   const _ActionSlot({required this.slot, required this.onTap});
 
@@ -345,56 +519,49 @@ class _ActionSlotState extends State<_ActionSlot> {
   bool _pressed = false;
 
   void _setPressed(bool value) {
-    if (_pressed == value) return;
-    setState(() => _pressed = value);
+    if (_pressed != value && mounted) setState(() => _pressed = value);
   }
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+    final enabled = widget.onTap != null;
+
     return Semantics(
       button: true,
       label: widget.slot.label,
       child: GestureDetector(
-        onTapDown: (_) => _setPressed(true),
-        onTapCancel: () => _setPressed(false),
-        onTapUp: (_) => _setPressed(false),
-        onTap: widget.onTap == null
-            ? null
-            : () {
+        behavior: HitTestBehavior.opaque,
+        onTapDown: enabled ? (_) => _setPressed(true) : null,
+        // Both cancel paths matter: without onTapCancel a drag off the button
+        // leaves it stuck looking pressed.
+        onTapCancel: enabled ? () => _setPressed(false) : null,
+        onTapUp: enabled ? (_) => _setPressed(false) : null,
+        onTap: enabled
+            ? () {
                 HapticFeedback.mediumImpact();
                 widget.onTap!();
-              },
-        behavior: HitTestBehavior.opaque,
-        child: Center(
-          child: AnimatedScale(
-            scale: _pressed ? 0.92 : 1,
-            duration: SpdMotion.resolve(context, SpdMotion.instant),
-            curve: SpdMotion.standard,
-            child: Transform.translate(
-              // Lifts clear of the bar so it reads as sitting on top of it.
-              offset: const Offset(0, -14),
-              child: Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: SpdColors.textPrimary,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: SpdColors.textPrimary.withValues(alpha: 0.22),
-                      blurRadius: 16,
-                      spreadRadius: 1,
-                    ),
-                    SpdShadows.shadow1,
-                  ],
-                ),
-                child: Icon(
-                  widget.slot.icon,
-                  fill: 1,
-                  size: 28,
-                  color: SpdColors.background,
-                ),
-              ),
+              }
+            : null,
+        child: AnimatedScale(
+          scale: _pressed ? 0.92 : 1,
+          duration: SpdMotion.resolve(context, SpdMotion.instant),
+          curve: SpdMotion.standard,
+          child: Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: p.primary,
+              shape: BoxShape.circle,
+              boxShadow: const [SpdShadows.shadow3],
+              // A ring separates the disc from the glass it overlaps.
+              border: Border.all(color: p.background, width: 3),
+            ),
+            child: Icon(
+              widget.slot.icon,
+              size: 26,
+              fill: 1,
+              color: p.primaryText,
             ),
           ),
         ),
@@ -403,33 +570,7 @@ class _ActionSlotState extends State<_ActionSlot> {
   }
 }
 
-/// A frosted header that keeps content readable as it scrolls underneath.
-///
-/// Used by both dashboards. Kept here beside the bar because the two share the
-/// same job: a fixed edge of the screen that has to stay legible over whatever
-/// is behind it.
-class SpdGlassBar extends StatelessWidget {
-  const SpdGlassBar({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: SpdColors.background.withValues(alpha: 0.72),
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-/// Icons used by the bars, named once so both apps agree.
+/// The Material Symbols used by the bar, named by role.
 abstract final class SpdNavIcons {
   static const home = Symbols.home;
   static const pickups = Symbols.local_shipping;

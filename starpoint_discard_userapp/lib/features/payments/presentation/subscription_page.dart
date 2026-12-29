@@ -25,7 +25,7 @@ class SubscriptionPage extends ConsumerWidget {
     final current = ref.watch(mySubscriptionProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -35,8 +35,8 @@ class SubscriptionPage extends ConsumerWidget {
         title: const Text('Subscription'),
       ),
       body: plans.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => Center(
           child: Padding(
@@ -44,7 +44,9 @@ class SubscriptionPage extends ConsumerWidget {
             child: Text(
               error is Failure ? error.message : 'Could not load the plans.',
               textAlign: TextAlign.center,
-              style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+              style: SpdText.bodyLarge.copyWith(
+                color: context.spd.textSecondary,
+              ),
             ),
           ),
         ),
@@ -68,6 +70,9 @@ class SubscriptionPage extends ConsumerWidget {
                 style: SpdText.headlineSmall.copyWith(fontSize: 20),
               ),
               const SizedBox(height: SpdSpacing.s12),
+            ] else ...[
+              SpdFadeIn(child: const _PlansIntro()),
+              const SizedBox(height: SpdSpacing.s20),
             ],
             for (final (index, plan) in list.indexed)
               Padding(
@@ -82,6 +87,13 @@ class SubscriptionPage extends ConsumerWidget {
                     // past_due row, and disabling every card on the strength of
                     // it left the wrong choice permanent with no way back.
                     canSubscribe: _canChoose(current.valueOrNull),
+                    // The middle plan of three is the conventional "popular"
+                    // slot. Only highlighted when nothing is chosen yet, so it
+                    // never competes with the card the user is actually on.
+                    popular:
+                        current.valueOrNull == null &&
+                        list.length >= 3 &&
+                        index == 1,
                     onSubscribe: () => _choose(context, ref, plan, current),
                   ),
                 ),
@@ -149,12 +161,12 @@ class SubscriptionPage extends ConsumerWidget {
   ) => showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: SpdColors.surface,
+      backgroundColor: context.spd.surface,
       title: Text('Switch to ${plan.name}?', style: SpdText.headlineSmall),
       content: Text(
         'Your unpaid ${pending.planName.isEmpty ? 'plan' : pending.planName} '
         'will be dropped and nothing has been charged for it.',
-        style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+        style: SpdText.bodyMedium.copyWith(color: context.spd.textSecondary),
       ),
       actions: [
         TextButton(
@@ -198,7 +210,7 @@ class SubscriptionPage extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: SpdColors.surface,
+        backgroundColor: context.spd.surface,
         title: Text(
           isUnpaid ? 'Discard this plan?' : 'Cancel subscription?',
           style: SpdText.headlineSmall,
@@ -210,7 +222,7 @@ class SubscriptionPage extends ConsumerWidget {
               : 'You keep your plan until '
                     '${DateFormat('d MMMM').format(subscription.currentPeriodEnd)}, '
                     'and it will not renew after that.',
-          style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+          style: SpdText.bodyMedium.copyWith(color: context.spd.textSecondary),
         ),
         actions: [
           TextButton(
@@ -219,7 +231,7 @@ class SubscriptionPage extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: SpdColors.danger),
+            style: FilledButton.styleFrom(backgroundColor: context.spd.danger),
             child: Text(isUnpaid ? 'Discard' : 'Cancel'),
           ),
         ],
@@ -265,10 +277,10 @@ class _CurrentSubscription extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(SpdSpacing.s20),
       decoration: BoxDecoration(
-        color: SpdColors.surface,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r20),
         border: Border.all(
-          color: needsPayment ? SpdColors.warning : SpdColors.success,
+          color: needsPayment ? context.spd.warning : context.spd.success,
           width: 1.5,
         ),
       ),
@@ -295,7 +307,9 @@ class _CurrentSubscription extends StatelessWidget {
                   subscription.status.label,
                   alignment: Alignment.centerRight,
                   style: SpdText.labelLarge.copyWith(
-                    color: needsPayment ? SpdColors.warning : SpdColors.success,
+                    color: needsPayment
+                        ? context.spd.warning
+                        : context.spd.success,
                   ),
                 ),
               ),
@@ -310,7 +324,9 @@ class _CurrentSubscription extends StatelessWidget {
           ),
           Text(
             'Renews ${DateFormat('d MMMM yyyy').format(subscription.currentPeriodEnd)}',
-            style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+            style: SpdText.labelMedium.copyWith(
+              color: context.spd.textSecondary,
+            ),
           ),
           const SizedBox(height: SpdSpacing.s16),
           if (needsPayment) ...[
@@ -329,14 +345,11 @@ class _CurrentSubscription extends StatelessWidget {
                   child: Text(
                     'Not the right plan? Pick another below.',
                     style: SpdText.labelMedium.copyWith(
-                      color: SpdColors.textSecondary,
+                      color: context.spd.textSecondary,
                     ),
                   ),
                 ),
-                TextButton(
-                  onPressed: onCancel,
-                  child: const Text('Discard'),
-                ),
+                TextButton(onPressed: onCancel, child: const Text('Discard')),
               ],
             ),
           ] else
@@ -350,120 +363,248 @@ class _CurrentSubscription extends StatelessWidget {
   }
 }
 
+/// A short lead in above the plan list, shown only to someone with no plan.
+class _PlansIntro extends StatelessWidget {
+  const _PlansIntro();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+    return Container(
+      padding: const EdgeInsets.all(SpdSpacing.s20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(SpdRadius.r20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            p.primary.withValues(alpha: 0.18),
+            p.primaryMuted.withValues(alpha: 0.10),
+          ],
+        ),
+        border: Border.all(color: p.primary.withValues(alpha: 0.30)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: p.primary.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Symbols.workspace_premium, fill: 1, color: p.primary),
+          ),
+          const SizedBox(width: SpdSpacing.s16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Subscribe and save',
+                  style: SpdText.titleMedium.copyWith(fontSize: 17),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'A set number of collections each month at a lower price than '
+                  'booking one at a time.',
+                  style: SpdText.bodySmall.copyWith(
+                    color: p.textSecondary,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.plan,
     required this.isCurrent,
     required this.canSubscribe,
     required this.onSubscribe,
+    this.popular = false,
   });
 
   final SubscriptionPlan plan;
   final bool isCurrent;
   final bool canSubscribe;
+  final bool popular;
   final VoidCallback onSubscribe;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SpdSpacing.s20),
+    final p = context.spd;
+    final radius = BorderRadius.circular(SpdRadius.r20);
+
+    return DecoratedBox(
+      // The popular card lifts off the page with a soft brand glow. The others
+      // sit flat, so the one worth looking at is obvious before a word is read.
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
-        borderRadius: BorderRadius.circular(SpdRadius.r20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      plan.name,
-                      style: SpdText.headlineSmall.copyWith(fontSize: 20),
-                    ),
-                    const SizedBox(height: SpdSpacing.s4),
-                    Text(
-                      plan.allowanceLabel,
-                      style: SpdText.labelMedium.copyWith(
-                        color: SpdColors.textSecondary,
-                      ),
-                    ),
-                  ],
+        borderRadius: radius,
+        boxShadow: popular
+            ? [
+                BoxShadow(
+                  color: p.primary.withValues(alpha: 0.22),
+                  blurRadius: 28,
+                  offset: const Offset(0, 10),
                 ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    'GHS ${plan.price.toStringAsFixed(0)}',
-                    style: SpdText.titleMedium.copyWith(fontSize: 24),
-                  ),
-                  Text(
-                    'per ${plan.billingInterval}',
-                    style: SpdText.labelSmall.copyWith(
-                      color: SpdColors.textTertiary,
-                    ),
-                  ),
-                ],
-              ),
+              ]
+            : const [SpdShadows.shadow2],
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(SpdSpacing.s20),
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: popular
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [p.primaryMuted.withValues(alpha: 0.35), p.surface],
+                )
+              : null,
+          color: popular ? null : p.surface,
+          border: Border.all(
+            color: popular ? p.primary : p.border,
+            width: popular ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // On its own line, so it never competes with the name or the price
+            // for width on a narrow screen.
+            if (popular) ...[
+              const _PopularTag(),
+              const SizedBox(height: SpdSpacing.s12),
             ],
-          ),
-          const SizedBox(height: SpdSpacing.s12),
-          Text(
-            plan.description,
-            style: SpdText.bodyMedium.copyWith(
-              fontSize: 15,
-              color: SpdColors.textSecondary,
-            ),
-          ),
-          if (plan.features.isNotEmpty) ...[
-            const SizedBox(height: SpdSpacing.s12),
-            for (final feature in plan.features)
-              Padding(
-                padding: const EdgeInsets.only(bottom: SpdSpacing.s4),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Symbols.check_circle,
-                      fill: 1,
-                      size: 18,
-                      color: SpdColors.success,
-                    ),
-                    const SizedBox(width: SpdSpacing.s8),
-                    Expanded(
-                      child: Text(
-                        feature,
-                        style: SpdText.bodySmall.copyWith(
-                          color: SpdColors.textSecondary,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        plan.name,
+                        style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: SpdSpacing.s4),
+                      Text(
+                        plan.allowanceLabel,
+                        style: SpdText.labelMedium.copyWith(
+                          color: p.textSecondary,
                         ),
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: SpdSpacing.s8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      'GHS ${plan.price.toStringAsFixed(0)}',
+                      style: SpdText.titleMedium.copyWith(
+                        fontSize: 26,
+                        color: popular ? p.primary : p.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      'per ${plan.billingInterval}',
+                      style: SpdText.labelSmall.copyWith(color: p.textTertiary),
                     ),
                   ],
                 ),
+              ],
+            ),
+            const SizedBox(height: SpdSpacing.s12),
+            Text(
+              plan.description,
+              style: SpdText.bodyMedium.copyWith(
+                fontSize: 15,
+                color: p.textSecondary,
               ),
+            ),
+            if (plan.features.isNotEmpty) ...[
+              const SizedBox(height: SpdSpacing.s16),
+              for (final feature in plan.features)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: SpdSpacing.s8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Symbols.check_circle,
+                        fill: 1,
+                        size: 18,
+                        color: p.success,
+                      ),
+                      const SizedBox(width: SpdSpacing.s8),
+                      Expanded(
+                        child: Text(
+                          feature,
+                          style: SpdText.bodySmall.copyWith(
+                            color: p.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+            const SizedBox(height: SpdSpacing.s16),
+            SpdPrimaryButton(
+              // Every plan button reads the same, so the plan id is what tells
+              // them apart to a test or a screen reader.
+              key: ValueKey('choose-${plan.id}'),
+              // "Choose <name>" repeats the heading directly above it and is the
+              // longest label in the app. The card already says which plan this
+              // is, so the button only has to say what tapping does.
+              label: switch ((isCurrent, canSubscribe)) {
+                (true, true) => 'Selected, not paid',
+                (true, false) => 'Your current plan',
+                _ => 'Choose this plan',
+              },
+              height: 48,
+              onPressed: isCurrent || !canSubscribe ? null : onSubscribe,
+            ),
           ],
-          const SizedBox(height: SpdSpacing.s16),
-          SpdPrimaryButton(
-            // Every plan button reads the same, so the plan id is what tells
-            // them apart to a test or a screen reader.
-            key: ValueKey('choose-${plan.id}'),
-            // "Choose <name>" repeats the heading directly above it and is the
-            // longest label in the app. The card already says which plan this
-            // is, so the button only has to say what tapping does.
-            label: switch ((isCurrent, canSubscribe)) {
-              (true, true) => 'Selected, not paid',
-              (true, false) => 'Your current plan',
-              _ => 'Choose this plan',
-            },
-            height: 48,
-            onPressed: isCurrent || !canSubscribe ? null : onSubscribe,
-          ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The "Popular" badge on the recommended plan.
+class _PopularTag extends StatelessWidget {
+  const _PopularTag();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: SpdSpacing.s8,
+        vertical: 3,
+      ),
+      decoration: BoxDecoration(
+        color: p.primary,
+        borderRadius: BorderRadius.circular(SpdRadius.r999),
+      ),
+      child: Text(
+        'Popular',
+        style: SpdText.labelSmall.copyWith(
+          color: p.primaryText,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

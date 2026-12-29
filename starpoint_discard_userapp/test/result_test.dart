@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:starpoint_discard_userapp/core/core.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
   group('Result', () {
@@ -79,6 +80,72 @@ void main() {
       ]) {
         expect(Failure(kind, 'x').isRetryable, isFalse, reason: kind.name);
       }
+    });
+  });
+
+  group('Edge Function errors', () {
+    test('the function\'s own sentence is what the customer reads', () {
+      // The payment function answers 503 with this while provider keys are
+      // absent. A customer seeing a spinner instead is how somebody comes away
+      // believing they paid.
+      final failure = mapSupabaseError(
+        const FunctionsHttpException(
+          status: 503,
+          details: {
+            'error':
+                'Payments are not switched on yet. Nothing has been charged.',
+            'detail': 'Set PAYMENT_PROVIDER=paystack and PAYSTACK_SECRET_KEY.',
+          },
+        ),
+      );
+
+      expect(
+        failure.message,
+        'Payments are not switched on yet. Nothing has been charged.',
+      );
+      expect(failure.kind, FailureKind.server);
+      expect(failure.code, 'function_503');
+    });
+
+    test('statuses map to kinds the UI already knows how to act on', () {
+      for (final (status, kind) in [
+        (401, FailureKind.unauthorised),
+        (403, FailureKind.unauthorised),
+        (404, FailureKind.notFound),
+        (409, FailureKind.conflict),
+        (400, FailureKind.validation),
+        (429, FailureKind.rateLimited),
+        (500, FailureKind.server),
+      ]) {
+        expect(
+          mapSupabaseError(FunctionsHttpException(status: status)).kind,
+          kind,
+          reason: 'status $status',
+        );
+      }
+    });
+
+    test('a body that is not our shape never reaches the user', () {
+      for (final details in <Object?>[
+        'Internal Server Error',
+        {'message': 'boom'},
+        {'error': 42},
+        null,
+      ]) {
+        expect(
+          mapSupabaseError(
+            FunctionsHttpException(status: 500, details: details),
+          ).message,
+          'Something went wrong. Please try again.',
+          reason: '$details',
+        );
+      }
+    });
+
+    test('a function that could not be reached is a network failure', () {
+      final failure = mapSupabaseError(const FunctionsFetchException());
+      expect(failure.kind, FailureKind.network);
+      expect(failure.isRetryable, isTrue);
     });
   });
 }

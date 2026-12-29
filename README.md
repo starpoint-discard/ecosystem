@@ -4,6 +4,37 @@
 Customers book a pickup, riders collect it, and operations runs the whole thing
 from a console.
 
+## Building the apps
+
+```
+flutter build apk --release --dart-define-from-file=env.json
+```
+
+## Demo accounts
+
+Three demo accounts live on the Supabase project: a customer, a rider and an
+administrator. The backend tooling creates them, generates a password that
+satisfies the project policy, and prints it once:
+
+```
+cd starpoint_backend && npm run demo:create
+```
+
+| Role | Email | Name |
+|---|---|---|
+| user | demo.customer@example.com | Akosua Darko |
+| rider | demo.rider@example.com | Kwame Asante |
+| admin | demo.admin@example.com | Starpoint Operations |
+
+`npm run demo:list` reports their current state, and running `demo:create` again
+resets all three to a fresh password. These are real accounts on the live
+project, so no password for them is recorded in this repository. Read it from
+the command output, and keep it out of files that git tracks.
+
+The admin role is granted only by `starpoint_backend/scripts/admin.mjs`, which
+needs the service role key. The sign up trigger writes `role='user'`
+unconditionally, so no account can promote itself through the console.
+
 ## The four systems
 
 | Folder | What it is | Stack |

@@ -49,6 +49,64 @@ function dartDefault(name) {
  */
 const ACCRA_TILE = { z: 12, x: 2045, y: 1984 };
 
+/** A vector tile covering Accra, for the Mapbox basemap. */
+const ACCRA_VECTOR_TILE = { z: 15, x: 16365, y: 15875 };
+
+const ENV_JSON = resolve(REPO, 'env.json');
+const MAP_DART = resolve(
+  REPO,
+  'starpoint_discard_userapp/lib/core/design/map.dart',
+);
+
+/** Reads a build value out of env.json. */
+function envValue(name) {
+  const config = JSON.parse(readFileSync(ENV_JSON, 'utf8'));
+  const value = config[name];
+  assert.ok(value, `${name} is not set in env.json`);
+  return value;
+}
+
+/**
+ * The Standard style configuration keys the app actually sets, read out of
+ * map.dart rather than restated here.
+ *
+ * Mapbox ignores a configuration key it does not recognise, so a renamed key
+ * does not throw: it leaves the basemap untinted and stock looking, while every
+ * test that only checks the style loads keeps passing. Reading the real list and
+ * checking it against the style's own schema is what catches that.
+ */
+function styleConfigKeys() {
+  const source = readFileSync(MAP_DART, 'utf8');
+
+  // The app sends its configuration in two batches, because one unknown key
+  // makes the SDK reject the whole map it is given and the colours must not
+  // be lost along with an unsupported extra. Both batches are read.
+  const marker = '_configure({';
+  const keys = [];
+  let from = source.indexOf(marker);
+  assert.ok(from >= 0, 'Could not find a style configuration block in map.dart');
+
+  while (from >= 0) {
+    const body = source.slice(from + marker.length);
+    const close = body.indexOf('});');
+    assert.ok(close > 0, 'Style configuration block is not closed');
+    for (const line of body.slice(0, close).split('\n')) {
+      const quoted = line.indexOf("'");
+      if (quoted < 0) continue;
+      const shut = line.indexOf("'", quoted + 1);
+      if (shut < 0) continue;
+      if (line.slice(shut + 1).trimStart().startsWith(':')) {
+        keys.push(line.slice(quoted + 1, shut));
+      }
+    }
+    from = source.indexOf(marker, from + marker.length);
+  }
+
+  assert.ok(keys.length > 5, `Expected several config keys, found ${keys.length}`);
+  return keys;
+}
+
+
 const USER_AGENT = 'StarpointDiscard/1.0 (support@starpointdiscard.com)';
 
 const fetchWithTimeout = (url, options = {}) =>
@@ -58,184 +116,241 @@ const fetchWithTimeout = (url, options = {}) =>
     signal: AbortSignal.timeout(20_000),
   });
 
-describe('map tiles', () => {
-  const template = dartDefault('SPD_TILE_URL');
+describe('mapbox basemap', () => {
+  const styleUri = dartDefault('SPD_MAPBOX_STYLE');
+  const token = envValue('MAPBOX_PUBLIC_TOKEN');
 
-  const tileUrl = ({ z, x, y }, { retina = false } = {}) =>
-    template
-      .replace('{s}', 'a')
-      .replace('{z}', z)
-      .replace('{x}', x)
-      .replace('{y}', y)
-      .replace('{r}', retina ? '@2x' : '');
+  // mapbox://styles/<owner>/<id> is what the SDK takes; the HTTP form is what
+  // the Styles API takes. Converting here keeps one source for the style.
+  const styleApiUrl = () => {
+    const prefix = 'mapbox://styles/';
+    assert.ok(styleUri.startsWith(prefix), `${styleUri} is not a mapbox:// style URI`);
+    const path = styleUri.slice(prefix.length);
+    return `https://api.mapbox.com/styles/v1/${path}?access_token=${token}`;
+  };
 
-  test('the configured template is a raster endpoint', () => {
-    // flutter_map's TileLayer decodes bytes as an image. Pointing it at a
-    // vector tile service is the exact mistake this suite was written for, and
-    // it is visible in the URL before a single request is made.
-    assert.match(
-      template,
-      /\.(png|jpe?g|webp)(\?|$)/,
-      `Tile template "${template}" does not end in a raster extension. ` +
-        'flutter_map cannot decode vector tiles.',
-    );
-    assert.ok(
-      !/openfreemap\.org/.test(template),
-      'OpenFreeMap serves vector tiles only and returns empty bodies for ' +
-        'raster requests.',
-    );
+  test('the configured style is a mapbox style uri', () => {
+    assert.ok(styleUri.startsWith('mapbox://styles/'), styleUri);
   });
 
-  test('a real tile over Accra comes back as a decodable image', async () => {
-    const response = await fetchWithTimeout(tileUrl(ACCRA_TILE));
+  test('the token is a public token, not a secret one', () => {
+    // A secret sk token in a shipped app is a credential leak, and it is also
+    // the wrong kind: the SDK wants the public one.
+    assert.ok(token.startsWith('pk.'), 'MAPBOX_PUBLIC_TOKEN must be a pk token');
+    assert.ok(!token.startsWith('sk.'), 'a secret token must never be shipped');
+  });
+
+  test('the token is accepted by mapbox', async () => {
+    const response = await fetchWithTimeout(
+      `https://api.mapbox.com/tokens/v2?access_token=${token}`,
+    );
+    assert.equal(response.status, 200, 'token rejected by Mapbox');
+    const body = await response.json();
+    assert.equal(body.code, 'TokenValid');
+  });
+
+  test('the style resolves and carries real layers', async () => {
+    const response = await fetchWithTimeout(styleApiUrl());
+    assert.equal(response.status, 200, `style ${styleUri} did not resolve`);
+    const style = await response.json();
+    assert.ok(style.name, 'style has no name');
+    assert.ok(Array.isArray(style.layers) && style.layers.length > 0);
+    assert.ok(style.sources && Object.keys(style.sources).length > 0);
+  });
+
+  test('every configuration key the app sets exists in the style schema', async () => {
+    const response = await fetchWithTimeout(styleApiUrl());
     assert.equal(response.status, 200);
+    const style = await response.json();
+    assert.ok(style.schema, 'the style exposes no configuration schema');
 
-    const type = response.headers.get('content-type') ?? '';
-    assert.match(
-      type,
-      /^image\//,
-      `Expected an image, got "${type}". This is how the blank map bug looked: ` +
-        'a 200 response carrying something that is not an image.',
+    const valid = new Set(Object.keys(style.schema));
+    const unknown = styleConfigKeys().filter((key) => !valid.has(key));
+    assert.deepEqual(
+      unknown,
+      [],
+      `map.dart sets configuration keys the style does not define: ${unknown.join(', ')}. ` +
+        'Mapbox ignores these silently, so the basemap would render untinted.',
     );
+  });
 
-    const bytes = Buffer.from(await response.arrayBuffer());
-
-    // The heart of the regression. The broken source answered 200 with zero
-    // bytes, which every status check in the stack treated as success.
+  test('a real vector tile over Accra comes back with substance', async () => {
+    const { z, x, y } = ACCRA_VECTOR_TILE;
+    const response = await fetchWithTimeout(
+      `https://api.mapbox.com/v4/mapbox.mapbox-streets-v8/${z}/${x}/${y}.mvt` +
+        `?access_token=${token}`,
+    );
+    assert.equal(response.status, 200);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    // The lesson from the blank map: a 200 proves nothing. Accra at z15 is a
+    // dense city tile, so a few hundred bytes would mean an empty tile.
     assert.ok(
-      bytes.length > 1000,
-      `Tile body was ${bytes.length} bytes. An empty or near empty body is ` +
-        'what left every map blank.',
+      bytes.length > 10_000,
+      `expected a dense vector tile, got ${bytes.length} bytes`,
     );
+  });
+});
 
-    // Magic numbers, so a JSON error page or an HTML 404 body cannot pass by
-    // being large enough.
-    const isPng = bytes.subarray(0, 8).equals(
-      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+describe('the basemap follows the app theme', () => {
+  const styleUri = dartDefault('SPD_MAPBOX_STYLE');
+  const token = envValue('MAPBOX_PUBLIC_TOKEN');
+  const source = () => readFileSync(MAP_DART, 'utf8');
+
+  /**
+   * Every lightPreset the app can send.
+   *
+   * The preset is not a colour, it is a light source: it sets the sky, the
+   * shadows and how far the ground is lifted or sunk, so it has to agree with
+   * the palette sent beside it. Chosen purely by the clock, as it was, a
+   * light-themed app at nine in the evening sent the light map colours and the
+   * `night` preset together and the preset won, giving a near black basemap
+   * under a white interface.
+   */
+  function presets() {
+    const text = source();
+    const marker = 'String spdMapLightPreset(';
+    const from = text.indexOf(marker);
+    assert.ok(from >= 0, 'map.dart no longer chooses a lightPreset');
+    const body = text.slice(from, text.indexOf('\n  }', from));
+    return [...body.matchAll(/'([a-z]+)'/g)].map((match) => match[1]);
+  }
+
+  test('the presets it can send are all defined by the style', async () => {
+    const response = await fetchWithTimeout(
+      `https://api.mapbox.com/styles/v1/${styleUri.slice('mapbox://styles/'.length)}` +
+        `?access_token=${token}`,
     );
-    const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
-    const isWebp =
-      bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
-      bytes.subarray(8, 12).toString('ascii') === 'WEBP';
+    assert.equal(response.status, 200);
+    const schema = (await response.json()).schema;
+    const allowed = schema?.lightPreset?.values;
+    assert.ok(Array.isArray(allowed), 'the style defines no lightPreset values');
+
+    const unknown = presets().filter((preset) => !allowed.includes(preset));
+    assert.deepEqual(
+      unknown,
+      [],
+      `map.dart can send lightPreset values the style does not define: ${unknown.join(', ')}`,
+    );
+  });
+
+  test('a theme change re-sends the colours and redraws the markers', () => {
+    // The map is the one surface that cannot follow the theme by rebuilding:
+    // its colours live in the native renderer, set once over a platform
+    // channel, and its markers are rasterised to PNG bytes before being handed
+    // over. Without this the app switched to light and left a dark basemap
+    // with dark-drawn pins on it.
+    const text = source();
+    const from = text.indexOf('void didChangeDependencies()');
+    assert.ok(from >= 0, 'map.dart does not react to an inherited theme change');
+    const body = text.slice(from, text.indexOf('\n  }', from));
+
+    assert.match(body, /Theme\.of\(context\)\.brightness/);
     assert.ok(
-      isPng || isJpeg || isWebp,
-      'Tile bytes do not begin with a PNG, JPEG or WebP signature.',
+      body.includes('_applyStyle()'),
+      'a theme change does not re-send the basemap colours',
     );
-  });
-
-  test('every subdomain serves tiles', async () => {
-    // A sharded template that names a host which does not resolve fails for a
-    // quarter of tiles, which looks like a flaky connection rather than a bug.
-    if (!template.includes('{s}')) return;
-
-    const subdomains = readFileSync(ENV_DART, 'utf8')
-      .match(/tileSubdomains = <String>\[([^\]]+)\]/)?.[1]
-      ?.match(/'([^']+)'/g)
-      ?.map((s) => s.replaceAll("'", ''));
-    assert.ok(subdomains?.length, 'Template uses {s} but no subdomains exist.');
-
-    for (const subdomain of subdomains) {
-      const url = tileUrl(ACCRA_TILE).replace('//a.', `//${subdomain}.`);
-      const response = await fetchWithTimeout(url, { method: 'GET' });
-      assert.equal(response.status, 200, `Subdomain ${subdomain} failed.`);
-      const bytes = Buffer.from(await response.arrayBuffer());
-      assert.ok(bytes.length > 1000, `Subdomain ${subdomain} served nothing.`);
-    }
-  });
-
-  test('the retina variant exists, since {r} asks for it', async () => {
-    if (!template.includes('{r}')) return;
-
-    const response = await fetchWithTimeout(tileUrl(ACCRA_TILE, { retina: true }));
-    assert.equal(
-      response.status,
-      200,
-      'The template contains {r}, so flutter_map requests @2x tiles on dense ' +
-        'screens. If those 404 the map is blank on most modern phones.',
+    assert.ok(
+      body.includes('_redraw()'),
+      'a theme change does not redraw the markers, which carry the palette ' +
+        'baked into their pixels',
     );
-    const bytes = Buffer.from(await response.arrayBuffer());
-    assert.ok(bytes.length > 1000, 'Retina tile body was empty.');
-  });
-
-  test('tiles are served at the zoom the app allows', async () => {
-    // SpdMap sets maxNativeZoom to 20. Requesting past a source's real maximum
-    // returns an error tile, so the map goes blank exactly when a rider zooms
-    // in to find a gate.
-    const deepZoom = { z: 20, x: 523743, y: 507939 };
-    const response = await fetchWithTimeout(tileUrl(deepZoom));
-    assert.equal(response.status, 200, 'Zoom 20 is not served by this source.');
-
-    // Checking only the status here would let the original bug through, since
-    // the broken source answered 200 for every zoom it did not serve.
-    const bytes = Buffer.from(await response.arrayBuffer());
-    assert.ok(bytes.length > 100, 'Zoom 20 returned an empty tile.');
   });
 });
 
 describe('geocoding and routing', () => {
-  const nominatim = dartDefault('SPD_NOMINATIM_URL');
-  const osrm = dartDefault('SPD_OSRM_URL');
+  const token = envValue('MAPBOX_PUBLIC_TOKEN');
+  const geocode = (path, params) =>
+    `https://api.mapbox.com/search/geocode/v6/${path}?` +
+    new URLSearchParams({ ...params, access_token: token, language: 'en' });
 
   test('address search returns places with coordinates', async () => {
-    // The autocomplete is only useful because each suggestion carries a
-    // position: a rider has to arrive at the place, not at a string.
-    const url =
-      `${nominatim}/search?q=Osu&format=jsonv2&addressdetails=1` +
-      '&limit=5&countrycodes=gh';
-    const response = await fetchWithTimeout(url, {
-      headers: { Accept: 'application/json' },
-    });
+    // A suggestion is only useful because it carries a position: a rider has to
+    // arrive at the place, not at a string.
+    const response = await fetchWithTimeout(
+      geocode('forward', {
+        q: 'Osu',
+        country: 'gh',
+        proximity: '-0.1969,5.556',
+        limit: '5',
+      }),
+    );
     assert.equal(response.status, 200);
 
-    const places = await response.json();
-    assert.ok(Array.isArray(places) && places.length > 0, 'No results for Osu.');
+    const body = await response.json();
+    assert.ok(body.features?.length > 0, 'No results for Osu.');
 
-    for (const place of places) {
-      assert.ok(place.display_name, 'A result had no display name to show.');
+    for (const feature of body.features) {
+      const props = feature.properties;
       assert.ok(
-        Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lon)),
+        props.full_address || props.name,
+        'A result had nothing to show the user.',
+      );
+      assert.ok(
+        Number.isFinite(props.coordinates?.latitude) &&
+          Number.isFinite(props.coordinates?.longitude),
         'A result had no usable coordinates.',
       );
     }
   });
 
   test('search is biased to Ghana', async () => {
-    // Without the country filter, "Accra" style queries return matches from
-    // everywhere and the top suggestion can be on another continent.
-    const url =
-      `${nominatim}/search?q=Ring+Road&format=jsonv2&addressdetails=1` +
-      '&limit=5&countrycodes=gh';
-    const response = await fetchWithTimeout(url, {
-      headers: { Accept: 'application/json' },
-    });
-    const places = await response.json();
+    // Without the country filter a short query is resolved globally, and
+    // "Labone" or "Ring Road" can land on another continent.
+    const response = await fetchWithTimeout(
+      geocode('forward', {
+        q: 'Ring Road',
+        country: 'gh',
+        proximity: '-0.1969,5.556',
+        limit: '5',
+      }),
+    );
+    const body = await response.json();
 
-    for (const place of places) {
-      assert.match(
-        place.display_name,
-        /Ghana$/,
-        `"${place.display_name}" is outside Ghana despite the country filter.`,
+    for (const feature of body.features ?? []) {
+      const country = feature.properties.context?.country?.name;
+      assert.equal(
+        country,
+        'Ghana',
+        `a result was in ${country} despite the country filter`,
       );
     }
   });
 
   test('reverse geocoding names a point', async () => {
-    const url =
-      `${nominatim}/reverse?lat=5.6037&lon=-0.187&format=jsonv2` +
-      '&addressdetails=1';
-    const response = await fetchWithTimeout(url, {
-      headers: { Accept: 'application/json' },
-    });
+    const response = await fetchWithTimeout(
+      geocode('reverse', { longitude: '-0.187', latitude: '5.6037', limit: '1' }),
+    );
     assert.equal(response.status, 200);
 
-    const place = await response.json();
-    assert.ok(place.display_name, 'Reverse geocoding returned no address.');
+    const body = await response.json();
+    assert.ok(body.features?.length > 0, 'A point in Accra resolved to nothing.');
+
+    const props = body.features[0].properties;
+    assert.ok(
+      props.full_address || props.name,
+      'A reverse lookup produced no label to confirm a pin with.',
+    );
+    // Worth stating plainly: coverage here is often place level rather than
+    // street level, so the label confirms the pin is in the right area. The
+    // exact spot is the coordinate, and the landmark the customer types is what
+    // the rider navigates by.
+    assert.ok(
+      props.coordinates?.latitude && props.coordinates?.longitude,
+      'A reverse lookup returned no coordinates.',
+    );
   });
 
-  test('routing returns a drivable line with turn by turn steps', async () => {
+  test('routing returns everything the navigation banner needs', async () => {
+    // One request has to carry the whole navigation experience, because asking
+    // for geometry, manoeuvres, voice and traffic separately would be four
+    // round trips per route on connections where one is already slow.
+    const token = envValue('MAPBOX_PUBLIC_TOKEN');
     const url =
-      `${osrm}/route/v1/driving/-0.187,5.6037;-0.1969,5.556` +
-      '?overview=full&geometries=polyline6&steps=true';
+      'https://api.mapbox.com/directions/v5/mapbox/driving-traffic/' +
+      '-0.187,5.6037;-0.1969,5.556' +
+      '?overview=full&geometries=polyline6&steps=true' +
+      '&banner_instructions=true&voice_instructions=true&voice_units=metric' +
+      `&annotations=congestion&language=en&access_token=${token}`;
     const response = await fetchWithTimeout(url);
     assert.equal(response.status, 200);
 
@@ -250,9 +365,33 @@ describe('geocoding and routing', () => {
       typeof route.geometry === 'string' && route.geometry.length > 0,
       'Route had no geometry, so nothing would draw on the map.',
     );
+
+    const steps = route.legs?.[0]?.steps;
+    assert.ok(steps?.length > 0, 'No steps, so the rider gets no guidance.');
+
+    // A step without a typed manoeuvre cannot be given an arrow.
+    assert.ok(steps[0].maneuver?.type, 'First step had no manoeuvre type.');
     assert.ok(
-      route.legs?.[0]?.steps?.length > 0,
-      'Route had no steps, so the rider gets no turn by turn guidance.',
+      steps[0].bannerInstructions?.[0]?.primary?.text,
+      'No banner instruction, so the navigation banner would be blank.',
     );
+    assert.ok(
+      steps[0].voiceInstructions?.[0]?.announcement,
+      'No voice instruction, so there is nothing to speak.',
+    );
+
+    // duration_typical is what makes "slower than usual" possible. It is only
+    // returned by driving-traffic, so losing it would silently remove that.
+    assert.ok(
+      typeof route.duration_typical === 'number',
+      'No duration_typical, so delay cannot be reported.',
+    );
+
+    // Congestion coverage is partial in Ghana, so the array has to exist while
+    // its contents may legitimately be "unknown" throughout. The app colours
+    // unknown segments with the brand colour rather than a dead grey.
+    const congestion = route.legs[0].annotation?.congestion;
+    assert.ok(Array.isArray(congestion), 'No congestion annotation returned.');
+    assert.ok(congestion.length > 0, 'Congestion annotation was empty.');
   });
 });

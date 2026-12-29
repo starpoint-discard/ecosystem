@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/core.dart';
@@ -260,8 +262,52 @@ class Address {
           double.parse(match.group(1)!),
         );
       }
+      return _pointFromEwkbHex(value);
     }
     return null;
+  }
+
+  /// Decodes the hex PostGIS actually sends back.
+  ///
+  /// This is the format that matters, and it was the one shape this parser did
+  /// not handle. The app writes a point as EWKT through [toEwkt], and the tests
+  /// asserted that same text, but PostgREST reads a geography column back as
+  /// **EWKB hex**: `0101000020E6100000...`. That matched neither branch above,
+  /// so every pickup fell through to the Accra fallback and was drawn, listed
+  /// and navigated to at one hardcoded point rather than where it actually was.
+  ///
+  /// Layout: one byte of endianness, a four byte type with the SRID flag set,
+  /// a four byte SRID, then longitude and latitude as doubles. Only a single
+  /// point is decoded, which is the only geometry any column here stores.
+  static LatLng? _pointFromEwkbHex(String value) {
+    final hex = value.trim();
+    // 21 bytes minimum: 1 + 4 + 4 + 16, as 42 hex characters.
+    if (hex.length < 42 || hex.length.isOdd) return null;
+
+    final bytes = Uint8List(hex.length ~/ 2);
+    for (var i = 0; i < bytes.length; i++) {
+      final byte = int.tryParse(hex.substring(i * 2, i * 2 + 2), radix: 16);
+      if (byte == null) return null;
+      bytes[i] = byte;
+    }
+
+    final data = ByteData.sublistView(bytes);
+    final little = bytes[0] == 1;
+    final endian = little ? Endian.little : Endian.big;
+    if (bytes[0] != 0 && bytes[0] != 1) return null;
+
+    final type = data.getUint32(1, endian);
+    // Low bits carry the geometry type; 0x20000000 marks an embedded SRID.
+    final hasSrid = (type & 0x20000000) != 0;
+    if ((type & 0xFF) != 1) return null;
+
+    final offset = hasSrid ? 9 : 5;
+    if (bytes.length < offset + 16) return null;
+
+    final longitude = data.getFloat64(offset, endian);
+    final latitude = data.getFloat64(offset + 8, endian);
+    if (latitude.abs() > 90 || longitude.abs() > 180) return null;
+    return LatLng(latitude, longitude);
   }
 
   static String toEwkt(LatLng position) =>

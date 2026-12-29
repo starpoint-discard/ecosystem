@@ -49,7 +49,7 @@ export function EditContentButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-[9px] border border-white/30 px-2 py-1 text-xs"
+        className="rounded-pill border border-border-strong px-2 py-1 text-xs"
       >
         Edit
       </button>
@@ -57,17 +57,17 @@ export function EditContentButton({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-2xl rounded-[15px] bg-[var(--spd-color-surface)] p-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4">
+      <div className="w-full max-w-2xl rounded-card bg-surface p-5">
         <h3 className="mb-3 text-lg font-semibold">{title}</h3>
         <textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           rows={14}
           aria-label={`Body for ${title}`}
-          className="w-full rounded-[12px] bg-[var(--spd-color-background)] p-3 text-sm outline-none"
+          className="w-full rounded-control bg-background p-3 text-sm outline-none"
         />
-        {error && <p className="mt-2 text-sm text-[var(--spd-color-danger)]">{error}</p>}
+        {error && <p className="mt-2 text-sm text-danger">{error}</p>}
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
@@ -75,7 +75,7 @@ export function EditContentButton({
               setDraft(body);
               setOpen(false);
             }}
-            className="rounded-[12px] border border-white/30 px-4 py-2 text-sm"
+            className="rounded-control border border-border-strong px-4 py-2 text-sm"
           >
             Cancel
           </button>
@@ -83,7 +83,7 @@ export function EditContentButton({
             type="button"
             disabled={busy}
             onClick={save}
-            className="rounded-[12px] bg-white px-4 py-2 text-sm font-semibold text-[var(--spd-color-background)] disabled:opacity-50"
+            className="rounded-control bg-primary px-4 py-2 text-sm font-semibold text-[var(--spd-color-background)] disabled:opacity-50"
           >
             {busy ? 'Saving...' : 'Save'}
           </button>

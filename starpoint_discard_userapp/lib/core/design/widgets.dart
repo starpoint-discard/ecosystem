@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'assets.g.dart';
 import 'motion.dart';
+import 'theme.dart';
 import 'tokens.g.dart';
 
 /// Shared UI primitives, built to the geometry in the Figma file.
@@ -111,8 +111,8 @@ class SpdTextField extends StatelessWidget {
           inputFormatters: inputFormatters,
           onChanged: onChanged,
           onSubmitted: onSubmitted,
-          style: SpdText.bodyLarge.copyWith(color: SpdColors.textPrimary),
-          cursorColor: SpdColors.textPrimary,
+          style: SpdText.bodyLarge.copyWith(color: context.spd.textPrimary),
+          cursorColor: context.spd.textPrimary,
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: prefix,
@@ -120,21 +120,21 @@ class SpdTextField extends StatelessWidget {
             // The design uses a filled 62 high field with no visible border, so
             // the error state has to be carried by colour rather than an outline.
             filled: true,
-            fillColor: SpdColors.neutral850,
+            fillColor: context.spd.surface,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: SpdSpacing.s20,
               vertical: SpdSpacing.s16,
             ),
             enabledBorder: _border(
-              hasError ? SpdColors.danger : Colors.transparent,
+              hasError ? context.spd.danger : Colors.transparent,
             ),
             focusedBorder: _border(
-              hasError ? SpdColors.danger : SpdColors.textPrimary,
+              hasError ? context.spd.danger : context.spd.textPrimary,
               1.5,
             ),
             disabledBorder: _border(Colors.transparent),
-            errorBorder: _border(SpdColors.danger),
-            focusedErrorBorder: _border(SpdColors.danger, 1.5),
+            errorBorder: _border(context.spd.danger),
+            focusedErrorBorder: _border(context.spd.danger, 1.5),
           ),
         ),
         // Reserving the error row would push the 284 wide column off the design,
@@ -147,7 +147,7 @@ class SpdTextField extends StatelessWidget {
             ),
             child: Text(
               errorText!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ),
       ],
@@ -179,32 +179,37 @@ class SpdPrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !isLoading;
+    final p = context.spd;
 
     return SizedBox(
       height: height,
       child: FilledButton(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
-          // The Figma disabled state is a grey fill with grey text rather than
-          // a faded version of the enabled one.
-          backgroundColor: SpdColors.textPrimary,
-          foregroundColor: SpdColors.background,
-          disabledBackgroundColor: SpdColors.neutral350,
-          disabledForegroundColor: SpdColors.neutral600,
+          // The primary action carries the brand colour. This used to be a
+          // near-white fill taken from the Figma trace, which overrode the
+          // theme's own button style and left the most important control on
+          // every screen looking like a neutral chip.
+          backgroundColor: p.primary,
+          foregroundColor: p.primaryText,
+          // Disabled is a flat muted fill rather than a faded version of the
+          // enabled one, so it never reads as "brand colour, slightly broken".
+          disabledBackgroundColor: p.surfaceRaised,
+          disabledForegroundColor: p.textTertiary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SpdRadius.r15),
+            borderRadius: BorderRadius.circular(SpdRadius.r16),
           ),
         ),
         child: AnimatedSwitcher(
           duration: SpdMotion.resolve(context, SpdMotion.fast),
           child: isLoading
-              ? const SizedBox(
-                  key: ValueKey('loading'),
+              ? SizedBox(
+                  key: const ValueKey('loading'),
                   width: 24,
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    color: SpdColors.background,
+                    color: p.primaryText,
                   ),
                 )
               : SpdFittedLabel(
@@ -214,9 +219,7 @@ class SpdPrimaryButton extends StatelessWidget {
                   // which is unusually large for a button and was the single
                   // biggest cause of labels wrapping across both apps.
                   style: SpdText.titleMedium.copyWith(
-                    color: enabled
-                        ? SpdColors.background
-                        : SpdColors.neutral600,
+                    color: enabled ? p.primaryText : p.textTertiary,
                   ),
                 ),
         ),
@@ -236,7 +239,7 @@ class SpdOrDivider extends StatelessWidget {
     Widget rule() => Expanded(
       child: Container(
         height: 1,
-        color: SpdColors.textPrimary.withValues(alpha: 0.5),
+        color: context.spd.textPrimary.withValues(alpha: 0.5),
       ),
     );
 
@@ -274,9 +277,9 @@ class SpdSocialButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          backgroundColor: SpdColors.background,
+          backgroundColor: context.spd.background,
           side: BorderSide(
-            color: SpdColors.textPrimary.withValues(alpha: 0.25),
+            color: context.spd.textPrimary.withValues(alpha: 0.25),
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(SpdRadius.r12),
@@ -304,64 +307,98 @@ class SpdSocialButton extends StatelessWidget {
   }
 }
 
-/// Auth screen shell: full bleed hero photo, dark scrim, logo, then content.
+/// The frame every pre-auth screen sits in: a drawn hero, and the form rising
+/// over the point where it fades into the page.
 ///
-/// Sign in, sign up and the code screens all share this frame in the design, so
-/// the artwork and the rounded scrim are described once.
+/// The hero was a photograph with a heavy gradient scrim over it. Both are
+/// gone. The photograph was light and busy, so the scrim had to be strong
+/// enough to bury it, at which point the app was decoding a full screen image
+/// on every cold start in order to show a dark rectangle. What replaced it is
+/// drawn: a gradient onto the page background, two soft brand glows, and a
+/// sparse field of thin arcs. Nothing to decode, nothing to scrim, and it is
+/// quiet enough that the form on top of it still leads.
+///
+/// It is proportional rather than positioned. An earlier version was traced
+/// from a 360x800 Figma frame and carried its numbers literally, down to
+/// `top: -38, left: -39, height: 890` and a 99dp corner on one side only, which
+/// renders correctly on exactly one screen size. The hero is now a fraction of
+/// the screen with a floor and a ceiling, so it is neither a stripe on a short
+/// phone nor half a tablet, and the content is width capped and centred,
+/// because a login form stretched across a tablet is a form nobody can read.
 class SpdAuthScaffold extends StatelessWidget {
   const SpdAuthScaffold({
     super.key,
     required this.child,
-    this.heroHeight = 309,
     this.showBackButton = false,
     this.onBack,
+    this.heroFraction = 0.32,
+    this.contentOffsetFactor = 0.46,
   });
 
   final Widget child;
-  final double heroHeight;
   final bool showBackButton;
   final VoidCallback? onBack;
 
+  /// Share of the screen height given to the photograph, before clamping.
+  final double heroFraction;
+
+  /// Where the content starts, as a share of the hero's height.
+  ///
+  /// Below 1 the content overlaps the artwork, which suits a page that leads
+  /// with a wordmark sitting over it. A page that leads with form fields wants
+  /// 1 or more, or the first field is drawn across somebody's face.
+  final double contentOffsetFactor;
+
+  /// Forms stop growing here. Beyond it the eye has to travel too far between
+  /// a label and its field.
+  static const double maxContentWidth = 460;
+
+  /// Lets a test measure the drawn hero without reaching for a private type.
+  static const Key heroKey = Key('spd-auth-hero');
+
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+    final size = MediaQuery.sizeOf(context);
+    final heroHeight = (size.height * heroFraction).clamp(200.0, 380.0);
+
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: p.background,
       resizeToAvoidBottomInset: true,
       body: Stack(
+        // Without this the Stack sizes itself to its largest non-positioned
+        // child, which was the hero. The scroll view then filled only the hero's
+        // height and every control below it was clipped away: the form was in
+        // the tree, and simply not on screen.
+        fit: StackFit.expand,
         children: [
-          // The photo bleeds past the top of the frame in the design, hence the
-          // negative inset rather than a plain top aligned image.
-          Positioned(
-            top: -38,
-            left: -39,
-            right: -39,
-            height: 890,
-            child: Image.asset(
-              SpdAssets.authHero,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-            ),
-          ),
           Positioned(
             top: 0,
             left: 0,
             right: 0,
-            height: heroHeight,
-            child: Container(
-              decoration: const BoxDecoration(
-                color: SpdColors.neutral8002,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(99),
-                  bottomRight: Radius.circular(39),
-                ),
-              ),
-            ),
+            height: heroHeight + 40,
+            child: const _AuthHero(key: heroKey),
           ),
           Positioned.fill(
             child: SafeArea(
               child: SingleChildScrollView(
                 physics: const ClampingScrollPhysics(),
-                child: child,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: maxContentWidth,
+                    ),
+                    // Starts the content over the faded lower half of the hero
+                    // rather than at the very top, so the headline sits where
+                    // the glows have already thinned out.
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        top: heroHeight * contentOffsetFactor,
+                      ),
+                      child: child,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -377,6 +414,97 @@ class SpdAuthScaffold extends StatelessWidget {
   }
 }
 
+/// The drawn backdrop behind the auth form.
+///
+/// Three layers, in the order they have to be in: a vertical gradient that
+/// ends on the page background so the hero has no bottom edge to misalign,
+/// two radial brand glows for depth, and the arc field last so its lines read
+/// over the glows rather than under them. Everything is clipped, because a
+/// stroked circle happily paints outside the box it was given.
+class _AuthHero extends StatelessWidget {
+  const _AuthHero({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+
+    return ClipRect(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [p.surfaceRaised, p.surface, p.background],
+            stops: const [0, 0.5, 1],
+          ),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(-0.7, -0.8),
+                  radius: 1.1,
+                  colors: [
+                    p.primary.withValues(alpha: 0.22),
+                    p.primary.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(1, 0.1),
+                  radius: 0.9,
+                  colors: [
+                    p.accent.withValues(alpha: 0.12),
+                    p.accent.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+            CustomPaint(
+              painter: _HeroArcs(colour: p.primary.withValues(alpha: 0.1)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A sparse field of thin concentric arcs sweeping across the hero.
+class _HeroArcs extends CustomPainter {
+  const _HeroArcs({required this.colour});
+
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+
+    // The centre sits beyond the top right corner, so only the far side of
+    // each ring crosses the hero. Centring it inside the box would draw a
+    // bullseye, which is a logo, not a texture.
+    final centre = Offset(size.width * 1.05, -size.height * 0.35);
+    final step = size.shortestSide * 0.17;
+    final furthest = (centre - Offset(0, size.height)).distance;
+    final paint = Paint()
+      ..color = colour
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+
+    for (var radius = step; radius <= furthest; radius += step) {
+      canvas.drawCircle(centre, radius, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HeroArcs old) => old.colour != colour;
+}
+
 class _BackButton extends StatelessWidget {
   const _BackButton({this.onPressed});
   final VoidCallback? onPressed;
@@ -390,12 +518,12 @@ class _BackButton extends StatelessWidget {
         onTap: onPressed ?? () => Navigator.of(context).maybePop(),
         borderRadius: BorderRadius.circular(24),
         // 48 keeps the target accessible even though the glyph is 19 in Figma.
-        child: const SizedBox(
+        child: SizedBox(
           width: 48,
           height: 48,
           child: Icon(
             Icons.arrow_back_ios_new,
-            color: SpdColors.textPrimary,
+            color: context.spd.textPrimary,
             size: 20,
           ),
         ),
@@ -450,20 +578,20 @@ class SpdCodeField extends StatelessWidget {
               LengthLimitingTextInputFormatter(length),
             ],
             style: SpdText.headlineLarge.copyWith(letterSpacing: 12),
-            cursorColor: SpdColors.textPrimary,
+            cursorColor: context.spd.textPrimary,
             onChanged: (value) {
               if (value.length == length) onCompleted?.call(value);
             },
             decoration: InputDecoration(
               counterText: '',
               filled: true,
-              fillColor: SpdColors.neutral850,
+              fillColor: context.spd.surface,
               contentPadding: EdgeInsets.zero,
               enabledBorder: SpdTextField._border(
-                hasError ? SpdColors.danger : Colors.transparent,
+                hasError ? context.spd.danger : Colors.transparent,
               ),
               focusedBorder: SpdTextField._border(
-                hasError ? SpdColors.danger : SpdColors.textPrimary,
+                hasError ? context.spd.danger : context.spd.textPrimary,
                 1.5,
               ),
               disabledBorder: SpdTextField._border(Colors.transparent),
@@ -475,7 +603,7 @@ class SpdCodeField extends StatelessWidget {
             padding: const EdgeInsets.only(top: SpdSpacing.s8),
             child: Text(
               errorText!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ),
       ],
@@ -538,7 +666,9 @@ class _SpdResendTimerState extends State<SpdResendTimer>
         if (remaining > 0) {
           return Text(
             'Resend code in $remaining seconds',
-            style: SpdText.labelMedium.copyWith(color: SpdColors.textSecondary),
+            style: SpdText.labelMedium.copyWith(
+              color: context.spd.textSecondary,
+            ),
           );
         }
         return GestureDetector(
@@ -549,9 +679,9 @@ class _SpdResendTimerState extends State<SpdResendTimer>
           child: Text(
             'Resend code',
             style: SpdText.labelMedium.copyWith(
-              color: SpdColors.textPrimary,
+              color: context.spd.textPrimary,
               decoration: TextDecoration.underline,
-              decorationColor: SpdColors.textPrimary,
+              decorationColor: context.spd.textPrimary,
             ),
           ),
         );
@@ -592,7 +722,7 @@ class SpdToggleRow extends StatelessWidget {
                 decoration: onLabelTap == null
                     ? null
                     : TextDecoration.underline,
-                decorationColor: SpdColors.textPrimary,
+                decorationColor: context.spd.textPrimary,
               ),
             ),
           ),
@@ -600,10 +730,10 @@ class SpdToggleRow extends StatelessWidget {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: SpdColors.background,
-          activeTrackColor: SpdColors.success,
-          inactiveThumbColor: SpdColors.textPrimary,
-          inactiveTrackColor: SpdColors.neutral700,
+          activeThumbColor: context.spd.background,
+          activeTrackColor: context.spd.success,
+          inactiveThumbColor: context.spd.textPrimary,
+          inactiveTrackColor: context.spd.borderStrong,
         ),
       ],
     );
@@ -618,9 +748,9 @@ void showSpdError(BuildContext context, String message) {
       SnackBar(
         content: Text(
           message,
-          style: SpdText.bodyMedium.copyWith(color: SpdColors.textPrimary),
+          style: SpdText.bodyMedium.copyWith(color: context.spd.textPrimary),
         ),
-        backgroundColor: SpdColors.neutral850,
+        backgroundColor: context.spd.surface,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(SpdRadius.r12),

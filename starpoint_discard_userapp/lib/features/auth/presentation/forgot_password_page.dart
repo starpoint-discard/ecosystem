@@ -84,7 +84,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         _password.text.isNotEmpty;
 
     return SpdAuthScaffold(
-      heroHeight: 233,
+      heroFraction: 0.26,
+      contentOffsetFactor: 1.05,
       showBackButton: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 38),
@@ -111,7 +112,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                   : 'Tell us the email on your account and we will send a code.',
               style: SpdText.bodySmall.copyWith(
                 fontSize: 14,
-                color: SpdColors.textSecondary,
+                color: context.spd.textSecondary,
               ),
             ),
             const SizedBox(height: SpdSpacing.s24),
@@ -149,7 +150,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                     _obscure
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
-                    color: SpdColors.textTertiary,
+                    color: context.spd.textTertiary,
                   ),
                   tooltip: _obscure ? 'Show password' : 'Hide password',
                 ),
@@ -173,7 +174,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                   child: Text(
                     'Use a different email',
                     style: SpdText.bodySmall.copyWith(
-                      color: SpdColors.textSecondary,
+                      color: context.spd.textSecondary,
                     ),
                   ),
                 ),

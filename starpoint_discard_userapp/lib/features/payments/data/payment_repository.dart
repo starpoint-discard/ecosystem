@@ -98,6 +98,26 @@ class PaymentRepository {
     return Payment.fromRow(row);
   });
 
+  /// Hands a started charge to the payment provider.
+  ///
+  /// Returns a checkout URL when the provider wants the customer to approve on
+  /// a page, and null when it prompts their handset directly. The app never
+  /// settles the charge either way: it keeps watching the payment row, and the
+  /// provider's webhook is what moves it.
+  ///
+  /// Until provider keys are configured this fails with the function's own
+  /// sentence saying payments are not switched on. That is the point. The sheet
+  /// used to start a charge and then wait forever on a row nothing could
+  /// settle, which reads to a customer as a payment in progress.
+  Future<Result<Uri?>> authorisePayment(String paymentId) => guard(() async {
+    final response = await _client.functions.invoke(
+      'payments/initialize',
+      body: {'payment_id': paymentId},
+    );
+    final url = (response.data as Map?)?['authorization_url'];
+    return url is String && url.isNotEmpty ? Uri.tryParse(url) : null;
+  });
+
   /// Emits whenever the payment row changes, which is how the app learns the
   /// provider settled without polling.
   Stream<Payment> watchPayment(String paymentId) => _client

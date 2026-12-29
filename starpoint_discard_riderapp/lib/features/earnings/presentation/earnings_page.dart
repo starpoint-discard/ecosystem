@@ -31,12 +31,12 @@ class _EarningsPageState extends ConsumerState<EarningsPage> {
     final performance = ref.watch(riderPerformanceProvider(_days));
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(
-          color: SpdColors.textPrimary,
-          backgroundColor: SpdColors.surface,
+          color: context.spd.textPrimary,
+          backgroundColor: context.spd.surface,
           onRefresh: () async => ref.invalidate(riderPerformanceProvider),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -54,11 +54,11 @@ class _EarningsPageState extends ConsumerState<EarningsPage> {
               ),
               const SizedBox(height: SpdSpacing.s20),
               performance.when(
-                loading: () => const Padding(
+                loading: () => Padding(
                   padding: EdgeInsets.only(top: SpdSpacing.s48),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: SpdColors.textPrimary,
+                      color: context.spd.textPrimary,
                     ),
                   ),
                 ),
@@ -98,7 +98,9 @@ class _Body extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SpdFadeIn(child: _NetCard(net: data.net, days: days)),
+        SpdFadeIn(
+          child: _NetCard(net: data.net, days: days),
+        ),
         const SizedBox(height: SpdSpacing.s16),
         SpdFadeIn(
           delay: SpdMotion.stagger(1),
@@ -177,7 +179,7 @@ class _Body extends StatelessWidget {
             child: Text(
               '${data.cancelled} cancelled in this period.',
               style: SpdText.labelMedium.copyWith(
-                color: SpdColors.textSecondary,
+                color: context.spd.textSecondary,
               ),
             ),
           ),
@@ -201,10 +203,10 @@ class _NetCard extends StatelessWidget {
       padding: const EdgeInsets.all(SpdSpacing.s24),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(SpdRadius.r20),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [SpdColors.surface, SpdColors.neutral850],
+          colors: [context.spd.surface, context.spd.surface],
         ),
       ),
       child: Column(
@@ -213,7 +215,7 @@ class _NetCard extends StatelessWidget {
           Text(
             'Earned in the last $days days',
             style: SpdText.labelMedium.copyWith(
-              color: SpdColors.textSecondary,
+              color: context.spd.textSecondary,
             ),
           ),
           const SizedBox(height: SpdSpacing.s8),
@@ -248,7 +250,7 @@ class _Breakdown extends StatelessWidget {
         vertical: SpdSpacing.s8,
       ),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r15),
       ),
       child: Column(
@@ -263,7 +265,7 @@ class _Breakdown extends StatelessWidget {
                     child: Text(
                       label,
                       style: SpdText.bodySmall.copyWith(
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -276,8 +278,8 @@ class _Breakdown extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       style: SpdText.titleSmall.copyWith(
                         color: index == rows.length - 1
-                            ? SpdColors.success
-                            : SpdColors.textPrimary,
+                            ? context.spd.success
+                            : context.spd.textPrimary,
                       ),
                     ),
                   ),
@@ -303,13 +305,13 @@ class _Tile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(SpdSpacing.s16),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r15),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: SpdColors.textTertiary),
+          Icon(icon, size: 20, color: context.spd.textTertiary),
           const SizedBox(height: SpdSpacing.s12),
           SpdFittedLabel(
             value,
@@ -322,7 +324,7 @@ class _Tile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             style: SpdText.labelSmall.copyWith(
               fontSize: 11,
-              color: SpdColors.textSecondary,
+              color: context.spd.textSecondary,
             ),
           ),
         ],
@@ -348,7 +350,7 @@ class _WindowPicker extends StatelessWidget {
       height: 44,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r15),
       ),
       child: LayoutBuilder(
@@ -367,7 +369,7 @@ class _WindowPicker extends StatelessWidget {
                 bottom: 0,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: SpdColors.textPrimary,
+                    color: context.spd.textPrimary,
                     borderRadius: BorderRadius.circular(SpdRadius.r12),
                   ),
                 ),
@@ -387,8 +389,8 @@ class _WindowPicker extends StatelessWidget {
                               '$days days',
                               style: SpdText.titleSmall.copyWith(
                                 color: days == selected
-                                    ? SpdColors.background
-                                    : SpdColors.textSecondary,
+                                    ? context.spd.background
+                                    : context.spd.textSecondary,
                               ),
                             ),
                           ),
@@ -411,14 +413,14 @@ class _Empty extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const Icon(Symbols.payments, size: 48, color: SpdColors.textTertiary),
+      Icon(Symbols.payments, size: 48, color: context.spd.textTertiary),
       const SizedBox(height: SpdSpacing.s16),
       Text('Nothing earned yet', style: SpdText.titleSmall),
       const SizedBox(height: SpdSpacing.s4),
       Text(
         'Complete a pickup and it will show up here.',
         textAlign: TextAlign.center,
-        style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+        style: SpdText.bodySmall.copyWith(color: context.spd.textSecondary),
       ),
     ],
   );
@@ -435,12 +437,12 @@ class _Error extends StatelessWidget {
     padding: const EdgeInsets.only(top: SpdSpacing.s40),
     child: Column(
       children: [
-        const Icon(Symbols.cloud_off, size: 48, color: SpdColors.textTertiary),
+        Icon(Symbols.cloud_off, size: 48, color: context.spd.textTertiary),
         const SizedBox(height: SpdSpacing.s16),
         Text(
           message,
           textAlign: TextAlign.center,
-          style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+          style: SpdText.bodyLarge.copyWith(color: context.spd.textSecondary),
         ),
         const SizedBox(height: SpdSpacing.s16),
         OutlinedButton(onPressed: onRetry, child: const Text('Try again')),

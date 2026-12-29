@@ -11,21 +11,18 @@ import '../../payments/domain/payment_models.dart';
 import '../../pickups/domain/pickup_models.dart';
 import '../../pickups/presentation/manage_pickups_controller.dart';
 import '../../shell/presentation/app_shell.dart';
+import '../../support/data/support_repository.dart';
 
 /// The customer's landing screen.
 ///
-/// This replaces a grid of six identical white tiles. A grid of buttons is a
-/// menu, not a dashboard: it tells you nothing until you tap something, and it
-/// looks the same whether a rider is outside your gate or you have never booked
-/// anything. Everything here answers a question instead:
+/// The screen answers three questions in order: is anything happening right
+/// now, what can I do from here, and what do I need to know before the rider
+/// arrives. Everything on it comes from a provider that already existed, so
+/// nothing here can go stale differently from the screen it links to.
 ///
-///   - is anything happening right now, and where is it up to
-///   - how much of my plan is left
-///   - what have I actually done
-///
-/// Every figure comes from a provider that already existed. Nothing here needed
-/// a new query, which is also why nothing here can go stale differently from
-/// the screen it links to.
+/// The photograph that used to sit behind the greeting is gone: it cost a full
+/// screen decode on every cold start and fought the type laid over it. The
+/// band that replaced it is drawn from gradients and costs nothing to ship.
 class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
 
@@ -35,14 +32,17 @@ class DashboardPage extends ConsumerWidget {
     final active = ref.watch(managePickupsProvider(true));
     final history = ref.watch(managePickupsProvider(false));
     final subscription = ref.watch(mySubscriptionProvider);
+    final unread = ref.watch(unreadCountProvider);
 
+    final user = profile.valueOrNull;
     final live = active.items.where((p) => p.status.isActive).toList();
+    final next = live.isEmpty ? null : live.first;
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       body: RefreshIndicator(
-        color: SpdColors.textPrimary,
-        backgroundColor: SpdColors.surface,
+        color: context.spd.textPrimary,
+        backgroundColor: context.spd.surface,
         onRefresh: () async {
           // The tabs stay alive in an IndexedStack, so nothing refetches on its
           // own when you come back to this one. Pulling is the explicit way to
@@ -57,45 +57,73 @@ class DashboardPage extends ConsumerWidget {
           // Always scrollable, or pull to refresh does nothing on a short list.
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            SliverToBoxAdapter(child: _Header(profile: profile)),
+            SliverToBoxAdapter(
+              // The band is full bleed and pads itself, so it sits outside the
+              // page padding below rather than inside it.
+              child: SpdHeaderBand(
+                greeting: _greetingFor(DateTime.now().hour),
+                name: user?.displayName ?? '',
+                status: next == null
+                    ? 'No pickups scheduled'
+                    : next.status.label,
+                actions: [
+                  _BellAction(unread: unread),
+                  _Avatar(url: user?.avatarUrl, name: user?.displayName),
+                ],
+              ),
+            ),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(
+              padding: const EdgeInsets.fromLTRB(
                 SpdSpacing.s20,
-                0,
+                SpdSpacing.s16,
                 SpdSpacing.s20,
                 0,
               ).add(spdShellScrollPadding(context)),
               sliver: SliverList.list(
                 children: [
-                  if (live.isNotEmpty) ...[
-                    SpdFadeIn(child: _LivePickupCard(pickup: live.first)),
-                    const SizedBox(height: SpdSpacing.s16),
-                  ] else ...[
-                    SpdFadeIn(child: const _BookPrompt()),
-                    const SizedBox(height: SpdSpacing.s16),
-                  ],
+                  SpdFadeIn(child: _NextPickupCard(pickup: next)),
+                  const SizedBox(height: SpdSpacing.s16),
                   SpdFadeIn(
                     delay: SpdMotion.stagger(1),
-                    child: _SubscriptionCard(subscription: subscription),
+                    child: const _PrimaryActions(),
                   ),
                   const SizedBox(height: SpdSpacing.s16),
                   SpdFadeIn(
                     delay: SpdMotion.stagger(2),
+                    child: _SubscriptionCard(subscription: subscription),
+                  ),
+                  const SizedBox(height: SpdSpacing.s12),
+                  SpdFadeIn(
+                    delay: SpdMotion.stagger(3),
                     child: _ImpactRow(
                       pickups: history.items,
                       isLoading: history.isLoadingFirst,
                     ),
                   ),
+                  const SizedBox(height: SpdSpacing.s16),
+                  SpdFadeIn(
+                    delay: SpdMotion.stagger(4),
+                    child: const SpdInfoCard(
+                      icon: Symbols.lightbulb,
+                      title: 'Pickup rules',
+                      points: _pickupRules,
+                    ),
+                  ),
                   const SizedBox(height: SpdSpacing.s24),
                   SpdFadeIn(
-                    delay: SpdMotion.stagger(3),
+                    delay: SpdMotion.stagger(5),
                     child: Text(
                       'Explore',
-                      style: SpdText.headlineSmall.copyWith(fontSize: 18),
+                      style: SpdText.titleLarge.copyWith(
+                        color: context.spd.textPrimary,
+                      ),
                     ),
                   ),
                   const SizedBox(height: SpdSpacing.s12),
-                  SpdFadeIn(delay: SpdMotion.stagger(4), child: const _Quick()),
+                  SpdFadeIn(
+                    delay: SpdMotion.stagger(6),
+                    child: const _SecondaryActions(),
+                  ),
                 ],
               ),
             ),
@@ -106,88 +134,90 @@ class DashboardPage extends ConsumerWidget {
   }
 }
 
-/// Greeting, avatar and the two things that are not tabs.
-class _Header extends StatelessWidget {
-  const _Header({required this.profile});
+String _greetingFor(int hour) => hour < 12
+    ? 'Good morning'
+    : hour < 17
+    ? 'Good afternoon'
+    : 'Good evening';
 
-  final AsyncValue<SpdUser?> profile;
+const _pickupRules = <String>[
+  'Keep each bag within the bin size you booked. A bigger load needs a bigger booking.',
+  'Put your refuse out before the start of your pickup window, not after it.',
+  'No paint, batteries, gas cylinders or medical waste in a household pickup.',
+  'Leave the gate open or someone at home, so the rider can reach the bins.',
+];
+
+/// The notifications bell, with the unread count on its shoulder.
+class _BellAction extends StatelessWidget {
+  const _BellAction({required this.unread});
+
+  final int unread;
 
   @override
   Widget build(BuildContext context) {
-    final user = profile.valueOrNull;
-    final hour = DateTime.now().hour;
-    final greeting = hour < 12
-        ? 'Good morning'
-        : hour < 17
-        ? 'Good afternoon'
-        : 'Good evening';
+    final p = context.spd;
 
-    return Stack(
-      children: [
-        // The hero photo fades into the background rather than ending on a
-        // hard edge, so the cards below sit on one continuous surface.
-        Positioned(
-          top: 0,
-          left: -36,
-          right: -36,
-          height: 300,
-          child: ShaderMask(
-            shaderCallback: (rect) => const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Colors.white, Colors.white, Colors.transparent],
-              stops: [0, 0.45, 1],
-            ).createShader(rect),
-            blendMode: BlendMode.dstIn,
-            child: Opacity(
-              opacity: 0.5,
-              child: Image.asset(
-                SpdAssets.homeHero,
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
-              ),
-            ),
-          ),
-        ),
-        SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              SpdSpacing.s20,
-              SpdSpacing.s16,
-              SpdSpacing.s20,
-              SpdSpacing.s24,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+    return Semantics(
+      button: true,
+      label: unread > 0 ? 'Alerts, $unread unread' : 'Alerts',
+      // Its own Material, or the splash would be drawn on the Scaffold's
+      // canvas underneath the band's gradient and never be seen.
+      child: Material(
+        color: p.surfaceRaised,
+        clipBehavior: Clip.antiAlias,
+        shape: CircleBorder(side: BorderSide(color: p.border)),
+        child: InkWell(
+          onTap: () {
+            // Alerts is a tab, so this selects the branch rather than pushing
+            // a second shell over the navigation bar. Outside the shell there
+            // is no branch to select and the route is pushed instead.
+            final shell = StatefulNavigationShell.maybeOf(context);
+            if (shell == null) {
+              context.push(Routes.notifications);
+            } else {
+              shell.goBranch(2);
+            }
+          },
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        greeting,
-                        style: SpdText.bodyMedium.copyWith(
-                          color: SpdColors.textSecondary,
+                Icon(Symbols.notifications, size: 22, color: p.textPrimary),
+                if (unread > 0)
+                  Positioned(
+                    right: 6,
+                    top: 6,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 1,
+                      ),
+                      constraints: const BoxConstraints(minWidth: 16),
+                      decoration: BoxDecoration(
+                        color: p.danger,
+                        borderRadius: BorderRadius.circular(SpdRadius.r999),
+                        border: Border.all(color: p.surfaceRaised, width: 1.5),
+                      ),
+                      child: Text(
+                        // Three digits would be wider than the button.
+                        unread > 99 ? '99+' : '$unread',
+                        textAlign: TextAlign.center,
+                        style: SpdText.labelSmall.copyWith(
+                          color: p.textInverse,
+                          fontSize: 9,
+                          height: 1.2,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        user?.displayName ?? ' ',
-                        style: SpdText.headlineLarge.copyWith(fontSize: 26),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: SpdSpacing.s12),
-                _Avatar(url: user?.avatarUrl, name: user?.displayName),
               ],
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -210,10 +240,11 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 52,
-      height: 52,
-      decoration: const BoxDecoration(
-        color: SpdColors.textPrimary,
+      // Matched to the bell beside it, so the two actions line up as a pair.
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        color: context.spd.textPrimary,
         shape: BoxShape.circle,
       ),
       clipBehavior: Clip.antiAlias,
@@ -221,224 +252,413 @@ class _Avatar extends StatelessWidget {
           ? Center(
               child: Text(
                 _initials,
-                style: SpdText.titleMedium.copyWith(
-                  color: SpdColors.background,
+                style: SpdText.titleSmall.copyWith(
+                  color: context.spd.background,
                 ),
               ),
             )
           : Image.network(
               url!,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Icon(
-                Symbols.person,
-                color: SpdColors.background,
-              ),
+              errorBuilder: (_, __, ___) =>
+                  Icon(Symbols.person, color: context.spd.background),
             ),
     );
   }
 }
 
-/// The card that only exists when something is actually happening.
-class _LivePickupCard extends StatelessWidget {
-  const _LivePickupCard({required this.pickup});
+/// The status card: what is booked, where it is up to, and the one action.
+///
+/// It renders in both states rather than being swapped for a prompt. A home
+/// screen that is empty until the first booking tells a new customer nothing
+/// about what the app does, so the empty state is the same card with dashes in
+/// it and 'Book a pickup' on the button.
+class _NextPickupCard extends StatelessWidget {
+  const _NextPickupCard({required this.pickup});
 
-  final Pickup pickup;
+  final Pickup? pickup;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: SpdColors.surface,
-      borderRadius: BorderRadius.circular(SpdRadius.r20),
+    final p = context.spd;
+    final live = pickup;
+    final tone = live == null ? p.textSecondary : _statusTone(p, live.status);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(SpdRadius.r24),
+        border: Border.all(color: p.border),
+      ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('${Routes.trackPickup}/${pickup.id}'),
-        child: Padding(
-          padding: const EdgeInsets.all(SpdSpacing.s20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const _LiveDot(),
-                  const SizedBox(width: SpdSpacing.s8),
-                  Expanded(
-                    child: Text(
-                      pickup.status.label,
-                      style: SpdText.titleSmall.copyWith(
-                        color: SpdColors.success,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // The pickup, on the ground, in three dimensions. A live collection
+          // is the one thing on this screen happening right now, and seeing the
+          // street it is on is what makes it read as live.
+          if (live != null)
+            SizedBox(
+              height: 140,
+              width: double.infinity,
+              child: IgnorePointer(
+                child: SpdMap(
+                  centre: live.position,
+                  zoom: 16,
+                  pitch: 50,
+                  interactive: false,
+                  showLabels: false,
+                  markers: [
+                    SpdMapMarker(
+                      position: live.position,
+                      kind: SpdMarkerKind.pickup,
                     ),
-                  ),
-                  const SizedBox(width: SpdSpacing.s8),
-                  Flexible(
-                    child: SpdFittedLabel(
-                      pickup.reference,
-                      alignment: Alignment.centerRight,
-                      style: SpdText.labelMedium.copyWith(
-                        color: SpdColors.textTertiary,
+                  ],
+                ),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(SpdSpacing.s20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      // Shrinks rather than ellipsising. 'Next pickup' beside
+                      // a status pill is wider than half a 320dp card at the
+                      // 1.3 text scale, and a clipped title is worse than a
+                      // slightly smaller one.
+                      child: SpdFittedLabel(
+                        'Next pickup',
+                        alignment: Alignment.centerLeft,
+                        style: SpdText.titleLarge.copyWith(
+                          color: p.textPrimary,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: SpdSpacing.s12),
+                    // Flexible, not a bare child: a Row lays a non-flex child
+                    // out at unbounded width, and the pill is the side that
+                    // should give up size here. The Align keeps it against the
+                    // right edge once it is narrower than its share.
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: _StatusPill(
+                          label: live == null
+                              ? 'Not booked'
+                              : _pillLabel(live.status),
+                          tone: tone,
+                          showDot: live != null,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (live == null) ...[
+                  const SizedBox(height: SpdSpacing.s8),
+                  Text(
+                    'Nothing booked yet. Book a collection and it shows up here.',
+                    style: SpdText.bodySmall.copyWith(color: p.textSecondary),
                   ),
                 ],
-              ),
-              const SizedBox(height: SpdSpacing.s12),
-              Text(
-                pickup.addressSummary.isEmpty
-                    ? 'Your pickup'
-                    : pickup.addressSummary,
-                style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                const SizedBox(height: SpdSpacing.s16),
+                _DetailRow(
+                  icon: Symbols.calendar_month,
+                  label: 'Date',
+                  value: live == null
+                      ? '---'
+                      : DateFormat('EEEE d MMMM').format(live.scheduledFor),
+                ),
+                const SizedBox(height: SpdSpacing.s12),
+                _DetailRow(
+                  icon: Symbols.schedule,
+                  label: 'Time',
+                  value: live == null ? '---' : _timeLabel(live.scheduledFor),
+                ),
+                const SizedBox(height: SpdSpacing.s12),
+                _DetailRow(
+                  icon: Symbols.location_on,
+                  label: 'Place',
+                  value: live == null || live.addressSummary.isEmpty
+                      ? '---'
+                      : live.addressSummary,
+                ),
+                const SizedBox(height: SpdSpacing.s12),
+                _DetailRow(
+                  icon: Symbols.payments,
+                  label: 'Amount',
+                  // The only row whose icon does not say what the value is, so
+                  // it is the only one that spells its label out on screen.
+                  showLabel: true,
+                  value: live == null
+                      ? '---'
+                      : 'GHS ${live.totalPrice.toStringAsFixed(2)}',
+                ),
+                const SizedBox(height: SpdSpacing.s20),
+                SizedBox(
+                  width: double.infinity,
+                  child: SpdPrimaryButton(
+                    label: live == null ? 'Book a pickup' : 'Track pickup',
+                    height: 54,
+                    onPressed: () => live == null
+                        ? context.push(Routes.requestPickup)
+                        : context.push('${Routes.trackPickup}/${live.id}'),
+                  ),
+                ),
+                const SizedBox(height: SpdSpacing.s12),
+                Text(
+                  'Pickup ID: ${live == null || live.reference.isEmpty ? '---' : live.reference}',
+                  style: SpdText.labelSmall.copyWith(color: p.textTertiary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _timeLabel(DateTime when) => DateFormat(
+  'h:mma',
+).format(when).replaceAll('AM', 'am').replaceAll('PM', 'pm');
+
+/// The status as a tag rather than a sentence.
+///
+/// [PickupStatus.label] is a phrase, and a phrase in a pill beside a title has
+/// to be scaled down to about two thirds on a 320dp screen before it fits. The
+/// full wording is already on the header band at the top of this screen, so the
+/// pill carries the short form.
+String _pillLabel(PickupStatus status) => switch (status) {
+  PickupStatus.pending => 'Pending',
+  PickupStatus.claimed => 'Assigned',
+  PickupStatus.enRoute => 'On the way',
+  PickupStatus.arrived => 'Arrived',
+  PickupStatus.collecting => 'Collecting',
+  PickupStatus.completed => 'Completed',
+  PickupStatus.cancelled => 'Cancelled',
+  PickupStatus.failed => 'Not completed',
+};
+
+Color _statusTone(SpdPalette p, PickupStatus status) => switch (status) {
+  PickupStatus.pending => p.accent,
+  PickupStatus.completed => p.success,
+  PickupStatus.cancelled || PickupStatus.failed => p.danger,
+  _ => p.primary,
+};
+
+/// One labelled line of the status card.
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.showLabel = false,
+  });
+
+  final IconData icon;
+
+  /// Read out before the value. The icon carries this for sighted users, and
+  /// carries nothing at all for a screen reader.
+  final String label;
+
+  final String value;
+
+  /// Draws the label in front of the value as well as reading it out.
+  final bool showLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+
+    return Semantics(
+      container: true,
+      label: '$label: $value',
+      child: ExcludeSemantics(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 18, color: p.textTertiary),
+            const SizedBox(width: SpdSpacing.s12),
+            Expanded(
+              child: Text(
+                showLabel ? '$label: $value' : value,
+                style: SpdText.bodyMedium.copyWith(color: p.textPrimary),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: SpdSpacing.s4),
-              Text(
-                DateFormat(
-                  "EEEE d MMMM 'at' h:mma",
-                ).format(pickup.scheduledFor).replaceAll('AM', 'am').replaceAll('PM', 'pm'),
-                style: SpdText.bodySmall.copyWith(
-                  color: SpdColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: SpdSpacing.s16),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      pickup.riderName == null
-                          ? 'Finding you a rider'
-                          : '${pickup.riderName} is on this job',
-                      style: SpdText.labelMedium.copyWith(
-                        color: SpdColors.textSecondary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const Icon(
-                    Symbols.arrow_forward,
-                    size: 18,
-                    color: SpdColors.textPrimary,
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+/// The status, as a tinted pill.
+class _StatusPill extends StatelessWidget {
+  const _StatusPill({
+    required this.label,
+    required this.tone,
+    required this.showDot,
+  });
+
+  final String label;
+  final Color tone;
+  final bool showDot;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: SpdSpacing.s12,
+        vertical: SpdSpacing.s4,
+      ),
+      decoration: BoxDecoration(
+        color: tone.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(SpdRadius.r999),
+        border: Border.all(color: tone.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (showDot) ...[
+            _LiveDot(colour: tone),
+            const SizedBox(width: SpdSpacing.s8),
+          ],
+          // Shrinks rather than ellipsising: 'Waiting for a rider' loses its
+          // meaning as 'Waiting fo...', and it is the only part of this card a
+          // customer is actually reading.
+          Flexible(
+            child: SpdFittedLabel(
+              label,
+              alignment: Alignment.centerRight,
+              style: SpdText.labelMedium.copyWith(color: tone),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
 /// A slow pulse, so "live" is visible without reading anything.
-class _LiveDot extends StatefulWidget {
-  const _LiveDot();
+///
+/// [SpdPulse] rather than a controller of its own. The hand rolled version
+/// built its controller lazily on first use and skipped that use entirely
+/// under reduce motion, so dispose() was the first thing to touch it: the
+/// controller was then constructed against an element that had already been
+/// taken out of the tree, which throws. SpdPulse also stops rather than
+/// shortens, which is the only correct answer for a loop.
+class _LiveDot extends StatelessWidget {
+  const _LiveDot({required this.colour});
 
-  @override
-  State<_LiveDot> createState() => _LiveDotState();
-}
-
-class _LiveDotState extends State<_LiveDot>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1400),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // A repeating animation is exactly what reduce motion is for, so it stops
-    // rather than being slowed down.
-    if (MediaQuery.disableAnimationsOf(context)) {
-      return const _Dot(scale: 1, opacity: 1);
-    }
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) => _Dot(
-        scale: 1 + (_controller.value * 0.35),
-        opacity: 1 - (_controller.value * 0.45),
-      ),
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot({required this.scale, required this.opacity});
-
-  final double scale;
-  final double opacity;
+  final Color colour;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 12,
-    height: 12,
+    // A box wider than the dot, so the pulse has room to grow into rather
+    // than pushing the label beside it along.
+    width: 10,
+    height: 10,
     child: Center(
-      child: Transform.scale(
-        scale: scale,
+      child: SpdPulse(
+        period: const Duration(milliseconds: 1400),
+        minOpacity: 0.55,
+        maxScale: 1.35,
         child: Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: SpdColors.success.withValues(alpha: opacity),
-            shape: BoxShape.circle,
-          ),
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(color: colour, shape: BoxShape.circle),
         ),
       ),
     ),
   );
 }
 
-/// Shown instead of the live card when nothing is booked.
-class _BookPrompt extends StatelessWidget {
-  const _BookPrompt();
+/// The four things a customer comes to this screen to do.
+class _PrimaryActions extends StatelessWidget {
+  const _PrimaryActions();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SpdSpacing.s20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(SpdRadius.r20),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [SpdColors.surface, SpdColors.neutral850],
+    final p = context.spd;
+
+    return SpdQuickTileRow(
+      tiles: [
+        SpdQuickTile(
+          icon: Symbols.local_shipping,
+          label: 'Request pickup',
+          accent: p.primary,
+          onTap: () => context.push(Routes.requestPickup),
         ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Nothing booked',
-                  style: SpdText.headlineSmall.copyWith(fontSize: 20),
-                ),
-                const SizedBox(height: SpdSpacing.s4),
-                Text(
-                  'Tap the button below to have your waste collected.',
-                  style: SpdText.bodySmall.copyWith(
-                    color: SpdColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: SpdSpacing.s12),
-          const Icon(
-            Symbols.recycling,
-            size: 40,
-            color: SpdColors.textTertiary,
-          ),
-        ],
-      ),
+        SpdQuickTile(
+          icon: Symbols.fact_check,
+          label: 'Manage pickups',
+          accent: p.info,
+          // The Pickups tab, so this selects the branch. Pushing a tab route
+          // lands the page on a navigator that is not on screen.
+          onTap: () => context.go(Routes.pickups),
+        ),
+        SpdQuickTile(
+          icon: Symbols.workspace_premium,
+          label: 'SPD Subscription',
+          accent: p.accent,
+          onTap: () => context.push(Routes.subscription),
+        ),
+        SpdQuickTile(
+          icon: Symbols.history,
+          label: 'Request history',
+          accent: p.categoryBulky,
+          onTap: () => context.go('${Routes.pickups}?view=history'),
+        ),
+      ],
+    );
+  }
+}
+
+/// The features that are not worth a tab but should not be buried in settings.
+///
+/// Event Plan in particular has no other entry point in the app, so this row is
+/// not decoration: dropping it would orphan the screen.
+class _SecondaryActions extends StatelessWidget {
+  const _SecondaryActions();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+
+    return SpdQuickTileRow(
+      tiles: [
+        SpdQuickTile(
+          icon: Symbols.stadium,
+          label: 'Event plan',
+          accent: p.accent,
+          onTap: () => context.push(Routes.eventPlan),
+        ),
+        SpdQuickTile(
+          icon: Symbols.category,
+          label: 'Waste types',
+          accent: p.categoryHousehold,
+          onTap: () => context.push(Routes.wasteTypes),
+        ),
+        SpdQuickTile(
+          icon: Symbols.developer_guide,
+          label: 'Learn more',
+          accent: p.info,
+          onTap: () => context.push('${Routes.legal}?slug=learn_more'),
+        ),
+        SpdQuickTile(
+          icon: Symbols.flag,
+          label: 'Report an issue',
+          accent: p.danger,
+          onTap: () => context.push(Routes.reportIssue),
+        ),
+      ],
     );
   }
 }
@@ -451,12 +671,18 @@ class _SubscriptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
     final value = subscription.valueOrNull;
 
     return Material(
-      color: SpdColors.neutral850,
-      borderRadius: BorderRadius.circular(SpdRadius.r20),
+      color: p.surface,
       clipBehavior: Clip.antiAlias,
+      // The border comes from the shape rather than a wrapping container, so
+      // the ink splash is clipped by the same outline that draws the hairline.
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SpdRadius.r24),
+        side: BorderSide(color: p.border),
+      ),
       child: InkWell(
         onTap: () => context.push(Routes.subscription),
         child: Padding(
@@ -469,11 +695,11 @@ class _SubscriptionCard extends StatelessWidget {
                   included: value.pickupsIncluded,
                 )
               else
-                const Icon(
+                Icon(
                   Symbols.workspace_premium,
                   size: 44,
                   fill: 1,
-                  color: SpdColors.textTertiary,
+                  color: p.textTertiary,
                 ),
               const SizedBox(width: SpdSpacing.s16),
               Expanded(
@@ -493,27 +719,21 @@ class _SubscriptionCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       switch (value) {
-                        null =>
-                          'Subscribe and save on every collection.',
+                        null => 'Subscribe and save on every collection.',
                         final s when s.status == SubscriptionStatus.pastDue =>
                           'Waiting for payment.',
                         final s when s.isUnlimited => 'Unlimited pickups.',
                         final s =>
                           '${s.pickupsRemaining} of ${s.pickupsIncluded} pickups left.',
                       },
-                      style: SpdText.bodySmall.copyWith(
-                        color: SpdColors.textSecondary,
-                      ),
+                      style: SpdText.bodySmall.copyWith(color: p.textSecondary),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
               ),
-              const Icon(
-                Symbols.chevron_right,
-                color: SpdColors.textTertiary,
-              ),
+              Icon(Symbols.chevron_right, color: p.textTertiary),
             ],
           ),
         ),
@@ -547,11 +767,11 @@ class _AllowanceRing extends StatelessWidget {
               child: CircularProgressIndicator(
                 value: t,
                 strokeWidth: 4,
-                backgroundColor: SpdColors.neutral700,
+                backgroundColor: context.spd.borderStrong,
                 valueColor: AlwaysStoppedAnimation(
                   // Warns before it runs out rather than at zero, when it is
                   // already too late to act on.
-                  fraction <= 0.25 ? SpdColors.warning : SpdColors.success,
+                  fraction <= 0.25 ? context.spd.warning : context.spd.success,
                 ),
               ),
             ),
@@ -595,7 +815,7 @@ class _ImpactRow extends StatelessWidget {
             isLoading: isLoading,
           ),
         ),
-        const SizedBox(width: SpdSpacing.s12),
+        const SizedBox(width: SpdSpacing.s8),
         Expanded(
           child: _Stat(
             icon: Symbols.calendar_month,
@@ -604,7 +824,7 @@ class _ImpactRow extends StatelessWidget {
             isLoading: isLoading,
           ),
         ),
-        const SizedBox(width: SpdSpacing.s12),
+        const SizedBox(width: SpdSpacing.s8),
         Expanded(
           child: _Stat(
             icon: Symbols.payments,
@@ -633,18 +853,21 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: SpdSpacing.s12,
         vertical: SpdSpacing.s16,
       ),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
-        borderRadius: BorderRadius.circular(SpdRadius.r15),
+        color: p.surface,
+        borderRadius: BorderRadius.circular(SpdRadius.r20),
+        border: Border.all(color: p.border),
       ),
       child: Column(
         children: [
-          Icon(icon, size: 20, color: SpdColors.textTertiary),
+          Icon(icon, size: 20, color: p.textTertiary),
           const SizedBox(height: SpdSpacing.s8),
           // The value is the one thing here that is definitely dynamic, so it
           // is the one thing allowed to shrink rather than wrap.
@@ -657,72 +880,10 @@ class _Stat extends StatelessWidget {
             label,
             style: SpdText.labelSmall.copyWith(
               fontSize: 11,
-              color: SpdColors.textSecondary,
+              color: p.textSecondary,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// The features that are not worth a tab but should not be buried in settings.
-class _Quick extends StatelessWidget {
-  const _Quick();
-
-  static const _items = <(String, IconData, String)>[
-    ('Event Plan', Symbols.stadium, Routes.eventPlan),
-    ('Waste Types', Symbols.category, Routes.wasteTypes),
-    ('Learn More', Symbols.developer_guide, '${Routes.legal}?slug=learn_more'),
-    ('Report an Issue', Symbols.flag, Routes.reportIssue),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: SpdSpacing.s12,
-      runSpacing: SpdSpacing.s12,
-      children: [
-        for (final (label, icon, route) in _items)
-          _QuickChip(label: label, icon: icon, route: route),
-      ],
-    );
-  }
-}
-
-class _QuickChip extends StatelessWidget {
-  const _QuickChip({
-    required this.label,
-    required this.icon,
-    required this.route,
-  });
-
-  final String label;
-  final IconData icon;
-  final String route;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: SpdColors.neutral850,
-      borderRadius: BorderRadius.circular(SpdRadius.r15),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push(route),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: SpdSpacing.s16,
-            vertical: SpdSpacing.s12,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 20, color: SpdColors.textPrimary),
-              const SizedBox(width: SpdSpacing.s8),
-              Text(label, style: SpdText.labelLarge, maxLines: 1),
-            ],
-          ),
-        ),
       ),
     );
   }

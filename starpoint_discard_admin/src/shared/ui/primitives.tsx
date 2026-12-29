@@ -15,7 +15,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`rounded-[15px] bg-[var(--spd-color-surface)] p-5 ${className}`}
+      className={`rounded-card bg-surface p-5 ${className}`}
     >
       {(title || action) && (
         <header className="mb-4 flex items-center justify-between gap-4">
@@ -41,52 +41,52 @@ export function Stat({
   tone?: 'default' | 'success' | 'warning' | 'danger';
 }) {
   const toneClass = {
-    default: 'text-[var(--spd-color-text-primary)]',
-    success: 'text-[var(--spd-color-success)]',
-    warning: 'text-[var(--spd-color-warning)]',
-    danger: 'text-[var(--spd-color-danger)]',
+    default: 'text-text-primary',
+    success: 'text-success',
+    warning: 'text-warning',
+    danger: 'text-danger',
   }[tone];
 
   return (
-    <div className="rounded-[15px] bg-[var(--spd-color-surface)] p-5">
-      <p className="text-xs uppercase tracking-wide text-[var(--spd-color-text-tertiary)]">
+    <div className="rounded-card bg-surface p-5">
+      <p className="text-xs uppercase tracking-wide text-text-tertiary">
         {label}
       </p>
       <p className={`mt-2 text-3xl font-extrabold tabular-nums ${toneClass}`}>{value}</p>
       {hint && (
-        <p className="mt-1 text-xs text-[var(--spd-color-text-secondary)]">{hint}</p>
+        <p className="mt-1 text-xs text-text-secondary">{hint}</p>
       )}
     </div>
   );
 }
 
 const BADGE_TONES: Record<string, string> = {
-  pending: 'bg-[var(--spd-color-warning)]/15 text-[var(--spd-color-warning)]',
-  processing: 'bg-[var(--spd-color-warning)]/15 text-[var(--spd-color-warning)]',
-  requested: 'bg-[var(--spd-color-warning)]/15 text-[var(--spd-color-warning)]',
-  in_review: 'bg-[var(--spd-color-warning)]/15 text-[var(--spd-color-warning)]',
-  open: 'bg-[var(--spd-color-warning)]/15 text-[var(--spd-color-warning)]',
-  claimed: 'bg-[var(--spd-color-info)]/15 text-[var(--spd-color-info)]',
-  en_route: 'bg-[var(--spd-color-info)]/15 text-[var(--spd-color-info)]',
-  arrived: 'bg-[var(--spd-color-info)]/15 text-[var(--spd-color-info)]',
-  collecting: 'bg-[var(--spd-color-info)]/15 text-[var(--spd-color-info)]',
-  in_progress: 'bg-[var(--spd-color-info)]/15 text-[var(--spd-color-info)]',
-  completed: 'bg-[var(--spd-color-success)]/15 text-[var(--spd-color-success)]',
-  approved: 'bg-[var(--spd-color-success)]/15 text-[var(--spd-color-success)]',
-  paid: 'bg-[var(--spd-color-success)]/15 text-[var(--spd-color-success)]',
-  resolved: 'bg-[var(--spd-color-success)]/15 text-[var(--spd-color-success)]',
-  cancelled: 'bg-[var(--spd-color-danger)]/15 text-[var(--spd-color-danger)]',
-  failed: 'bg-[var(--spd-color-danger)]/15 text-[var(--spd-color-danger)]',
-  rejected: 'bg-[var(--spd-color-danger)]/15 text-[var(--spd-color-danger)]',
-  suspended: 'bg-[var(--spd-color-danger)]/15 text-[var(--spd-color-danger)]',
+  pending: 'bg-warning/15 text-warning',
+  processing: 'bg-warning/15 text-warning',
+  requested: 'bg-warning/15 text-warning',
+  in_review: 'bg-warning/15 text-warning',
+  open: 'bg-warning/15 text-warning',
+  claimed: 'bg-info/15 text-info',
+  en_route: 'bg-info/15 text-info',
+  arrived: 'bg-info/15 text-info',
+  collecting: 'bg-info/15 text-info',
+  in_progress: 'bg-info/15 text-info',
+  completed: 'bg-success/15 text-success',
+  approved: 'bg-success/15 text-success',
+  paid: 'bg-success/15 text-success',
+  resolved: 'bg-success/15 text-success',
+  cancelled: 'bg-danger/15 text-danger',
+  failed: 'bg-danger/15 text-danger',
+  rejected: 'bg-danger/15 text-danger',
+  suspended: 'bg-danger/15 text-danger',
 };
 
 export function Badge({ value }: { value: string }) {
   const tone =
     BADGE_TONES[value] ??
-    'bg-white/10 text-[var(--spd-color-text-secondary)]';
+    'bg-surface-raised text-text-secondary';
   return (
-    <span className={`inline-block rounded-[9px] px-2 py-1 text-xs font-medium ${tone}`}>
+    <span className={`inline-block rounded-pill px-2 py-1 text-xs font-medium ${tone}`}>
       {value.replace(/_/g, ' ')}
     </span>
   );
@@ -105,7 +105,7 @@ export function Table({
 
   if (!hasRows && empty) {
     return (
-      <p className="py-10 text-center text-sm text-[var(--spd-color-text-secondary)]">
+      <p className="py-10 text-center text-sm text-text-secondary">
         {empty}
       </p>
     );
@@ -117,11 +117,11 @@ export function Table({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-white/10 text-left">
+          <tr className="border-b border-divider text-left">
             {headers.map((header) => (
               <th
                 key={header}
-                className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--spd-color-text-tertiary)]"
+                className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-text-tertiary"
               >
                 {header}
               </th>
@@ -135,7 +135,7 @@ export function Table({
 }
 
 export function Row({ children }: { children: ReactNode }) {
-  return <tr className="border-b border-white/5 hover:bg-white/5">{children}</tr>;
+  return <tr className="border-b border-divider hover:bg-surface-raised">{children}</tr>;
 }
 
 export function Cell({
@@ -148,7 +148,7 @@ export function Cell({
   return (
     <td
       className={`px-3 py-3 align-middle ${
-        muted ? 'text-[var(--spd-color-text-secondary)]' : ''
+        muted ? 'text-text-secondary' : ''
       }`}
     >
       {children}
@@ -161,7 +161,7 @@ export function PageHeader({ title, description }: { title: string; description?
     <header className="mb-6">
       <h1 className="text-2xl font-extrabold">{title}</h1>
       {description && (
-        <p className="mt-1 text-sm text-[var(--spd-color-text-secondary)]">{description}</p>
+        <p className="mt-1 text-sm text-text-secondary">{description}</p>
       )}
     </header>
   );

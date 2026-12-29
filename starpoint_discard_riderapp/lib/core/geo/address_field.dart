@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../core/result.dart';
 import '../data/paging.dart';
+import '../design/theme.dart';
 import '../design/tokens.g.dart';
 import 'geo_models.dart';
 import 'geo_service.dart';
@@ -15,14 +16,14 @@ import 'geo_service.dart';
 /// Typing a free text address and hoping it is findable is the wrong shape for
 /// this service: a rider has to physically arrive at the place, so the address
 /// has to carry coordinates rather than just words. Every suggestion here comes
-/// back from Nominatim with a position attached, which is what makes the result
+/// back with a position attached, which is what makes the result
 /// routable.
 ///
 /// The behaviour that matters is in the request handling rather than the
 /// layout:
 ///
 ///   - Keystrokes are debounced, so a ten letter street costs one request
-///     rather than ten. Nominatim's usage policy asks for at most one request a
+///     rather than ten. A short query costs one request rather than one a
 ///     second and would otherwise be within its rights to block the app.
 ///   - Responses are sequenced. Search results arrive out of order often enough
 ///     that without a guard, "Osu" can overwrite the results for "Osu Oxford
@@ -195,8 +196,7 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
 
   @override
   Widget build(BuildContext context) {
-    final hasError =
-        widget.errorText != null && widget.errorText!.isNotEmpty;
+    final hasError = widget.errorText != null && widget.errorText!.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,26 +215,23 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
           autofocus: widget.autofocus,
           onChanged: _onChanged,
           textInputAction: TextInputAction.search,
-          style: SpdText.bodyLarge.copyWith(color: SpdColors.textPrimary),
-          cursorColor: SpdColors.textPrimary,
+          style: SpdText.bodyLarge.copyWith(color: context.spd.textPrimary),
+          cursorColor: context.spd.textPrimary,
           decoration: InputDecoration(
             hintText: widget.hint,
-            prefixIcon: const Icon(
-              Symbols.search,
-              color: SpdColors.textTertiary,
-            ),
+            prefixIcon: Icon(Symbols.search, color: context.spd.textTertiary),
             suffixIcon: _buildSuffix(),
             filled: true,
-            fillColor: SpdColors.neutral850,
+            fillColor: context.spd.surface,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: SpdSpacing.s20,
               vertical: SpdSpacing.s16,
             ),
             enabledBorder: _border(
-              hasError ? SpdColors.danger : Colors.transparent,
+              hasError ? context.spd.danger : Colors.transparent,
             ),
             focusedBorder: _border(
-              hasError ? SpdColors.danger : SpdColors.textPrimary,
+              hasError ? context.spd.danger : context.spd.textPrimary,
               1.5,
             ),
             disabledBorder: _border(Colors.transparent),
@@ -248,7 +245,7 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
             ),
             child: Text(
               widget.errorText!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ),
         if (widget.showCurrentLocation)
@@ -269,14 +266,14 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
 
   Widget? _buildSuffix() {
     if (_isSearching) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.all(14),
         child: SizedBox(
           width: 18,
           height: 18,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: SpdColors.textTertiary,
+            color: context.spd.textTertiary,
           ),
         ),
       );
@@ -284,7 +281,7 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
     if (_controller.text.isEmpty) return null;
     return IconButton(
       tooltip: 'Clear',
-      icon: const Icon(Symbols.close, color: SpdColors.textTertiary),
+      icon: Icon(Symbols.close, color: context.spd.textTertiary),
       onPressed: () {
         _controller.clear();
         _onChanged('');
@@ -299,6 +296,19 @@ class _SpdAddressFieldState extends ConsumerState<SpdAddressField> {
       );
 }
 
+/// The fastest way to answer "where should we collect from?".
+///
+/// This was a grey `TextButton.icon` in `textSecondary`, tucked between the
+/// search field and the suggestions list. It was the least prominent thing on
+/// the screen while being, by this widget's own reckoning, how most people
+/// answer the question: standing at the address, the honest answer is "here".
+/// Styled as a hint it read as a footnote, and people typed instead, which in
+/// Ghana means typing a street name that often is not how the place is known.
+///
+/// So it is now a control: full width, its own surface, a brand coloured glyph
+/// and a line saying what it saves you. It deliberately does not use the
+/// primary fill, because the primary action on these screens is confirming the
+/// address, and two filled buttons competing is how neither gets read.
 class _CurrentLocationButton extends StatelessWidget {
   const _CurrentLocationButton({required this.isLoading, this.onPressed});
 
@@ -307,27 +317,106 @@ class _CurrentLocationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+    final enabled = onPressed != null;
+    // Disabled still has to be legible rather than invisible, which a faded
+    // version of an already muted grey is not.
+    final accent = enabled ? p.primary : p.textTertiary;
+
     return Padding(
-      padding: const EdgeInsets.only(top: SpdSpacing.s8),
-      child: TextButton.icon(
-        onPressed: onPressed,
-        icon: isLoading
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: SpdColors.textSecondary,
+      padding: const EdgeInsets.only(top: SpdSpacing.s12),
+      child: Semantics(
+        button: true,
+        container: true,
+        excludeSemantics: true,
+        enabled: enabled,
+        label: isLoading
+            ? 'Finding your location'
+            : 'Use my current location. The quickest way to set a pickup point.',
+        child: Material(
+          color: enabled ? p.primaryMuted : p.surface,
+          borderRadius: BorderRadius.circular(SpdRadius.r15),
+          child: InkWell(
+            onTap: onPressed,
+            borderRadius: BorderRadius.circular(SpdRadius.r15),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: SpdSpacing.s12,
+                vertical: SpdSpacing.s12,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(SpdRadius.r15),
+                border: Border.all(
+                  color: enabled ? p.primary.withValues(alpha: 0.42) : p.border,
                 ),
-              )
-            : const Icon(Symbols.my_location, size: 18),
-        label: Text(
-          isLoading ? 'Finding you...' : 'Use my current location',
-          style: SpdText.labelLarge.copyWith(color: SpdColors.textSecondary),
-        ),
-        style: TextButton.styleFrom(
-          foregroundColor: SpdColors.textSecondary,
-          padding: const EdgeInsets.symmetric(horizontal: SpdSpacing.s8),
+              ),
+              child: Row(
+                children: [
+                  // A chip behind the glyph, the same cue the settings rows
+                  // use, so this reads as an action and not as a label.
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: enabled
+                          ? p.primary.withValues(alpha: 0.18)
+                          : p.surfaceRaised,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: isLoading
+                          ? SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.2,
+                                color: accent,
+                              ),
+                            )
+                          : Icon(
+                              Symbols.my_location,
+                              size: 20,
+                              fill: 1,
+                              color: accent,
+                            ),
+                    ),
+                  ),
+                  const SizedBox(width: SpdSpacing.s12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          isLoading ? 'Finding you' : 'Use my current location',
+                          style: SpdText.titleSmall.copyWith(
+                            fontSize: 15,
+                            color: enabled ? p.textPrimary : p.textTertiary,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 1),
+                        Text(
+                          isLoading
+                              ? 'Reading your position'
+                              : 'The quickest way to set a pickup point',
+                          style: SpdText.labelMedium.copyWith(
+                            color: p.textSecondary,
+                          ),
+                          maxLines: 2,
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (!isLoading) ...[
+                    const SizedBox(width: SpdSpacing.s8),
+                    Icon(Symbols.arrow_forward, size: 18, color: accent),
+                  ],
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -360,7 +449,7 @@ class _Suggestions extends StatelessWidget {
       // and its tap ripple onto the nearest Material, so a coloured box over
       // the top would swallow the only feedback a tap gives.
       child: Material(
-        color: SpdColors.surface,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r15),
         clipBehavior: Clip.antiAlias,
         child: places.isEmpty
@@ -369,7 +458,7 @@ class _Suggestions extends StatelessWidget {
                 child: Text(
                   message!,
                   style: SpdText.bodyMedium.copyWith(
-                    color: SpdColors.textSecondary,
+                    color: context.spd.textSecondary,
                   ),
                 ),
               )
@@ -378,9 +467,9 @@ class _Suggestions extends StatelessWidget {
                 children: [
                   for (final place in places)
                     ListTile(
-                      leading: const Icon(
+                      leading: Icon(
                         Symbols.location_on,
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
                       title: Text(
                         place.shortLabel,
@@ -391,7 +480,7 @@ class _Suggestions extends StatelessWidget {
                       subtitle: Text(
                         place.label,
                         style: SpdText.bodySmall.copyWith(
-                          color: SpdColors.textSecondary,
+                          color: context.spd.textSecondary,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,

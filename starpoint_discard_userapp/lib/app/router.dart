@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/core.dart';
 import '../features/auth/presentation/confirm_code_page.dart';
+import '../features/onboarding/data/onboarding_store.dart';
+import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/auth/presentation/forgot_password_page.dart';
 import '../features/auth/presentation/sign_in_page.dart';
 import '../features/auth/presentation/sign_up_page.dart';
@@ -24,6 +26,7 @@ import '../features/shell/presentation/app_shell.dart';
 /// than a link that quietly stops working.
 abstract final class Routes {
   static const splash = '/';
+  static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
   static const signUp = '/sign-up';
   static const confirmCode = '/confirm-code';
@@ -37,6 +40,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const subscription = '/subscription';
   static const eventPlan = '/event-plan';
+
   /// The Pickups tab. Active and history are two views of one screen rather
   /// than two routes, which is what they always were underneath.
   static const pickups = '/pickups';
@@ -62,51 +66,86 @@ abstract final class Routes {
 /// one that appears trapped in a tab with a bar drawn across it.
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
+/// Where the app should be, given auth state and whether onboarding is done.
+///
+/// Extracted from the router as a pure function for two reasons. It is the only
+/// place in either app that decides what a signed out person may see, so it is
+/// worth testing exhaustively rather than through a widget tree; and rendering
+/// the real sign in page in a test would need Supabase initialised, which
+/// proves nothing about routing.
+///
+/// Returning null means "the requested location is fine".
+String? spdRouteGuard({
+  required String location,
+  required AsyncValue<SpdUser?> profile,
+  required bool onboardingComplete,
+}) {
+  // Anything reachable before signing in.
+  const publicRoutes = {
+    Routes.onboarding,
+    Routes.signIn,
+    Routes.signUp,
+    Routes.confirmCode,
+    Routes.forgotPassword,
+    Routes.legal,
+    Routes.designSystem,
+  };
+  final isPublic = publicRoutes.contains(location);
+
+  // Session restore is still in flight: hold on the splash rather than
+  // flashing sign in at someone who is already signed in.
+  if (profile.isLoading && !profile.hasValue) {
+    return location == Routes.splash ? null : Routes.splash;
+  }
+
+  if (profile.valueOrNull == null) {
+    // First run goes through the walkthrough before the sign in form, which
+    // otherwise asks someone to create an account before anything has said what
+    // for. Only while nobody is signed in: a restored session has plainly seen
+    // it, and so has anyone who finished it once.
+    if (!onboardingComplete && location != Routes.onboarding) {
+      return Routes.onboarding;
+    }
+    return isPublic ? null : Routes.signIn;
+  }
+
+  // Someone signed in has no business on the walkthrough or the sign in form.
+  // A rider who installed the customer app is not blocked, though: both apps
+  // share one identity, and the rider app is where their jobs live.
+  if (location == Routes.splash ||
+      location == Routes.onboarding ||
+      location == Routes.signIn ||
+      location == Routes.signUp) {
+    return Routes.home;
+  }
+  return null;
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: _AuthRefresh(ref),
     redirect: (context, state) {
-      final profile = ref.read(currentProfileProvider);
-      final location = state.matchedLocation;
-
-      // Anything reachable before signing in.
-      const publicRoutes = {
-        Routes.signIn,
-        Routes.signUp,
-        Routes.confirmCode,
-        Routes.forgotPassword,
-        Routes.legal,
-        Routes.designSystem,
-      };
-      final isPublic = publicRoutes.contains(location);
-
-      // Session restore is still in flight: hold on the splash rather than
-      // flashing sign in at someone who is already signed in.
-      if (profile.isLoading && !profile.hasValue) {
-        return location == Routes.splash ? null : Routes.splash;
-      }
-
-      final user = profile.valueOrNull;
-      if (user == null) {
-        return isPublic ? null : Routes.signIn;
-      }
-
-      // A rider who installed the customer app is not blocked; both apps share
-      // one identity, and the rider app is where their jobs live.
-      if (location == Routes.splash ||
-          location == Routes.signIn ||
-          location == Routes.signUp) {
-        return Routes.home;
-      }
-      return null;
+      // Watched rather than read, so completing the walkthrough re-runs this
+      // gate and the app moves on by itself.
+      final onboardingComplete = ref.watch(onboardingCompleteProvider);
+      return spdRouteGuard(
+        location: state.matchedLocation,
+        profile: ref.read(currentProfileProvider),
+        onboardingComplete: onboardingComplete,
+      );
     },
     routes: [
       GoRoute(
         path: Routes.splash,
         name: 'splash',
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: Routes.onboarding,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const OnboardingPage(),
       ),
       GoRoute(
         path: Routes.signIn,
@@ -246,7 +285,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(SpdSpacing.s32),

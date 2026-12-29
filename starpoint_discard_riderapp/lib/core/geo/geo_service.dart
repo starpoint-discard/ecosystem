@@ -9,12 +9,18 @@ import '../core/env.dart';
 import '../core/result.dart';
 import 'geo_models.dart';
 
-/// Geocoding and routing over free, open source services.
+/// Geocoding and routing, both over Mapbox.
 ///
-/// Nominatim and OSRM are both OpenStreetMap projects with public instances that
-/// cost nothing and need no API key, and both can be self-hosted later without
-/// touching a line of app code. Their usage policies require an identifying user
-/// agent and modest request rates, so this client sends one and debounces search.
+/// One provider for the whole map stack: tiles, routing, turn by turn and
+/// search. Worth knowing what that costs in this market. Mapbox routes Accra
+/// well, with real street names and live traffic, but its search is thinner
+/// here than in most of the world: a query for a well known landmark can return
+/// only the surrounding suburb, and some return nothing.
+///
+/// Ghana also runs on landmarks and Ghana Post GPS codes rather than street
+/// addressing, so an address is set by placing a pin and confirming it, with
+/// search as an assist and a landmark field the rider actually navigates by.
+/// That flow is what makes the thin search acceptable rather than blocking.
 class GeoService {
   GeoService({HttpClient? httpClient})
     : _http =
@@ -23,154 +29,161 @@ class GeoService {
 
   final HttpClient _http;
 
-  /// Nominatim asks for at most one request per second. Search callers should
+  /// Search callers debounce as well; this is the backstop that keeps the app
   /// debounce as well; this is the backstop that keeps the app a good citizen.
   static const _minRequestGap = Duration(milliseconds: 1100);
   DateTime _lastRequest = DateTime.fromMillisecondsSinceEpoch(0);
 
+  /// Names a point.
+  ///
+  /// Used to confirm a dragged pin, which is the primary way an address is set
+  /// in this product. Coverage in Ghana is place level more often than street
+  /// level, so the label here is a confirmation that the pin is in the right
+  /// area rather than a precise address. The exact spot is the coordinate, and
+  /// the landmark the customer types is what the rider actually navigates by.
   Future<Result<GeoPlace>> reverseGeocode(LatLng position) async {
-    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/reverse').replace(
-      queryParameters: {
-        'lat': position.latitude.toString(),
-        'lon': position.longitude.toString(),
-        'format': 'jsonv2',
-        'addressdetails': '1',
-      },
-    );
-    final result = await _getJson(uri, throttle: true);
-    return result.map(
-      (json) =>
-          _placeFromNominatim(json as Map<String, dynamic>, fallback: position),
-    );
-  }
-
-  /// Free text search, biased to Ghana since that is where the service operates.
-  Future<Result<List<GeoPlace>>> search(
-    String query, {
-    String countryCodes = 'gh',
-  }) async {
-    if (query.trim().length < 3) return const Ok([]);
-    final uri = Uri.parse('${SpdEnv.nominatimBaseUrl}/search').replace(
-      queryParameters: {
-        'q': query.trim(),
-        'format': 'jsonv2',
-        'addressdetails': '1',
-        'limit': '8',
-        'countrycodes': countryCodes,
-      },
-    );
-    final result = await _getJson(uri, throttle: true);
-    return result.map(
-      (json) => (json as List)
-          .cast<Map<String, dynamic>>()
-          .map((e) => _placeFromNominatim(e))
-          .toList(growable: false),
-    );
-  }
-
-  /// Driving route for rider navigation, with turn by turn steps.
-  Future<Result<GeoRoute>> route(LatLng from, LatLng to) async {
-    final coords =
-        '${from.longitude},${from.latitude};${to.longitude},${to.latitude}';
-    final uri = Uri.parse('${SpdEnv.osrmBaseUrl}/route/v1/driving/$coords')
+    final uri = Uri.parse('https://api.mapbox.com/search/geocode/v6/reverse')
         .replace(
           queryParameters: {
-            'overview': 'full',
-            'geometries': 'polyline6',
-            'steps': 'true',
-            'annotations': 'false',
+            'longitude': position.longitude.toString(),
+            'latitude': position.latitude.toString(),
+            'access_token': SpdEnv.mapboxToken,
+            'language': 'en',
+            'limit': '1',
           },
         );
     final result = await _getJson(uri);
     return switch (result) {
       Err(:final failure) => Err(failure),
-      Ok(:final value) => _routeFromOsrm(value as Map<String, dynamic>),
+      Ok(:final value) => Ok(
+        _placesFromMapbox(
+              value as Map<String, dynamic>,
+              fallback: position,
+            ).firstOrNull ??
+            GeoPlace(position: position, label: 'Dropped pin'),
+      ),
     };
   }
 
-  Result<GeoRoute> _routeFromOsrm(Map<String, dynamic> json) {
-    final routes = json['routes'] as List?;
-    if (json['code'] != 'Ok' || routes == null || routes.isEmpty) {
-      return const Err(
-        Failure(FailureKind.notFound, 'No route to that location.'),
+  /// Free text search, biased to Ghana since that is where the service operates.
+  /// Free text search, biased to Ghana and to the map's current centre.
+  ///
+  /// Mapbox is thinner here than it is in most of the world: a query for a
+  /// well known Accra landmark can come back with only the suburb, or with
+  /// nothing. That is why the booking flow places a pin first and treats this
+  /// as an assist rather than the way an address is set.
+  ///
+  /// [proximity] matters more than usual for the same reason. Without it a
+  /// short query is resolved globally and "Labone" can land in another country.
+  Future<Result<List<GeoPlace>>> search(
+    String query, {
+    String countryCodes = 'gh',
+    LatLng? proximity,
+  }) async {
+    final near = proximity ?? const LatLng(5.556, -0.1969);
+    final uri = Uri.parse('https://api.mapbox.com/search/geocode/v6/forward')
+        .replace(
+          queryParameters: {
+            'q': query,
+            'access_token': SpdEnv.mapboxToken,
+            'country': countryCodes,
+            'proximity': '${near.longitude},${near.latitude}',
+            'language': 'en',
+            'limit': '8',
+          },
+        );
+    final result = await _getJson(uri);
+    return switch (result) {
+      Err(:final failure) => Err(failure),
+      Ok(:final value) => Ok(_placesFromMapbox(value as Map<String, dynamic>)),
+    };
+  }
+
+  /// Driving route for rider navigation, with turn by turn steps.
+  /// Routes between two points with Mapbox Directions.
+  ///
+  /// One call asks for everything the navigation UI needs: the full polyline,
+  /// per step manoeuvres, banner and voice instructions, and per segment
+  /// traffic. Asking for them separately would mean several round trips for a
+  /// single route, on connections where one is already slow.
+  ///
+  /// `driving-traffic` rather than `driving`, because the whole point of the ETA
+  /// is that it reflects the road now. It also returns `duration_typical`, which
+  /// is what makes "slower than usual" possible.
+  Future<Result<GeoRoute>> route(LatLng from, LatLng to) async {
+    final coords =
+        '${from.longitude},${from.latitude};${to.longitude},${to.latitude}';
+    final uri =
+        Uri.parse(
+          'https://api.mapbox.com/directions/v5/mapbox/driving-traffic/$coords',
+        ).replace(
+          queryParameters: {
+            'access_token': SpdEnv.mapboxToken,
+            'overview': 'full',
+            // polyline6 keeps roughly 10cm of precision, which matters because
+            // the engine snaps GPS fixes onto this line.
+            'geometries': 'polyline6',
+            'steps': 'true',
+            'banner_instructions': 'true',
+            'voice_instructions': 'true',
+            'voice_units': 'metric',
+            'annotations': 'congestion',
+            'language': 'en',
+          },
+        );
+    final result = await _getJson(uri);
+    return switch (result) {
+      Err(:final failure) => Err(failure),
+      Ok(:final value) => parseMapboxRoute(value as Map<String, dynamic>),
+    };
+  }
+
+  /// Parses a Mapbox geocoding response.
+  ///
+  /// Every field below is optional in the API, so a result with nothing but a
+  /// coordinate still has to produce a usable place rather than throw.
+  List<GeoPlace> _placesFromMapbox(
+    Map<String, dynamic> json, {
+    LatLng? fallback,
+  }) {
+    final features = json['features'] as List? ?? const [];
+    final places = <GeoPlace>[];
+
+    for (final feature in features) {
+      final properties =
+          (feature as Map<String, dynamic>)['properties']
+              as Map<String, dynamic>?;
+      if (properties == null) continue;
+
+      final coordinates = properties['coordinates'] as Map<String, dynamic>?;
+      final latitude = (coordinates?['latitude'] as num?)?.toDouble();
+      final longitude = (coordinates?['longitude'] as num?)?.toDouble();
+      if ((latitude == null || longitude == null) && fallback == null) continue;
+
+      final context =
+          properties['context'] as Map<String, dynamic>? ?? const {};
+      String? named(String key) =>
+          (context[key] as Map<String, dynamic>?)?['name'] as String?;
+
+      places.add(
+        GeoPlace(
+          position: LatLng(
+            latitude ?? fallback!.latitude,
+            longitude ?? fallback!.longitude,
+          ),
+          label:
+              (properties['full_address'] as String?) ??
+              (properties['name'] as String?) ??
+              'Dropped pin',
+          street: named('street') ?? named('address'),
+          locality:
+              named('neighborhood') ?? named('locality') ?? named('place'),
+          region: named('region'),
+          country: named('country'),
+        ),
       );
     }
-    final route = routes.first as Map<String, dynamic>;
-    final steps = <RouteStep>[];
-    for (final leg in (route['legs'] as List? ?? const [])) {
-      for (final step in ((leg as Map)['steps'] as List? ?? const [])) {
-        final s = step as Map<String, dynamic>;
-        final loc = (s['maneuver'] as Map?)?['location'] as List?;
-        if (loc == null) continue;
-        steps.add(
-          RouteStep(
-            instruction: _instruction(s),
-            distanceMetres: (s['distance'] as num).toDouble(),
-            duration: Duration(seconds: (s['duration'] as num).round()),
-            location: LatLng(
-              (loc[1] as num).toDouble(),
-              (loc[0] as num).toDouble(),
-            ),
-          ),
-        );
-      }
-    }
-    final geometry = route['geometry'] as String;
-    return Ok(
-      GeoRoute(
-        points: decodePolyline(geometry, precision: 6),
-        distanceMetres: (route['distance'] as num).toDouble(),
-        duration: Duration(seconds: (route['duration'] as num).round()),
-        steps: steps,
-        encodedGeometry: geometry,
-      ),
-    );
-  }
-
-  /// OSRM returns a manoeuvre plus a road name rather than a ready sentence.
-  static String _instruction(Map<String, dynamic> step) {
-    final maneuver = step['maneuver'] as Map<String, dynamic>? ?? const {};
-    final road = (step['name'] as String?)?.trim();
-    final modifier = maneuver['modifier'] as String?;
-    final type = maneuver['type'] as String? ?? 'continue';
-
-    final action = switch (type) {
-      'depart' => 'Head ${modifier ?? 'out'}',
-      'arrive' => 'Arrive at your destination',
-      'roundabout' || 'rotary' => 'Take the roundabout',
-      'merge' => 'Merge ${modifier ?? ''}'.trim(),
-      'fork' => 'Keep ${modifier ?? 'straight'}',
-      'end of road' => 'Turn ${modifier ?? ''}'.trim(),
-      'new name' || 'continue' => 'Continue ${modifier ?? 'straight'}',
-      _ => 'Turn ${modifier ?? ''}'.trim(),
-    };
-    return road == null || road.isEmpty || type == 'arrive'
-        ? action
-        : '$action onto $road';
-  }
-
-  GeoPlace _placeFromNominatim(Map<String, dynamic> json, {LatLng? fallback}) {
-    final address = json['address'] as Map<String, dynamic>? ?? const {};
-    final position = LatLng(
-      double.tryParse('${json['lat']}') ?? fallback?.latitude ?? 0,
-      double.tryParse('${json['lon']}') ?? fallback?.longitude ?? 0,
-    );
-    String? pick(List<String> keys) {
-      for (final key in keys) {
-        final value = address[key] as String?;
-        if (value != null && value.isNotEmpty) return value;
-      }
-      return null;
-    }
-
-    return GeoPlace(
-      position: position,
-      label: (json['display_name'] as String?) ?? 'Dropped pin',
-      street: pick(['road', 'pedestrian', 'residential', 'neighbourhood']),
-      locality: pick(['suburb', 'village', 'town', 'city', 'county']),
-      region: pick(['state', 'region']),
-      country: address['country'] as String?,
-    );
+    return places;
   }
 
   Future<Result<Object>> _getJson(Uri uri, {bool throttle = false}) async {
@@ -229,9 +242,9 @@ class GeoService {
 
 /// Decodes an encoded polyline into coordinates.
 ///
-/// OSRM returns geometry in Google's polyline format. Implemented here rather
-/// than pulled in as a dependency because it is a dozen lines and avoids adding
-/// a package for one function.
+/// Mapbox returns geometry in Google's polyline format, at precision 6 rather
+/// than the usual 5. Implemented here rather than pulled in as a dependency
+/// because it is a dozen lines and avoids adding a package for one function.
 List<LatLng> decodePolyline(String encoded, {int precision = 5}) {
   final points = <LatLng>[];
   final factor = _pow10(precision);
@@ -275,3 +288,94 @@ final geoServiceProvider = Provider<GeoService>((ref) {
   ref.onDispose(service.dispose);
   return service;
 });
+
+/// Parses a Mapbox Directions response into a [GeoRoute].
+///
+/// A top level function rather than a private method so it can be tested
+/// against a real response shape without faking dart:io's HttpClient. The
+/// parsing is where the risk lives: every field here is optional in the API, and
+/// a missing one must degrade rather than throw.
+Result<GeoRoute> parseMapboxRoute(Map<String, dynamic> json) {
+  final routes = json['routes'] as List?;
+  if (json['code'] != 'Ok' || routes == null || routes.isEmpty) {
+    return const Err(
+      Failure(FailureKind.notFound, 'No route to that location.'),
+    );
+  }
+  final route = routes.first as Map<String, dynamic>;
+
+  final steps = <RouteStep>[];
+  final congestion = <CongestionLevel>[];
+
+  for (final leg in (route['legs'] as List? ?? const [])) {
+    final legMap = leg as Map<String, dynamic>;
+
+    for (final level
+        in ((legMap['annotation'] as Map?)?['congestion'] as List? ??
+            const [])) {
+      congestion.add(CongestionLevel.fromName(level as String?));
+    }
+
+    for (final step in (legMap['steps'] as List? ?? const [])) {
+      final s = step as Map<String, dynamic>;
+      final maneuver = s['maneuver'] as Map<String, dynamic>?;
+      final location = maneuver?['location'] as List?;
+      if (location == null) continue;
+
+      final banner =
+          (s['bannerInstructions'] as List?)?.firstOrNull
+              as Map<String, dynamic>?;
+      final primary = banner?['primary'] as Map<String, dynamic>?;
+      final sub = banner?['sub'] as Map<String, dynamic>?;
+
+      steps.add(
+        RouteStep(
+          instruction: (maneuver?['instruction'] as String?) ?? '',
+          distanceMetres: (s['distance'] as num).toDouble(),
+          duration: Duration(seconds: (s['duration'] as num).round()),
+          location: LatLng(
+            (location[1] as num).toDouble(),
+            (location[0] as num).toDouble(),
+          ),
+          maneuverType: ManeuverType.fromName(maneuver?['type'] as String?),
+          maneuverModifier: ManeuverModifier.fromName(
+            maneuver?['modifier'] as String?,
+          ),
+          bannerPrimary: primary?['text'] as String?,
+          bannerSub: sub?['text'] as String?,
+          roadName: (s['name'] as String?)?.isEmpty ?? true
+              ? null
+              : s['name'] as String,
+          exitNumber: (maneuver?['exit'] as num?)?.toInt(),
+          voiceCues: [
+            for (final cue in (s['voiceInstructions'] as List? ?? const []))
+              VoiceCue(
+                distanceAlongStepMetres:
+                    ((cue as Map)['distanceAlongGeometry'] as num? ?? 0)
+                        .toDouble(),
+                // The plain announcement, not ssmlAnnouncement: the SSML
+                // carries prosody tags that a device engine reads aloud.
+                announcement: (cue['announcement'] as String?) ?? '',
+              ),
+          ],
+        ),
+      );
+    }
+  }
+
+  final geometry = route['geometry'] as String;
+  final typical = route['duration_typical'] as num?;
+  return Ok(
+    GeoRoute(
+      points: decodePolyline(geometry, precision: 6),
+      distanceMetres: (route['distance'] as num).toDouble(),
+      duration: Duration(seconds: (route['duration'] as num).round()),
+      steps: steps,
+      encodedGeometry: geometry,
+      typicalDuration: typical == null
+          ? null
+          : Duration(seconds: typical.round()),
+      congestion: congestion,
+    ),
+  );
+}

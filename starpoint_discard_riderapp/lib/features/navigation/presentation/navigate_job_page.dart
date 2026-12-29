@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
+import '../data/voice_guidance.dart';
 import '../../pickups/data/pickup_repository.dart';
 import '../../pickups/domain/pickup_models.dart';
 import '../../pickups/presentation/available_jobs_page.dart';
@@ -35,7 +35,7 @@ class NavigateJobPage extends ConsumerStatefulWidget {
 }
 
 class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
-  final _mapController = MapController();
+  final _mapController = SpdMapController();
   final _eta = EtaEstimator();
 
   StreamSubscription<Position>? _positionStream;
@@ -43,19 +43,39 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
   NavigationProgress? _progress;
   GeoRoute? _route;
   LatLng? _position;
+
+  /// Degrees clockwise from north, used to point the rider marker.
+  ///
+  /// A stationary GPS fix reports a heading of -1 rather than a bearing, so
+  /// the last real heading is kept instead. Without that the marker snaps to
+  /// north every time the rider stops at a light.
+  double _heading = 0;
+
   bool _isAdvancing = false;
   String? _routeError;
+
+  final _voice = VoiceGuidance();
+  bool _muted = false;
+
+  /// Whether the camera follows the rider.
+  ///
+  /// Panning the map turns it off, or the view is yanked back under the
+  /// rider's finger every time a fix arrives. A control brings it back.
+  bool _following = true;
+  bool _rerouting = false;
 
   @override
   void initState() {
     super.initState();
     // Deferred so the first frame paints before permissions are requested.
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
+    unawaited(_voice.init());
   }
 
   @override
   void dispose() {
     _positionStream?.cancel();
+    unawaited(_voice.dispose());
     _mapController.dispose();
     super.dispose();
   }
@@ -145,7 +165,28 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     setState(() {
       _position = point;
       _progress = progress;
+      if (position.heading >= 0) _heading = position.heading;
     });
+
+    // Speak the cue for where the rider actually is, not where the step began.
+    await _voice.onProgress(
+      stepIndex: progress?.stepIndex ?? 0,
+      step: _stepAt(progress?.stepIndex),
+      distanceToManoeuvre: progress?.distanceToNextManoeuvre ?? double.infinity,
+    );
+
+    // The camera leads slightly and tilts, which is what makes a navigation
+    // view readable at speed: a flat overhead map gives no sense of what is
+    // coming next.
+    if (_following) {
+      await _mapController.move(
+        progress?.snapped ?? point,
+        zoom: 17.5,
+        bearing: _heading,
+        pitch: 55,
+        animate: false,
+      );
+    }
 
     await ref
         .read(pickupRepositoryProvider)
@@ -163,7 +204,10 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     // Only a sustained departure from the route earns a new one.
     if (_engine?.needsReroute ?? false) {
       _engine!.resetRerouteCounter();
+      if (mounted) setState(() => _rerouting = true);
+      await _voice.announce('Getting a new route.');
       await _fetchRoute();
+      if (mounted) setState(() => _rerouting = false);
     }
   }
 
@@ -172,10 +216,10 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
     final job = ref.watch(jobProvider(widget.pickupId));
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       body: job.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => Center(
           child: Padding(
@@ -183,7 +227,9 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
             child: Text(
               error is Failure ? error.message : 'Could not load this job.',
               textAlign: TextAlign.center,
-              style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+              style: SpdText.bodyLarge.copyWith(
+                color: context.spd.textSecondary,
+              ),
             ),
           ),
         ),
@@ -193,20 +239,39 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
               child: SpdMap(
                 centre: _progress?.snapped ?? _position ?? pickup.position,
                 controller: _mapController,
-                zoom: 16,
+                zoom: 17.5,
+                // Tilted and turned to face the way the rider is going. A flat
+                // overhead map gives no sense of what is coming next.
+                pitch: 55,
+                bearing: _heading,
+                show3d: true,
+                // Road names matter here and nothing else does: a navigation
+                // view cluttered with shops is harder to read at speed.
+                showLabels: true,
                 markers: [
-                  spdPinMarker(pickup.position),
+                  SpdMapMarker(
+                    position: pickup.position,
+                    kind: SpdMarkerKind.destination,
+                  ),
                   if (_progress?.snapped != null || _position != null)
-                    spdRiderMarker(_progress?.snapped ?? _position!),
-                ],
-                polylines: [
-                  if (_route != null && _route!.points.isNotEmpty)
-                    Polyline(
-                      points: _route!.points,
-                      strokeWidth: 5,
-                      color: SpdColors.info,
+                    SpdMapMarker(
+                      position: _progress?.snapped ?? _position!,
+                      kind: SpdMarkerKind.rider,
+                      heading: _heading,
                     ),
                 ],
+                lines: [
+                  if (_route != null && _route!.points.isNotEmpty)
+                    SpdMapLine(
+                      points: _route!.points,
+                      congestion: _route!.congestion,
+                      width: 9,
+                    ),
+                ],
+                // Any pan is a deliberate look around, so stop fighting it.
+                onCameraChanged: (_) {
+                  if (_following) setState(() => _following = false);
+                },
               ),
             ),
             SafeArea(
@@ -215,21 +280,49 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _MapViewPill(onBack: () => context.pop()),
-                    const SizedBox(height: SpdSpacing.s12),
-                    if (_progress?.currentInstruction != null)
-                      _InstructionBanner(progress: _progress!),
+                    _ManoeuvreBanner(
+                      step: _stepAt(_progress?.stepIndex),
+                      distance: _progress?.distanceToNextManoeuvre,
+                      offRoute: _progress?.isOffRoute ?? false,
+                      rerouting: _rerouting,
+                      muted: _muted,
+                      onBack: () => context.pop(),
+                      onToggleMute: () {
+                        setState(() => _muted = !_muted);
+                        unawaited(_voice.setMuted(_muted));
+                      },
+                    ),
                     if (_routeError != null)
                       _RouteWarning(message: _routeError!),
                     const Spacer(),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: SpdMapControls(
-                        controller: _mapController,
-                        onRecentre: () {
-                          final centre = _progress?.snapped ?? _position;
-                          if (centre != null) _mapController.move(centre, 16);
-                        },
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!_following)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: SpdSpacing.s8,
+                              ),
+                              child: _RecentreButton(
+                                onTap: () {
+                                  setState(() => _following = true);
+                                  final centre =
+                                      _progress?.snapped ?? _position;
+                                  if (centre != null) {
+                                    _mapController.move(
+                                      centre,
+                                      zoom: 17.5,
+                                      bearing: _heading,
+                                      pitch: 55,
+                                    );
+                                  }
+                                },
+                              ),
+                            ),
+                          SpdMapControls(controller: _mapController),
+                        ],
                       ),
                     ),
                   ],
@@ -252,6 +345,14 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
         ),
       ),
     );
+  }
+
+  RouteStep? _stepAt(int? index) {
+    final steps = _route?.steps;
+    if (steps == null || index == null || index < 0 || index >= steps.length) {
+      return null;
+    }
+    return steps[index];
   }
 
   Future<void> _call(Pickup pickup) async {
@@ -316,91 +417,174 @@ class _NavigateJobPageState extends ConsumerState<NavigateJobPage> {
   }
 }
 
-class _MapViewPill extends StatelessWidget {
-  const _MapViewPill({required this.onBack});
+/// The instruction the rider acts on.
+///
+/// This is the one piece of the screen that has to be readable in a glance at
+/// speed, so it is the largest thing on it: the arrow and the distance carry
+/// the instruction, and the road name is the confirmation underneath.
+///
+/// It also owns the two states that matter more than the turn itself. Off route
+/// says the line on the map no longer applies, and rerouting says a new one is
+/// coming, because silence in either case looks identical to working.
+class _ManoeuvreBanner extends StatelessWidget {
+  const _ManoeuvreBanner({
+    required this.step,
+    required this.distance,
+    required this.offRoute,
+    required this.rerouting,
+    required this.muted,
+    required this.onBack,
+    required this.onToggleMute,
+  });
+
+  final RouteStep? step;
+  final double? distance;
+  final bool offRoute;
+  final bool rerouting;
+  final bool muted;
   final VoidCallback onBack;
+  final VoidCallback onToggleMute;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: SpdColors.surface,
-      borderRadius: BorderRadius.circular(40),
-      child: InkWell(
-        onTap: onBack,
-        borderRadius: BorderRadius.circular(40),
-        child: SizedBox(
-          width: 121,
-          height: 46,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.arrow_back_ios_new,
-                size: 16,
-                color: SpdColors.textPrimary,
+    final p = context.spd;
+    final showing = step;
+
+    return SpdGlassPanel(
+      borderRadius: BorderRadius.circular(SpdRadius.r24),
+      shadows: const [SpdShadows.shadow5],
+      padding: const EdgeInsets.all(SpdSpacing.s12),
+      child: Row(
+        children: [
+          Semantics(
+            button: true,
+            label: 'Back',
+            child: SpdScaleTap(
+              onTap: onBack,
+              child: Icon(
+                Symbols.arrow_back_ios_new,
+                size: 20,
+                color: p.textSecondary,
               ),
-              const SizedBox(width: SpdSpacing.s8),
-              Text(
-                'Map View',
-                style: SpdText.labelLarge.copyWith(fontSize: 13),
-              ),
-            ],
+            ),
           ),
-        ),
+          const SizedBox(width: SpdSpacing.s12),
+          if (rerouting)
+            SizedBox(
+              width: 36,
+              height: 36,
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+                color: p.primary,
+              ),
+            )
+          else
+            Icon(
+              showing == null
+                  ? Symbols.straight
+                  : spdManeuverIcon(
+                      showing.maneuverType,
+                      showing.maneuverModifier,
+                    ),
+              size: 40,
+              fill: 1,
+              color: offRoute ? p.warning : p.primary,
+            ),
+          const SizedBox(width: SpdSpacing.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  rerouting
+                      ? 'Finding a new route'
+                      : offRoute
+                      ? 'Off the route'
+                      : distance == null
+                      ? 'Follow the route'
+                      : spdManeuverDistance(distance!),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SpdText.headlineSmall.copyWith(
+                    color: offRoute ? p.warning : p.textPrimary,
+                  ),
+                ),
+                Text(
+                  rerouting
+                      ? 'Keep going, this will update'
+                      : showing?.bannerText.isNotEmpty == true
+                      ? showing!.bannerText
+                      : 'Head to the pickup',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: SpdText.bodyMedium.copyWith(color: p.textSecondary),
+                ),
+                if (showing?.bannerSub != null)
+                  Text(
+                    showing!.bannerSub!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SpdText.labelMedium.copyWith(color: p.textTertiary),
+                  ),
+              ],
+            ),
+          ),
+          Semantics(
+            button: true,
+            label: muted ? 'Unmute voice guidance' : 'Mute voice guidance',
+            child: SpdScaleTap(
+              onTap: onToggleMute,
+              child: Container(
+                padding: const EdgeInsets.all(SpdSpacing.s8),
+                decoration: BoxDecoration(
+                  color: muted ? p.surfaceRaised : p.primaryMuted,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  muted ? Symbols.volume_off : Symbols.volume_up,
+                  size: 20,
+                  fill: 1,
+                  color: muted ? p.textTertiary : p.primary,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _InstructionBanner extends StatelessWidget {
-  const _InstructionBanner({required this.progress});
-  final NavigationProgress progress;
+/// Brings the camera back to the rider after a manual pan.
+class _RecentreButton extends StatelessWidget {
+  const _RecentreButton({required this.onTap});
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(SpdSpacing.s16),
-      decoration: BoxDecoration(
-        color: progress.isOffRoute ? SpdColors.warning : SpdColors.surface,
-        borderRadius: BorderRadius.circular(SpdRadius.r15),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            progress.isOffRoute ? Symbols.warning : Symbols.navigation,
+    final p = context.spd;
+    return Semantics(
+      button: true,
+      label: 'Follow my position',
+      child: SpdScaleTap(
+        onTap: onTap,
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: p.primary,
+            shape: BoxShape.circle,
+            boxShadow: const [SpdShadows.shadow3],
+          ),
+          child: Icon(
+            Symbols.navigation,
+            size: 20,
             fill: 1,
-            color: progress.isOffRoute
-                ? SpdColors.background
-                : SpdColors.textPrimary,
+            color: p.primaryText,
           ),
-          const SizedBox(width: SpdSpacing.s12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  progress.isOffRoute
-                      ? 'Off route, finding a new way'
-                      : progress.currentInstruction!,
-                  style: SpdText.titleSmall.copyWith(
-                    color: progress.isOffRoute
-                        ? SpdColors.background
-                        : SpdColors.textPrimary,
-                  ),
-                ),
-                if (progress.distanceToNextManoeuvre != null &&
-                    !progress.isOffRoute)
-                  Text(
-                    'in ${formatDistance(progress.distanceToNextManoeuvre!)}',
-                    style: SpdText.labelMedium.copyWith(
-                      color: SpdColors.textSecondary,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -417,12 +601,12 @@ class _RouteWarning extends StatelessWidget {
       margin: const EdgeInsets.only(top: SpdSpacing.s8),
       padding: const EdgeInsets.all(SpdSpacing.s12),
       decoration: BoxDecoration(
-        color: SpdColors.surface,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r12),
       ),
       child: Text(
         '$message You can still drive there using the pin.',
-        style: SpdText.labelMedium.copyWith(color: SpdColors.warning),
+        style: SpdText.labelMedium.copyWith(color: context.spd.warning),
       ),
     );
   }
@@ -475,8 +659,8 @@ class _JobSheet extends StatelessWidget {
         SpdSpacing.s24,
         SpdSpacing.s24,
       ),
-      decoration: const BoxDecoration(
-        color: SpdColors.surface,
+      decoration: BoxDecoration(
+        color: context.spd.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: SafeArea(
@@ -506,7 +690,7 @@ class _JobSheet extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       style: SpdText.headlineSmall.copyWith(
                         fontSize: 20,
-                        color: SpdColors.success,
+                        color: context.spd.success,
                       ),
                     ),
                   ),
@@ -529,7 +713,7 @@ class _JobSheet extends StatelessWidget {
                         '${remaining == null ? '' : '  ·  ${formatDistance(remaining)}'}',
                         style: SpdText.labelLarge.copyWith(
                           fontSize: 14,
-                          color: SpdColors.textSecondary,
+                          color: context.spd.textSecondary,
                         ),
                       ),
                     ],
@@ -540,8 +724,8 @@ class _JobSheet extends StatelessWidget {
                   icon: const Icon(Symbols.call, fill: 1),
                   tooltip: 'Call the customer',
                   style: IconButton.styleFrom(
-                    backgroundColor: SpdColors.textPrimary,
-                    foregroundColor: SpdColors.background,
+                    backgroundColor: context.spd.textPrimary,
+                    foregroundColor: context.spd.background,
                   ),
                 ),
               ],
@@ -578,19 +762,19 @@ class _ApprovalSheet extends StatelessWidget {
           vertical: SpdSpacing.s32,
         ),
         decoration: BoxDecoration(
-          color: SpdColors.textPrimary,
+          color: context.spd.textPrimary,
           borderRadius: BorderRadius.circular(SpdRadius.r20),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Symbols.task_alt, size: 90, color: SpdColors.surface),
+            Icon(Symbols.task_alt, size: 90, color: context.spd.surface),
             const SizedBox(height: SpdSpacing.s16),
             Text(
               'Approval',
               style: SpdText.titleMedium.copyWith(
                 fontSize: 32,
-                color: SpdColors.surface,
+                color: context.spd.surface,
               ),
             ),
             const SizedBox(height: SpdSpacing.s8),
@@ -599,7 +783,7 @@ class _ApprovalSheet extends StatelessWidget {
               textAlign: TextAlign.center,
               style: SpdText.labelLarge.copyWith(
                 fontSize: 14,
-                color: SpdColors.surface,
+                color: context.spd.surface,
               ),
             ),
             const SizedBox(height: SpdSpacing.s32),
@@ -641,8 +825,8 @@ class _ApprovalButton extends StatelessWidget {
           ? OutlinedButton(
               onPressed: onPressed,
               style: OutlinedButton.styleFrom(
-                foregroundColor: SpdColors.surface,
-                side: const BorderSide(color: SpdColors.surface),
+                foregroundColor: context.spd.surface,
+                side: BorderSide(color: context.spd.surface),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(18),
                 ),
@@ -652,8 +836,8 @@ class _ApprovalButton extends StatelessWidget {
           : FilledButton(
               onPressed: onPressed,
               style: FilledButton.styleFrom(
-                backgroundColor: SpdColors.surface,
-                foregroundColor: SpdColors.textPrimary,
+                backgroundColor: context.spd.surface,
+                foregroundColor: context.spd.textPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(18),
                 ),

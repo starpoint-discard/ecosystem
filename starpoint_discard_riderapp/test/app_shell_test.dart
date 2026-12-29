@@ -23,6 +23,24 @@ Widget _leaf(String name) => Scaffold(
   body: Center(child: Text('$name page')),
 );
 
+/// A leaf with the dashboard's own call to action on it.
+///
+/// The rider dashboard sends somebody to the jobs tab with `context.go`, not
+/// with the shell's `goBranch`, and a rider reported that tapping it did
+/// nothing. Whether those two are equivalent inside a `StatefulShellRoute` is
+/// not something to take on faith.
+Widget _leafWithCta(String name, String target) => Scaffold(
+  key: ValueKey('leaf-$name'),
+  body: Center(
+    child: Builder(
+      builder: (context) => TextButton(
+        onPressed: () => context.go(target),
+        child: const Text('See nearby jobs'),
+      ),
+    ),
+  ),
+);
+
 GoRouter _buildRouter() {
   // A fresh key per router. One shared across tests stays attached to the
   // previous test's Navigator, and pushes then land on a tree that is no
@@ -39,7 +57,10 @@ GoRouter _buildRouter() {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: Routes.home, builder: (_, __) => _leaf('Home')),
+              GoRoute(
+                path: Routes.home,
+                builder: (_, __) => _leafWithCta('Home', Routes.jobs),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -98,8 +119,23 @@ void main() {
   testWidgets('starts on Home with the bar showing', (tester) async {
     await _pump(tester);
 
-    expect(find.text('Home page'), findsOneWidget);
+    expect(find.byKey(const ValueKey('leaf-Home')), findsOneWidget);
     expect(find.byType(SpdNavBar), findsOneWidget);
+  });
+
+  testWidgets('the dashboard call to action reaches the jobs tab', (
+    tester,
+  ) async {
+    final router = await _pump(tester);
+
+    await tester.tap(find.text('See nearby jobs'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jobs page'), findsOneWidget);
+    expect(_location(router), Routes.jobs);
+    // It must switch the tab, not stack a second screen over the bar.
+    expect(find.byType(SpdNavBar), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
   });
 
   testWidgets('each tab switches branch rather than stacking a screen', (
@@ -111,7 +147,9 @@ void main() {
       ('Jobs', Routes.jobs, 'Jobs page'),
       ('Earnings', Routes.earnings, 'Earnings page'),
       ('Profile', Routes.settings, 'Profile page'),
-      ('Home', Routes.home, 'Home page'),
+      // Home's leaf shows the dashboard's call to action rather than a
+      // label, so it is identified by its key like the others are by text.
+      ('Home', Routes.home, 'See nearby jobs'),
     ]) {
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();

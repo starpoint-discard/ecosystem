@@ -5,14 +5,23 @@ import { useState } from 'react';
 
 import { createClient } from '@/shared/supabase/client';
 import type { RiderStatus } from '@/shared/types';
+import { Button } from '@/shared/ui/controls';
+import { PromptDialog } from '@/shared/ui/dialog';
 
 /**
- * Approve or reject a rider.
+ * Moves a rider between states.
  *
- * Calls `review_rider`, which writes the decision, records who made it in the
- * audit log and notifies the rider, all in one transaction. Doing this as three
- * separate table writes from here would leave gaps where a rider is approved
- * but never told, or approved with no name against the decision.
+ * Calls `set_rider_status`, which writes the decision, records who made it in
+ * the audit log and notifies the rider in one transaction. Doing it as separate
+ * table writes would leave gaps where a rider is suspended but never told, or
+ * approved with no name against the decision.
+ *
+ * Two states were previously unreachable from here. `in_review` existed in the
+ * enum with nothing able to set it, so a rider whose documents were being
+ * checked looked identical to one nobody had looked at. `suspended` was worse:
+ * taking a rider off the road could only be done by rejecting them, which reads
+ * as "your application failed" and loses the distinction between never approved
+ * and approved then suspended.
  */
 export function ReviewRiderButtons({
   riderId,
@@ -24,67 +33,100 @@ export function ReviewRiderButtons({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState<{
+    status: RiderStatus;
+    title: string;
+    label: string;
+    description: string;
+  } | null>(null);
 
-  async function review(approve: boolean) {
-    const reason = approve
-      ? null
-      : window.prompt('Why is this application not approved? The rider will see this.');
-    // A null prompt means the operator cancelled, which is not a rejection.
-    if (!approve && reason === null) return;
-
+  async function setStatus(status: RiderStatus, reason?: string) {
     setBusy(true);
     setError(null);
-
-    const { error: rpcError } = await createClient().rpc('review_rider', {
+    const { error: rpcError } = await createClient().rpc('set_rider_status', {
       p_rider_id: riderId,
-      p_approve: approve,
-      p_reason: reason,
+      p_status: status,
+      p_reason: reason ?? null,
     });
-
     setBusy(false);
     if (rpcError) {
       setError(rpcError.message);
-      return;
+      throw new Error(rpcError.message);
     }
     router.refresh();
   }
 
-  if (currentStatus === 'approved') {
-    return (
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => review(false)}
-        className="rounded-[9px] border border-[var(--spd-color-danger)] px-2 py-1 text-xs text-[var(--spd-color-danger)] disabled:opacity-50"
-      >
-        Revoke
-      </button>
-    );
-  }
+  const approved = currentStatus === 'approved';
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex gap-2">
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => review(true)}
-          className="rounded-[9px] bg-[var(--spd-color-success)] px-2 py-1 text-xs font-semibold text-[var(--spd-color-background)] disabled:opacity-50"
-        >
-          Approve
-        </button>
-        {currentStatus !== 'rejected' && (
-          <button
-            type="button"
+      <div className="flex flex-wrap gap-2">
+        {!approved && (
+          <Button size="sm" variant="primary" disabled={busy} onClick={() => setStatus('approved')}>
+            Approve
+          </Button>
+        )}
+
+        {currentStatus !== 'in_review' && !approved && (
+          <Button size="sm" disabled={busy} onClick={() => setStatus('in_review')}>
+            Mark in review
+          </Button>
+        )}
+
+        {approved && (
+          <Button
+            size="sm"
+            variant="danger"
             disabled={busy}
-            onClick={() => review(false)}
-            className="rounded-[9px] border border-[var(--spd-color-danger)] px-2 py-1 text-xs text-[var(--spd-color-danger)] disabled:opacity-50"
+            onClick={() =>
+              setPrompt({
+                status: 'suspended',
+                title: 'Suspend this rider',
+                label: 'Reason',
+                description:
+                  'They are taken offline immediately and told why. Use this for an approved rider, not a failed application.',
+              })
+            }
+          >
+            Suspend
+          </Button>
+        )}
+
+        {!approved && currentStatus !== 'rejected' && (
+          <Button
+            size="sm"
+            variant="danger"
+            disabled={busy}
+            onClick={() =>
+              setPrompt({
+                status: 'rejected',
+                title: 'Reject this application',
+                label: 'Reason',
+                description: 'The rider sees this, so say what would need to change.',
+              })
+            }
           >
             Reject
-          </button>
+          </Button>
         )}
       </div>
-      {error && <span className="text-xs text-[var(--spd-color-danger)]">{error}</span>}
+
+      {error && <span className="text-xs text-danger">{error}</span>}
+
+      <PromptDialog
+        open={prompt !== null}
+        onClose={() => setPrompt(null)}
+        title={prompt?.title ?? ''}
+        description={prompt?.description}
+        label={prompt?.label ?? 'Reason'}
+        placeholder="Explain in a sentence"
+        multiline
+        destructive
+        submitLabel="Confirm"
+        onSubmit={async (reason) => {
+          if (prompt) await setStatus(prompt.status, reason);
+        }}
+      />
     </div>
   );
 }

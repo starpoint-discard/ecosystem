@@ -21,7 +21,7 @@ export function SignOutButton() {
         router.refresh();
         router.push('/sign-in');
       }}
-      className="w-full rounded-[12px] border border-[var(--spd-color-danger)] px-3 py-2 text-sm text-[var(--spd-color-danger)] hover:bg-[var(--spd-color-danger)]/10 disabled:opacity-50"
+      className="w-full rounded-control border border-[var(--spd-color-danger)] px-3 py-2 text-sm text-danger hover:bg-[var(--spd-color-danger)]/10 disabled:opacity-50"
     >
       {busy ? 'Signing out...' : 'Sign out'}
     </button>

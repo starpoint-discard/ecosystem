@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
 /// A place resolved from coordinates or from a search.
@@ -30,7 +31,7 @@ class GeoPlace {
 
   /// The name to lead a suggestion with.
   ///
-  /// Nominatim's full label runs to seven comma separated parts, down to the
+  /// A geocoder's full label runs to several comma separated parts, down to the
   /// municipal district and the country, which is unreadable as a list title.
   /// The first part is the place itself, which is what someone scans for.
   String get shortLabel {
@@ -58,6 +59,8 @@ class GeoRoute {
     this.steps = const [],
     this.encodedGeometry,
     this.geometryPrecision = 6,
+    this.typicalDuration,
+    this.congestion = const [],
   });
 
   /// Decoded polyline, ready to draw straight onto the map.
@@ -66,12 +69,123 @@ class GeoRoute {
   final Duration duration;
   final List<RouteStep> steps;
 
-  /// The polyline exactly as OSRM returned it. Cached verbatim so the customer's
-  /// tracking screen decodes the same geometry the ETA was computed from.
+  /// The polyline exactly as the routing service returned it. Cached verbatim so
+  /// the customer's tracking screen decodes the same geometry the ETA was
+  /// computed from.
   final String? encodedGeometry;
   final int geometryPrecision;
 
+  /// How long this route usually takes, ignoring current traffic.
+  ///
+  /// Comparing it with [duration] is what lets the rider be told "6 min slower
+  /// than usual" instead of a bare number that means nothing on its own.
+  final Duration? typicalDuration;
+
+  /// Traffic level per geometry segment, so the route line can be coloured.
+  ///
+  /// There is one entry per pair of adjacent points, so this is one shorter than
+  /// [points]. Coverage is partial in Ghana and most entries can be
+  /// [CongestionLevel.unknown], which has to render as the brand colour rather
+  /// than as a dead grey.
+  final List<CongestionLevel> congestion;
+
   bool get isEmpty => points.isEmpty;
+
+  /// Positive when traffic is making this slower than usual. Null when the
+  /// service gave no typical duration to compare against.
+  Duration? get delay {
+    final typical = typicalDuration;
+    if (typical == null) return null;
+    final difference = duration - typical;
+    return difference.isNegative ? Duration.zero : difference;
+  }
+
+  bool get hasCongestionData =>
+      congestion.any((level) => level != CongestionLevel.unknown);
+}
+
+/// Traffic level on one segment of a route.
+enum CongestionLevel {
+  unknown,
+  low,
+  moderate,
+  heavy,
+  severe;
+
+  static CongestionLevel fromName(String? name) => switch (name) {
+    'low' => CongestionLevel.low,
+    'moderate' => CongestionLevel.moderate,
+    'heavy' => CongestionLevel.heavy,
+    'severe' => CongestionLevel.severe,
+    _ => CongestionLevel.unknown,
+  };
+}
+
+/// The shape of a manoeuvre, which is what picks the arrow shown to the rider.
+///
+/// Kept deliberately coarse: the renderer needs an icon, not a taxonomy, and an
+/// unrecognised value has to fall back to something sensible rather than crash.
+enum ManeuverType {
+  depart,
+  turn,
+  merge,
+  fork,
+  roundabout,
+  ramp,
+  arrive,
+  straight;
+
+  static ManeuverType fromName(String? name) => switch (name) {
+    'depart' => ManeuverType.depart,
+    'turn' || 'end of road' || 'new name' => ManeuverType.turn,
+    'merge' => ManeuverType.merge,
+    'fork' => ManeuverType.fork,
+    'roundabout' || 'rotary' || 'roundabout turn' => ManeuverType.roundabout,
+    'on ramp' || 'off ramp' => ManeuverType.ramp,
+    'arrive' => ManeuverType.arrive,
+    _ => ManeuverType.straight,
+  };
+}
+
+/// Which way a manoeuvre goes.
+enum ManeuverModifier {
+  none,
+  left,
+  right,
+  slightLeft,
+  slightRight,
+  sharpLeft,
+  sharpRight,
+  straight,
+  uTurn;
+
+  static ManeuverModifier fromName(String? name) => switch (name) {
+    'left' => ManeuverModifier.left,
+    'right' => ManeuverModifier.right,
+    'slight left' => ManeuverModifier.slightLeft,
+    'slight right' => ManeuverModifier.slightRight,
+    'sharp left' => ManeuverModifier.sharpLeft,
+    'sharp right' => ManeuverModifier.sharpRight,
+    'straight' => ManeuverModifier.straight,
+    'uturn' => ManeuverModifier.uTurn,
+    _ => ManeuverModifier.none,
+  };
+}
+
+/// A spoken cue and how far into its step it should be said.
+@immutable
+class VoiceCue {
+  const VoiceCue({
+    required this.distanceAlongStepMetres,
+    required this.announcement,
+  });
+
+  /// Measured from the start of the step, counting down.
+  final double distanceAlongStepMetres;
+
+  /// Plain text rather than the SSML variant, because the SSML carries prosody
+  /// tags that a device text to speech engine reads out literally.
+  final String announcement;
 }
 
 /// One manoeuvre in a route, used for turn by turn guidance in the rider app.
@@ -81,12 +195,37 @@ class RouteStep {
     required this.distanceMetres,
     required this.duration,
     required this.location,
+    this.maneuverType = ManeuverType.straight,
+    this.maneuverModifier = ManeuverModifier.none,
+    this.bannerPrimary,
+    this.bannerSub,
+    this.voiceCues = const [],
+    this.roadName,
+    this.exitNumber,
   });
 
   final String instruction;
   final double distanceMetres;
   final Duration duration;
   final LatLng location;
+
+  final ManeuverType maneuverType;
+  final ManeuverModifier maneuverModifier;
+
+  /// The large line on the navigation banner, as the service phrased it.
+  /// Falls back to [instruction] when the service sent no banner.
+  final String? bannerPrimary;
+
+  /// The smaller line under it, usually the road being joined.
+  final String? bannerSub;
+
+  final List<VoiceCue> voiceCues;
+  final String? roadName;
+
+  /// Which exit to take, for a roundabout.
+  final int? exitNumber;
+
+  String get bannerText => bannerPrimary ?? instruction;
 }
 
 /// Ghana Post GPS digital address, for example "GA-183-9425".

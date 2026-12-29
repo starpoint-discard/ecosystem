@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
+import '../../shell/presentation/app_shell.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../payments/data/payment_repository.dart';
 import '../../payments/domain/payment_models.dart';
@@ -27,7 +28,7 @@ class SettingsPage extends ConsumerWidget {
     final user = profile.valueOrNull;
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         // No back button: this is a tab root, so there is nothing beneath it
         // to return to. go_router hides its automatic one for the same reason.
@@ -35,15 +36,32 @@ class SettingsPage extends ConsumerWidget {
         title: const Text('Settings'),
       ),
       body: ListView(
+        // The floating bar sits over this, so the last row needs to be able to
+        // scroll clear of it. A fixed 40 left the sign out button cut in half
+        // by the bar with no way to reach it.
         padding: const EdgeInsets.fromLTRB(
           SpdSpacing.s20,
           SpdSpacing.s8,
           SpdSpacing.s20,
-          SpdSpacing.s40,
-        ),
+          0,
+        ).add(spdShellScrollPadding(context)),
         children: [
           _ProfileHeader(user: user),
           const SizedBox(height: SpdSpacing.s32),
+          // First, above payout and help. An appearance control people cannot
+          // find is a feature they do not have, and a rider reaching for it is
+          // usually doing so because the screen is unreadable in the sun or too
+          // bright at night, which is not a moment to go hunting.
+          Text(
+            'APPEARANCE',
+            style: SpdText.labelMedium.copyWith(
+              color: context.spd.textTertiary,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: SpdSpacing.s8),
+          const SpdAppearanceCard(title: 'Theme'),
+          const SizedBox(height: SpdSpacing.s20),
           _Section(
             title: 'Payout',
             children: [
@@ -55,7 +73,7 @@ class SettingsPage extends ConsumerWidget {
                 trailing: Text(
                   '${(wallets.valueOrNull ?? const []).length}',
                   style: SpdText.bodyMedium.copyWith(
-                    color: SpdColors.textSecondary,
+                    color: context.spd.textSecondary,
                   ),
                 ),
                 onTap: () => _manageWallets(context, ref),
@@ -132,8 +150,8 @@ class SettingsPage extends ConsumerWidget {
             icon: const Icon(Symbols.logout, size: 20),
             label: const Text('Sign out'),
             style: OutlinedButton.styleFrom(
-              foregroundColor: SpdColors.danger,
-              side: const BorderSide(color: SpdColors.danger),
+              foregroundColor: context.spd.danger,
+              side: BorderSide(color: context.spd.danger),
             ),
           ),
         ],
@@ -150,7 +168,7 @@ class SettingsPage extends ConsumerWidget {
   Future<void> _manageWallets(BuildContext context, WidgetRef ref) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: SpdColors.surface,
+      backgroundColor: context.spd.surface,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetContext) => const _WalletSheet(),
@@ -165,58 +183,88 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 72,
-          height: 72,
-          decoration: const BoxDecoration(
-            color: SpdColors.textPrimary,
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Text(
-              (user?.fullName.trim().isNotEmpty ?? false)
-                  ? user!.fullName.trim()[0].toUpperCase()
-                  : '?',
-              style: SpdText.titleMedium.copyWith(
-                fontSize: 28,
-                color: SpdColors.background,
+    final p = context.spd;
+    final initial = (user?.fullName.trim().isNotEmpty ?? false)
+        ? user!.fullName.trim()[0].toUpperCase()
+        : '?';
+
+    return Container(
+      padding: const EdgeInsets.all(SpdSpacing.s20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(SpdRadius.r24),
+        // A brand tinted wash so the person's own card leads the screen rather
+        // than being the same flat grey as every row beneath it.
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            p.primary.withValues(alpha: 0.22),
+            p.primaryMuted.withValues(alpha: 0.08),
+          ],
+        ),
+        border: Border.all(color: p.primary.withValues(alpha: 0.20)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [p.primary, p.primary.withValues(alpha: 0.65)],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: p.primary.withValues(alpha: 0.35),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Center(
+              child: Text(
+                initial,
+                style: SpdText.titleMedium.copyWith(
+                  fontSize: 30,
+                  color: p.primaryText,
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: SpdSpacing.s16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                user?.fullName.isEmpty ?? true
-                    ? 'Your profile'
-                    : user!.fullName,
-                style: SpdText.headlineSmall.copyWith(fontSize: 20),
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (user?.email != null)
+          const SizedBox(width: SpdSpacing.s16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  user!.email!,
-                  style: SpdText.bodySmall.copyWith(
-                    color: SpdColors.textSecondary,
-                  ),
+                  user?.fullName.isEmpty ?? true
+                      ? 'Your profile'
+                      : user!.fullName,
+                  style: SpdText.headlineSmall.copyWith(fontSize: 20),
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-              if (user?.phone != null)
-                Text(
-                  GhanaPhone.format(user!.phone!),
-                  style: SpdText.bodySmall.copyWith(
-                    color: SpdColors.textSecondary,
+                const SizedBox(height: 2),
+                if (user?.email != null)
+                  Text(
+                    user!.email!,
+                    style: SpdText.bodySmall.copyWith(color: p.textSecondary),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-            ],
+                if (user?.phone != null)
+                  Text(
+                    GhanaPhone.format(user!.phone!),
+                    style: SpdText.bodySmall.copyWith(color: p.textSecondary),
+                  ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -235,14 +283,14 @@ class _Section extends StatelessWidget {
         Text(
           title.toUpperCase(),
           style: SpdText.labelMedium.copyWith(
-            color: SpdColors.textTertiary,
+            color: context.spd.textTertiary,
             letterSpacing: 1.2,
           ),
         ),
         const SizedBox(height: SpdSpacing.s8),
         Container(
           decoration: BoxDecoration(
-            color: SpdColors.surface,
+            color: context.spd.surface,
             borderRadius: BorderRadius.circular(SpdRadius.r15),
           ),
           child: Column(children: children),
@@ -267,10 +315,26 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+    final enabled = onTap != null;
     return ListTile(
       onTap: onTap,
-      enabled: onTap != null,
-      leading: Icon(icon, color: SpdColors.textPrimary),
+      enabled: enabled,
+      // A tinted chip behind each glyph, so the rows read as a considered set
+      // rather than a column of bare icons.
+      leading: Container(
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: p.primaryMuted.withValues(alpha: enabled ? 0.5 : 0.25),
+          borderRadius: BorderRadius.circular(SpdRadius.r11),
+        ),
+        child: Icon(
+          icon,
+          size: 20,
+          color: enabled ? p.primary : p.textTertiary,
+        ),
+      ),
       title: Text(
         label,
         style: SpdText.bodyLarge.copyWith(fontSize: 16),
@@ -279,10 +343,10 @@ class _Row extends StatelessWidget {
       ),
       trailing:
           trailing ??
-          const Icon(
+          Icon(
             Icons.arrow_forward_ios,
             size: 16,
-            color: SpdColors.textTertiary,
+            color: context.spd.textTertiary,
           ),
     );
   }
@@ -374,19 +438,19 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
             for (final wallet in wallets.valueOrNull ?? const [])
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(
+                leading: Icon(
                   Symbols.account_balance_wallet,
-                  color: SpdColors.textPrimary,
+                  color: context.spd.textPrimary,
                 ),
                 title: Text(wallet.provider.label, style: SpdText.titleSmall),
                 subtitle: Text(
                   GhanaPhone.format(wallet.phone),
                   style: SpdText.labelMedium.copyWith(
-                    color: SpdColors.textSecondary,
+                    color: context.spd.textSecondary,
                   ),
                 ),
                 trailing: IconButton(
-                  icon: const Icon(Symbols.delete, color: SpdColors.danger),
+                  icon: Icon(Symbols.delete, color: context.spd.danger),
                   tooltip: 'Remove',
                   onPressed: () async {
                     await ref

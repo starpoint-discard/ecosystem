@@ -4,8 +4,8 @@ publish_to: none
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.9.0
-  flutter: ">=3.27.0"
+  sdk: ^3.10.0
+  flutter: ">=3.38.1"
 
 dependencies:
   flutter:
@@ -18,8 +18,7 @@ dependencies:
   # Referenced transitively by the Cupertino page transition; declaring it keeps
   # icon tree shaking from warning about a missing font family.
   cupertino_icons: ^1.0.8
-  flutter_map: ^8.1.1
-  flutter_map_cancellable_tile_provider: ^3.1.0
+  mapbox_maps_flutter: ^3.33.0
   latlong2: ^0.9.1
   geolocator: ^13.0.2
   flutter_local_notifications: ^18.0.1
@@ -84,15 +83,16 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: assets/images/splash_logo.png
-  adaptive_icon_background: "#111111"
+  adaptive_icon_background: "#0a0d0c"
   adaptive_icon_foreground: assets/images/splash_logo.png
   remove_alpha_ios: true
 
-# Splash, matching the dark design so there is no white flash at launch.
+# Splash, matching the authored background token so there is no colour jump
+# from the native splash into the app at launch.
 flutter_native_splash:
-  color: "#111111"
+  color: "#0a0d0c"
   image: assets/images/splash_logo.png
   android_12:
-    color: "#111111"
+    color: "#0a0d0c"
     image: assets/images/splash_logo.png
-    icon_background_color: "#111111"
+    icon_background_color: "#0a0d0c"

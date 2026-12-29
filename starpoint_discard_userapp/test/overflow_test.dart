@@ -26,7 +26,9 @@ Widget _host(Widget child, {double width = 320}) => MediaQuery(
   child: MaterialApp(
     theme: SpdTheme.dark,
     home: Scaffold(
-      body: Center(child: SizedBox(width: width, child: child)),
+      body: Center(
+        child: SizedBox(width: width, child: child),
+      ),
     ),
   ),
 );
@@ -37,7 +39,11 @@ void main() {
     // one fails loudly rather than quietly painting a clipped label.
   });
 
-  Future<void> pumpAt(WidgetTester tester, Widget widget, {double? width}) async {
+  Future<void> pumpAt(
+    WidgetTester tester,
+    Widget widget, {
+    double? width,
+  }) async {
     tester.view.physicalSize = _narrow;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

@@ -88,7 +88,7 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
     final list = _filter(paged.items);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: widget.embedded
           ? null
           : AppBar(
@@ -114,18 +114,18 @@ class _ManagePickupsPageState extends ConsumerState<ManagePickupsPage> {
               label: '',
               hint: 'Search for pickup request',
               controller: _search,
-              prefix: const Icon(Symbols.search, color: SpdColors.textTertiary),
+              prefix: Icon(Symbols.search, color: context.spd.textTertiary),
             ),
           ),
           Expanded(
             child: RefreshIndicator(
-              color: SpdColors.textPrimary,
-              backgroundColor: SpdColors.surface,
+              color: context.spd.textPrimary,
+              backgroundColor: context.spd.surface,
               onRefresh: controller.loadFirst,
               child: paged.isLoadingFirst
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
-                        color: SpdColors.textPrimary,
+                        color: context.spd.textPrimary,
                       ),
                     )
                   : InfiniteScroll(
@@ -196,7 +196,7 @@ class _PagingFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (state.isLoadingMore) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: SpdSpacing.s20),
         child: Center(
           child: SizedBox(
@@ -204,7 +204,7 @@ class _PagingFooter extends StatelessWidget {
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: SpdColors.textPrimary,
+              color: context.spd.textPrimary,
             ),
           ),
         ),
@@ -216,7 +216,7 @@ class _PagingFooter extends StatelessWidget {
         child: Text(
           state.error!,
           textAlign: TextAlign.center,
-          style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+          style: SpdText.labelMedium.copyWith(color: context.spd.danger),
         ),
       );
     }
@@ -230,17 +230,19 @@ class _PickupCard extends StatelessWidget {
   final Pickup pickup;
   final VoidCallback onTap;
 
-  Color get _statusColor => switch (pickup.status) {
-    PickupStatus.completed => SpdColors.success,
-    PickupStatus.cancelled || PickupStatus.failed => SpdColors.danger,
-    PickupStatus.pending => SpdColors.warning,
-    _ => SpdColors.info,
+  // Takes the palette rather than reading a context, because a getter on a
+  // widget has none of its own.
+  Color _statusColour(SpdPalette p) => switch (pickup.status) {
+    PickupStatus.completed => p.success,
+    PickupStatus.cancelled || PickupStatus.failed => p.danger,
+    PickupStatus.pending => p.warning,
+    _ => p.info,
   };
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: SpdColors.surface,
+      color: context.spd.surface,
       borderRadius: BorderRadius.circular(SpdRadius.r15),
       child: InkWell(
         onTap: onTap,
@@ -264,13 +266,13 @@ class _PickupCard extends StatelessWidget {
                     Text(
                       DateFormat('dd/MM/yyyy').format(pickup.scheduledFor),
                       style: SpdText.bodySmall.copyWith(
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
                     ),
                     Text(
                       pickup.wasteTypeName,
                       style: SpdText.bodySmall.copyWith(
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
                     ),
                   ],
@@ -285,12 +287,14 @@ class _PickupCard extends StatelessWidget {
                       vertical: SpdSpacing.s4,
                     ),
                     decoration: BoxDecoration(
-                      color: _statusColor.withValues(alpha: 0.15),
+                      color: _statusColour(context.spd).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(SpdRadius.r9),
                     ),
                     child: Text(
                       pickup.status.label,
-                      style: SpdText.labelSmall.copyWith(color: _statusColor),
+                      style: SpdText.labelSmall.copyWith(
+                        color: _statusColour(context.spd),
+                      ),
                     ),
                   ),
                   const SizedBox(height: SpdSpacing.s8),
@@ -322,7 +326,7 @@ class _Empty extends StatelessWidget {
       padding: const EdgeInsets.all(SpdSpacing.s32),
       children: [
         const SizedBox(height: SpdSpacing.s48),
-        Icon(icon, size: 56, color: SpdColors.textTertiary),
+        Icon(icon, size: 56, color: context.spd.textTertiary),
         const SizedBox(height: SpdSpacing.s16),
         Text(title, textAlign: TextAlign.center, style: SpdText.headlineSmall),
         const SizedBox(height: SpdSpacing.s8),
@@ -330,7 +334,7 @@ class _Empty extends StatelessWidget {
           body,
           textAlign: TextAlign.center,
           style: SpdText.bodyMedium.copyWith(
-            color: SpdColors.textSecondary,
+            color: context.spd.textSecondary,
             height: 1.5,
           ),
         ),

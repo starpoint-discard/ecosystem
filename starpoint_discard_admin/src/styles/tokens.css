@@ -1,142 +1,327 @@
 /* GENERATED FILE - do not edit.
-Source: design/tokens.json (produced by tools/figma-sync).
-Run "npm run all" in tools/figma-sync to regenerate. */
-/* Figma file "StarPointDiscard App" version 2317398662228350098. */
+Source: design/tokens.json, which is AUTHORED BY HAND.
+Run "npm run generate" in tools/figma-sync to regenerate. */
+/* Starpoint Discard design system v2.0.0. */
 
+/* Dark is the default theme. Light reuses every token name below, so no component
+   ever has to branch on the active theme: set data-theme="light" on the root.
+
+   Three selectors, in this order, and the order is the point:
+     :root                                  dark, the default
+     :root[data-theme='light']              an explicit choice of light
+     prefers-color-scheme + :not([dark])    the system's preference
+
+   The last one is what makes the console follow the operating system before any
+   script has run, and with scripting off entirely. It excludes an explicit dark
+   choice so that choice is not overridden by a light desktop, and it cannot
+   fight the explicit light selector because both set the same values. */
 :root {
-  --spd-color-background: #111111;
-  --spd-color-surface: #3d3d3d;
-  --spd-color-text-primary: #ffffff;
-  --spd-color-text-secondary: #d9d9d9;
-  --spd-color-text-tertiary: #aeaaaa;
-  --spd-color-border: #ffffff;
-  --spd-color-divider: #ffffff1f;
-  --spd-color-category-household: #d5e7f7;
-  --spd-color-category-bulky: #f0d5f7;
-  --spd-color-category-industrial: #f7f6d5;
-  --spd-color-category-agricultural: #d5f7d5;
-  --spd-color-success: #4ade80;
-  --spd-color-warning: #fbbf24;
-  --spd-color-danger: #f87171;
-  --spd-color-info: #60a5fa;
+  color-scheme: dark;
+  --spd-color-background: #0a0d0c;
+  --spd-color-surface: #161d1a;
+  --spd-color-surface-raised: #1e2724;
+  --spd-color-surface-sunken: #0e1412;
+  --spd-color-text-primary: #f1f6f3;
+  --spd-color-text-secondary: #a7b5ae;
+  --spd-color-text-tertiary: #71817a;
+  --spd-color-text-inverse: #04140c;
+  --spd-color-border: #2a3531;
+  --spd-color-border-strong: #3c4a45;
+  --spd-color-divider: #ffffff14;
+  --spd-color-primary: #2fe08a;
+  --spd-color-primary-text: #04140c;
+  --spd-color-primary-muted: #2fe08a29;
+  --spd-color-accent: #ffb94f;
+  --spd-color-accent-text: #231300;
+  --spd-color-success: #3ddc84;
+  --spd-color-warning: #ffb224;
+  --spd-color-danger: #ff6b6b;
+  --spd-color-info: #5ac8ff;
+  --spd-color-success-muted: #3ddc8424;
+  --spd-color-warning-muted: #ffb22424;
+  --spd-color-danger-muted: #ff6b6b24;
+  --spd-color-info-muted: #5ac8ff24;
+  --spd-color-scrim: #000000a6;
+  --spd-color-category-household: #7cc6ff;
+  --spd-color-category-bulky: #c89bff;
+  --spd-color-category-industrial: #ffd166;
+  --spd-color-category-agricultural: #6ee7a8;
+  --spd-color-route-line: #2fe08a;
+  --spd-color-route-casing: #04140c;
+  --spd-color-traffic-low: #3ddc84;
+  --spd-color-traffic-moderate: #ffb224;
+  --spd-color-traffic-heavy: #ff8a4f;
+  --spd-color-traffic-severe: #ff5252;
+  --spd-color-map-land: #0d1211;
+  --spd-color-map-water: #07293e;
+  --spd-color-map-greenspace: #10291d;
+  --spd-color-map-road: #2c3430;
+  --spd-color-map-motorway: #404d46;
+  --spd-color-map-building: #161e1a;
+  --spd-color-map-place-label: #e3eae6;
+  --spd-color-map-road-label: #9fb0a8;
+  --spd-color-map-poi-label: #7fd9ab;
 
+  --spd-palette-brand50: #e6fcf1;
+  --spd-palette-brand100: #c2f7de;
+  --spd-palette-brand200: #8fefc2;
+  --spd-palette-brand300: #5be7a5;
+  --spd-palette-brand400: #2fe08a;
+  --spd-palette-brand500: #12c974;
+  --spd-palette-brand600: #00a75b;
+  --spd-palette-brand700: #008043;
+  --spd-palette-brand800: #00602f;
+  --spd-palette-brand900: #00401f;
+  --spd-palette-accent300: #ffd08a;
+  --spd-palette-accent400: #ffb94f;
+  --spd-palette-accent500: #f59e0b;
+  --spd-palette-accent600: #a05f00;
+  --spd-palette-ink950: #0a0d0c;
+  --spd-palette-ink900: #0e1412;
+  --spd-palette-ink850: #111714;
+  --spd-palette-ink800: #161d1a;
+  --spd-palette-ink700: #1e2724;
+  --spd-palette-ink600: #2a3531;
+  --spd-palette-ink500: #3c4a45;
+  --spd-palette-ink400: #55655f;
+  --spd-palette-ink300: #71817a;
+  --spd-palette-ink200: #a7b5ae;
+  --spd-palette-ink100: #d4ded9;
+  --spd-palette-ink50: #f1f6f3;
   --spd-palette-white: #ffffff;
-  --spd-palette-neutral850: #212121;
-  --spd-palette-neutral750: #3d3d3d;
-  --spd-palette-neutral150: #d9d9d9;
-  --spd-palette-neutral950: #111111;
-  --spd-palette-neutral350: #aeaaaa;
   --spd-palette-black: #000000;
-  --spd-palette-neutral550: #7b7b75;
-  --spd-palette-white-2: #ffffff00;
-  --spd-palette-neutral600: #5f6368;
-  --spd-palette-neutral800: #312f2f;
-  --spd-palette-neutral550-2: #6f6f6f;
-  --spd-palette-red0: #fffdfd;
-  --spd-palette-neutral700: #4a4a4a;
-  --spd-palette-neutral800-2: #34323278;
-  --spd-palette-white-3: #ffffff66;
-  --spd-palette-black-2: #00000069;
-  --spd-palette-black-3: #00000073;
-  --spd-palette-neutral200: #cccccc;
-  --spd-palette-neutral550-3: #6e6e6e;
-  --spd-palette-red950: #100b0b;
-  --spd-palette-neutral900: #1d1919;
-  --spd-palette-red800: #332727;
-  --spd-palette-neutral150-2: #d9d9d900;
+  --spd-palette-neutral950: #0a0d0c;
+  --spd-palette-neutral900: #0e1412;
+  --spd-palette-neutral850: #111714;
+  --spd-palette-neutral800: #161d1a;
+  --spd-palette-neutral800-2: #1e272480;
+  --spd-palette-neutral750: #161d1a;
+  --spd-palette-neutral700: #1e2724;
+  --spd-palette-neutral600: #2a3531;
+  --spd-palette-neutral550: #3c4a45;
+  --spd-palette-neutral350: #71817a;
+  --spd-palette-neutral200: #a7b5ae;
+  --spd-palette-neutral150: #a7b5ae;
 
+  --spd-space-2: 2px;
   --spd-space-4: 4px;
   --spd-space-8: 8px;
   --spd-space-12: 12px;
   --spd-space-16: 16px;
   --spd-space-20: 20px;
   --spd-space-24: 24px;
+  --spd-space-28: 28px;
   --spd-space-32: 32px;
   --spd-space-40: 40px;
   --spd-space-48: 48px;
+  --spd-space-56: 56px;
   --spd-space-64: 64px;
+  --spd-space-80: 80px;
 
+  --spd-radius-4: 4px;
+  --spd-radius-8: 8px;
   --spd-radius-9: 9px;
-  --spd-radius-10: 10px;
   --spd-radius-11: 11px;
   --spd-radius-12: 12px;
   --spd-radius-13: 13px;
-  --spd-radius-14: 14px;
   --spd-radius-15: 15px;
+  --spd-radius-16: 16px;
+  --spd-radius-18: 18px;
   --spd-radius-20: 20px;
+  --spd-radius-24: 24px;
+  --spd-radius-28: 28px;
+  --spd-radius-32: 32px;
+  --spd-radius-40: 40px;
+  --spd-radius-999: 999px;
 
-  --spd-shadow-1: 0px 4px 6px 1px #00000033;
-  --spd-shadow-2: -4px 5px 6px 1px #00000040;
-  --spd-shadow-3: -1px 3px 12px 4px #111111b2;
-  --spd-shadow-4: 0px 2px 4px 2px #242424b2;
+  --spd-shadow-1: 0px 2px 8px 0px #00000040;
+  --spd-shadow-2: 0px 6px 16px 0px #0000004d;
+  --spd-shadow-3: 0px 10px 24px 0px #00000066;
+  --spd-shadow-4: 0px 2px 4px 0px #00000033;
+  --spd-shadow-5: 0px 18px 40px 0px #00000080;
+  --spd-shadow-6: 0px 28px 64px 0px #00000099;
+
+  --spd-glass-blur-soft: 12px;
+  --spd-glass-blur-medium: 20px;
+  --spd-glass-blur-strong: 32px;
+  --spd-glass-tint-dark: #0e1412b8;
+  --spd-glass-tint-light: #ffffffb8;
+  --spd-glass-border-dark: #ffffff1f;
+  --spd-glass-border-light: #0a13101f;
+  --spd-glass-highlight-dark: #ffffff2e;
+  --spd-glass-highlight-light: #ffffffcc;
 
   --spd-font-display-family: 'Inter', system-ui, sans-serif;
-  --spd-font-display-size: 36px;
-  --spd-font-display-weight: 900;
-  --spd-font-display-line-height: 1.222;
+  --spd-font-display-size: 40px;
+  --spd-font-display-weight: 800;
+  --spd-font-display-line-height: 1.075;
+  --spd-font-display-letter-spacing: -1.2px;
   --spd-font-headline-large-family: 'Inter', system-ui, sans-serif;
-  --spd-font-headline-large-size: 24px;
+  --spd-font-headline-large-size: 30px;
   --spd-font-headline-large-weight: 700;
-  --spd-font-headline-large-line-height: 1.208;
+  --spd-font-headline-large-line-height: 1.167;
+  --spd-font-headline-large-letter-spacing: -0.6px;
   --spd-font-headline-medium-family: 'Inter', system-ui, sans-serif;
-  --spd-font-headline-medium-size: 20px;
+  --spd-font-headline-medium-size: 24px;
   --spd-font-headline-medium-weight: 700;
-  --spd-font-headline-medium-line-height: 1.200;
+  --spd-font-headline-medium-line-height: 1.208;
+  --spd-font-headline-medium-letter-spacing: -0.4px;
   --spd-font-headline-small-family: 'Inter', system-ui, sans-serif;
   --spd-font-headline-small-size: 20px;
   --spd-font-headline-small-weight: 600;
-  --spd-font-headline-small-line-height: 1.200;
+  --spd-font-headline-small-line-height: 1.250;
+  --spd-font-headline-small-letter-spacing: -0.2px;
   --spd-font-title-large-family: 'Inter', system-ui, sans-serif;
-  --spd-font-title-large-size: 20px;
-  --spd-font-title-large-weight: 400;
-  --spd-font-title-large-line-height: 1.200;
+  --spd-font-title-large-size: 18px;
+  --spd-font-title-large-weight: 600;
+  --spd-font-title-large-line-height: 1.278;
+  --spd-font-title-large-letter-spacing: -0.1px;
   --spd-font-title-medium-family: 'Inter', system-ui, sans-serif;
   --spd-font-title-medium-size: 16px;
-  --spd-font-title-medium-weight: 800;
-  --spd-font-title-medium-line-height: 1.188;
+  --spd-font-title-medium-weight: 600;
+  --spd-font-title-medium-line-height: 1.375;
   --spd-font-title-small-family: 'Inter', system-ui, sans-serif;
-  --spd-font-title-small-size: 16px;
+  --spd-font-title-small-size: 15px;
   --spd-font-title-small-weight: 600;
-  --spd-font-title-small-line-height: 1.188;
+  --spd-font-title-small-line-height: 1.333;
   --spd-font-body-large-family: 'Inter', system-ui, sans-serif;
   --spd-font-body-large-size: 16px;
   --spd-font-body-large-weight: 400;
-  --spd-font-body-large-line-height: 1.188;
+  --spd-font-body-large-line-height: 1.500;
   --spd-font-body-medium-family: 'Inter', system-ui, sans-serif;
   --spd-font-body-medium-size: 15px;
-  --spd-font-body-medium-weight: 600;
-  --spd-font-body-medium-line-height: 1.200;
+  --spd-font-body-medium-weight: 400;
+  --spd-font-body-medium-line-height: 1.467;
   --spd-font-body-small-family: 'Inter', system-ui, sans-serif;
-  --spd-font-body-small-size: 15px;
+  --spd-font-body-small-size: 13px;
   --spd-font-body-small-weight: 400;
-  --spd-font-body-small-line-height: 1.200;
+  --spd-font-body-small-line-height: 1.462;
   --spd-font-label-large-family: 'Poppins', system-ui, sans-serif;
   --spd-font-label-large-size: 14px;
   --spd-font-label-large-weight: 700;
-  --spd-font-label-large-line-height: 1.500;
+  --spd-font-label-large-line-height: 1.286;
+  --spd-font-label-large-letter-spacing: 0.2px;
   --spd-font-label-medium-family: 'Inter', system-ui, sans-serif;
   --spd-font-label-medium-size: 13px;
   --spd-font-label-medium-weight: 600;
-  --spd-font-label-medium-line-height: 1.231;
+  --spd-font-label-medium-line-height: 1.308;
+  --spd-font-label-medium-letter-spacing: 0.1px;
   --spd-font-label-small-family: 'Inter', system-ui, sans-serif;
-  --spd-font-label-small-size: 12px;
-  --spd-font-label-small-weight: 500;
-  --spd-font-label-small-line-height: 1.250;
+  --spd-font-label-small-size: 11px;
+  --spd-font-label-small-weight: 600;
+  --spd-font-label-small-line-height: 1.273;
+  --spd-font-label-small-letter-spacing: 0.4px;
 }
 
-/* The Figma design is dark themed, so the tokens above are the dark theme and it is
-   the default. Light is the opt-in alternate and reuses every token name, so no
-   component ever has to branch on the active theme. */
 :root[data-theme='light'] {
-  --spd-color-background: #ffffff;
-  --spd-color-surface: #f4f4f5;
-  --spd-color-text-primary: #111111;
-  --spd-color-text-secondary: #3d3d3d;
-  --spd-color-text-tertiary: #6f6f6f;
-  --spd-color-border: #d9d9d9;
-  --spd-color-divider: #0000001f;
-  --spd-color-success: #15803d;
-  --spd-color-warning: #b45309;
-  --spd-color-danger: #b91c1c;
-  --spd-color-info: #1d4ed8;
+  color-scheme: light;
+  --spd-color-background: #f7faf8;
+  --spd-color-surface: #ffffff;
+  --spd-color-surface-raised: #ffffff;
+  --spd-color-surface-sunken: #eef3f0;
+  --spd-color-text-primary: #0a1310;
+  --spd-color-text-secondary: #4a5a53;
+  --spd-color-text-tertiary: #6b7c74;
+  --spd-color-text-inverse: #ffffff;
+  --spd-color-border: #d7e0db;
+  --spd-color-border-strong: #b9c6c0;
+  --spd-color-divider: #0a131014;
+  --spd-color-primary: #008043;
+  --spd-color-primary-text: #ffffff;
+  --spd-color-primary-muted: #0080431f;
+  --spd-color-accent: #a05f00;
+  --spd-color-accent-text: #ffffff;
+  --spd-color-success: #0e7c46;
+  --spd-color-warning: #9a5b00;
+  --spd-color-danger: #c0352f;
+  --spd-color-info: #0b6fb5;
+  --spd-color-success-muted: #0e7c461f;
+  --spd-color-warning-muted: #9a5b001f;
+  --spd-color-danger-muted: #c0352f1f;
+  --spd-color-info-muted: #0b6fb51f;
+  --spd-color-scrim: #0a131099;
+  --spd-color-category-household: #1a6fb0;
+  --spd-color-category-bulky: #6b3fa8;
+  --spd-color-category-industrial: #8a6200;
+  --spd-color-category-agricultural: #15764a;
+  --spd-color-route-line: #008043;
+  --spd-color-route-casing: #ffffff;
+  --spd-color-traffic-low: #0e7c46;
+  --spd-color-traffic-moderate: #9a5b00;
+  --spd-color-traffic-heavy: #c25a00;
+  --spd-color-traffic-severe: #c0352f;
+  --spd-color-map-land: #eef3ef;
+  --spd-color-map-water: #b9d8ea;
+  --spd-color-map-greenspace: #d2e8d4;
+  --spd-color-map-road: #ffffff;
+  --spd-color-map-motorway: #f4d79c;
+  --spd-color-map-building: #e1e8e2;
+  --spd-color-map-place-label: #17231d;
+  --spd-color-map-road-label: #4a5a51;
+  --spd-color-map-poi-label: #006b38;
+  --spd-glass-tint-dark: #0e1412b8;
+  --spd-glass-tint-light: #ffffffb8;
+  --spd-glass-border-dark: #ffffff1f;
+  --spd-glass-border-light: #0a13101f;
+  --spd-glass-highlight-dark: #ffffff2e;
+  --spd-glass-highlight-light: #ffffffcc;
+}
+
+/* The system's preference, for the first paint and for no-script. An explicit
+   data-theme always wins, which is why the dark choice is excluded here rather
+   than relying on source order. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --spd-color-background: #f7faf8;
+    --spd-color-surface: #ffffff;
+    --spd-color-surface-raised: #ffffff;
+    --spd-color-surface-sunken: #eef3f0;
+    --spd-color-text-primary: #0a1310;
+    --spd-color-text-secondary: #4a5a53;
+    --spd-color-text-tertiary: #6b7c74;
+    --spd-color-text-inverse: #ffffff;
+    --spd-color-border: #d7e0db;
+    --spd-color-border-strong: #b9c6c0;
+    --spd-color-divider: #0a131014;
+    --spd-color-primary: #008043;
+    --spd-color-primary-text: #ffffff;
+    --spd-color-primary-muted: #0080431f;
+    --spd-color-accent: #a05f00;
+    --spd-color-accent-text: #ffffff;
+    --spd-color-success: #0e7c46;
+    --spd-color-warning: #9a5b00;
+    --spd-color-danger: #c0352f;
+    --spd-color-info: #0b6fb5;
+    --spd-color-success-muted: #0e7c461f;
+    --spd-color-warning-muted: #9a5b001f;
+    --spd-color-danger-muted: #c0352f1f;
+    --spd-color-info-muted: #0b6fb51f;
+    --spd-color-scrim: #0a131099;
+    --spd-color-category-household: #1a6fb0;
+    --spd-color-category-bulky: #6b3fa8;
+    --spd-color-category-industrial: #8a6200;
+    --spd-color-category-agricultural: #15764a;
+    --spd-color-route-line: #008043;
+    --spd-color-route-casing: #ffffff;
+    --spd-color-traffic-low: #0e7c46;
+    --spd-color-traffic-moderate: #9a5b00;
+    --spd-color-traffic-heavy: #c25a00;
+    --spd-color-traffic-severe: #c0352f;
+    --spd-color-map-land: #eef3ef;
+    --spd-color-map-water: #b9d8ea;
+    --spd-color-map-greenspace: #d2e8d4;
+    --spd-color-map-road: #ffffff;
+    --spd-color-map-motorway: #f4d79c;
+    --spd-color-map-building: #e1e8e2;
+    --spd-color-map-place-label: #17231d;
+    --spd-color-map-road-label: #4a5a51;
+    --spd-color-map-poi-label: #006b38;
+    --spd-glass-tint-dark: #0e1412b8;
+    --spd-glass-tint-light: #ffffffb8;
+    --spd-glass-border-dark: #ffffff1f;
+    --spd-glass-border-light: #0a13101f;
+    --spd-glass-highlight-dark: #ffffff2e;
+    --spd-glass-highlight-light: #ffffffcc;
+  }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/core.dart';
+import '../../pickups/presentation/job_offer_host.dart';
 import '../../support/data/support_repository.dart';
 
 /// The tabbed frame every signed in rider screen sits inside.
@@ -30,9 +31,13 @@ class AppShell extends ConsumerWidget {
         navigationShell.goBranch(0);
       },
       child: Scaffold(
-        backgroundColor: SpdColors.background,
+        backgroundColor: context.spd.background,
         extendBody: true,
-        body: navigationShell,
+        // Wrapped around every tab rather than placed on one, because a job
+        // offer has to reach the rider wherever they are. Before this they
+        // were never told at all: the only way to find work was to open the
+        // Jobs tab and pull to refresh.
+        body: JobOfferHost(child: navigationShell),
         bottomNavigationBar: SpdNavBar(
           slots: [
             const SpdNavSlot(icon: SpdNavIcons.home, label: 'Home'),
@@ -56,6 +61,12 @@ class AppShell extends ConsumerWidget {
 }
 
 /// Padding that keeps scrollable content clear of the floating bar.
+///
+/// One term, not three. Scaffold replaces the bottom padding it hands a body it
+/// is extending with the height the bottom widgets actually occupy, so inside a
+/// tab that padding already is the whole bar: the pill, the gap beneath it and
+/// the gesture inset. Adding the bar's own constants on top of it counted all
+/// of that twice and left about 80dp of dead space under the last card.
 EdgeInsets spdShellScrollPadding(BuildContext context) => EdgeInsets.only(
-  bottom: 64 + MediaQuery.paddingOf(context).bottom + SpdSpacing.s24,
+  bottom: MediaQuery.paddingOf(context).bottom + SpdSpacing.s24,
 );

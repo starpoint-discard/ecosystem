@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
 import '../../pickups/data/pickup_repository.dart';
@@ -33,7 +33,7 @@ class TrackPickupPage extends ConsumerStatefulWidget {
 
 class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
     with SingleTickerProviderStateMixin {
-  final _mapController = MapController();
+  final _mapController = SpdMapController();
 
   /// Drives the marker between position updates so it glides rather than
   /// teleporting every few seconds.
@@ -75,7 +75,7 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
     });
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -85,8 +85,8 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
         title: const Text('Manage pickup Request'),
       ),
       body: pickup.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => Center(
           child: Padding(
@@ -94,7 +94,9 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
             child: Text(
               error is Failure ? error.message : 'Could not load this pickup.',
               textAlign: TextAlign.center,
-              style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+              style: SpdText.bodyLarge.copyWith(
+                color: context.spd.textSecondary,
+              ),
             ),
           ),
         ),
@@ -140,11 +142,11 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: SpdColors.surface,
+        backgroundColor: context.spd.surface,
         title: Text('Cancel this pickup?', style: SpdText.headlineSmall),
         content: Text(
           'Pickup ${pickup.reference} will be cancelled. This cannot be undone.',
-          style: SpdText.bodyMedium.copyWith(color: SpdColors.textSecondary),
+          style: SpdText.bodyMedium.copyWith(color: context.spd.textSecondary),
         ),
         actions: [
           TextButton(
@@ -153,7 +155,7 @@ class _TrackPickupPageState extends ConsumerState<TrackPickupPage>
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: SpdColors.danger),
+            style: FilledButton.styleFrom(backgroundColor: context.spd.danger),
             child: const Text('Cancel pickup'),
           ),
         ],
@@ -209,13 +211,13 @@ class _StatusStepper extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(SpdSpacing.s16),
         decoration: BoxDecoration(
-          color: SpdColors.surface,
+          color: context.spd.surface,
           borderRadius: BorderRadius.circular(SpdRadius.r15),
-          border: Border.all(color: SpdColors.danger.withValues(alpha: 0.4)),
+          border: Border.all(color: context.spd.danger.withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
-            const Icon(Symbols.cancel, color: SpdColors.danger),
+            Icon(Symbols.cancel, color: context.spd.danger),
             const SizedBox(width: SpdSpacing.s12),
             Text(status.label, style: SpdText.titleSmall),
           ],
@@ -234,8 +236,8 @@ class _StatusStepper extends StatelessWidget {
                   child: Container(
                     height: 1,
                     color: i < _reachedIndex
-                        ? SpdColors.textPrimary
-                        : SpdColors.textPrimary.withValues(alpha: 0.3),
+                        ? context.spd.textPrimary
+                        : context.spd.textPrimary.withValues(alpha: 0.3),
                   ),
                 ),
             ],
@@ -257,8 +259,8 @@ class _StatusStepper extends StatelessWidget {
                   style: SpdText.labelSmall.copyWith(
                     fontSize: 10,
                     color: i <= _reachedIndex
-                        ? SpdColors.textPrimary
-                        : SpdColors.textTertiary,
+                        ? context.spd.textPrimary
+                        : context.spd.textTertiary,
                   ),
                 ),
               ),
@@ -280,19 +282,25 @@ class _StepDot extends StatelessWidget {
     height: 32,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: reached ? SpdColors.textPrimary : Colors.transparent,
+      color: reached ? context.spd.textPrimary : Colors.transparent,
       border: Border.all(
-        color: reached ? SpdColors.textPrimary : SpdColors.textTertiary,
+        color: reached ? context.spd.textPrimary : context.spd.textTertiary,
         width: 2,
       ),
     ),
     child: reached
-        ? const Icon(Symbols.check, size: 20, color: SpdColors.background)
+        ? Icon(Symbols.check, size: 20, color: context.spd.background)
         : null,
   );
 }
 
-class _LiveMap extends StatelessWidget {
+/// The live map, with the arrival card floating over it.
+///
+/// Taller than it was and framed to the whole journey rather than pinned to the
+/// rider: watching a dot move with no idea how far is left is not tracking. The
+/// camera fits the rider, the destination and the route once, and then leaves
+/// the view alone so a customer can look around without being dragged back.
+class _LiveMap extends StatefulWidget {
   const _LiveMap({
     required this.pickup,
     required this.tracking,
@@ -304,125 +312,214 @@ class _LiveMap extends StatelessWidget {
 
   final Pickup pickup;
   final TrackingSnapshot? tracking;
-  final MapController controller;
+  final SpdMapController controller;
   final Animation<double> markerAnimation;
   final LatLng? from;
   final LatLng? to;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          height: 260,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(SpdRadius.r20),
-            child: AnimatedBuilder(
-              animation: markerAnimation,
-              builder: (context, _) {
-                // Interpolating between the last two fixes is what makes the
-                // rider glide rather than jump every few seconds.
-                final rider = (from != null && to != null)
-                    ? LatLng(
-                        from!.latitude +
-                            (to!.latitude - from!.latitude) *
-                                markerAnimation.value,
-                        from!.longitude +
-                            (to!.longitude - from!.longitude) *
-                                markerAnimation.value,
-                      )
-                    : to;
+  State<_LiveMap> createState() => _LiveMapState();
+}
 
-                return SpdMap(
-                  centre: rider ?? pickup.position,
-                  controller: controller,
-                  markers: [
-                    spdPinMarker(pickup.position),
-                    if (rider != null)
-                      spdRiderMarker(rider, heading: tracking?.heading ?? 0),
-                  ],
-                  polylines: [
-                    if (tracking?.routePoints.isNotEmpty ?? false)
-                      Polyline(
-                        points: tracking!.routePoints,
-                        strokeWidth: 4,
-                        color: SpdColors.info,
-                      ),
-                  ],
-                );
-              },
+class _LiveMapState extends State<_LiveMap> {
+  /// Framed once per route. Refitting on every fix would fight the customer
+  /// for control of the camera every few seconds.
+  String? _fittedRouteKey;
+
+  void _fitIfNewRoute() {
+    final points = widget.tracking?.routePoints ?? const <LatLng>[];
+    if (points.length < 2) return;
+    final key = '${points.length}:${points.first}:${points.last}';
+    if (key == _fittedRouteKey) return;
+    _fittedRouteKey = key;
+    widget.controller.fitPoints(
+      [...points, widget.pickup.position],
+      padding: const EdgeInsets.all(64),
+      maxZoom: 16,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tracking = widget.tracking;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fitIfNewRoute());
+
+    return SizedBox(
+      height: 340,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(SpdRadius.r24),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: widget.markerAnimation,
+                builder: (context, _) {
+                  // Interpolating between the last two fixes is what makes the
+                  // rider glide rather than jump every few seconds.
+                  final from = widget.from;
+                  final to = widget.to;
+                  final rider = (from != null && to != null)
+                      ? LatLng(
+                          from.latitude +
+                              (to.latitude - from.latitude) *
+                                  widget.markerAnimation.value,
+                          from.longitude +
+                              (to.longitude - from.longitude) *
+                                  widget.markerAnimation.value,
+                        )
+                      : to;
+
+                  return SpdMap(
+                    centre: rider ?? widget.pickup.position,
+                    controller: widget.controller,
+                    zoom: 15,
+                    markers: [
+                      SpdMapMarker(position: widget.pickup.position),
+                      if (rider != null)
+                        SpdMapMarker(
+                          position: rider,
+                          kind: SpdMarkerKind.rider,
+                          heading: tracking?.heading ?? 0,
+                        ),
+                    ],
+                    lines: [
+                      if (tracking?.routePoints.isNotEmpty ?? false)
+                        SpdMapLine(points: tracking!.routePoints, width: 7),
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
+            if (tracking != null)
+              Positioned(
+                left: SpdSpacing.s12,
+                right: SpdSpacing.s12,
+                bottom: SpdSpacing.s12,
+                child: _ArrivalCard(tracking: tracking, pickup: widget.pickup),
+              ),
+          ],
         ),
-        if (tracking?.eta != null) ...[
-          const SizedBox(height: SpdSpacing.s12),
-          _EtaBar(tracking: tracking!, riderName: pickup.riderName),
-        ],
-      ],
+      ),
     );
   }
 }
 
-class _EtaBar extends StatelessWidget {
-  const _EtaBar({required this.tracking, this.riderName});
+/// Who is coming, how long, and how to reach them.
+class _ArrivalCard extends StatelessWidget {
+  const _ArrivalCard({required this.tracking, required this.pickup});
 
   final TrackingSnapshot tracking;
-  final String? riderName;
+  final Pickup pickup;
+
+  /// What the status means to somebody waiting, rather than its wire name.
+  (String, Color) _headline(SpdPalette p) => switch (tracking.status) {
+    PickupStatus.claimed => ('A rider has your pickup', p.info),
+    PickupStatus.enRoute => (
+      '${pickup.riderName ?? 'Your rider'} is on the way',
+      p.primary,
+    ),
+    PickupStatus.arrived => ('Your rider has arrived', p.success),
+    PickupStatus.collecting => ('Collecting now', p.success),
+    PickupStatus.completed => ('Collected', p.success),
+    _ => ('Finding you a rider', p.textSecondary),
+  };
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SpdSpacing.s16),
-      decoration: BoxDecoration(
-        color: SpdColors.surface,
-        borderRadius: BorderRadius.circular(SpdRadius.r15),
-      ),
+    final p = context.spd;
+    final (headline, tone) = _headline(p);
+    final waiting = tracking.status == PickupStatus.pending;
+    final travelling = tracking.status == PickupStatus.enRoute;
+    final remaining = Duration(seconds: tracking.durationRemainingSeconds);
+
+    return SpdGlassPanel(
+      borderRadius: BorderRadius.circular(SpdRadius.r20),
+      shadows: const [SpdShadows.shadow5],
+      padding: const EdgeInsets.all(SpdSpacing.s12),
       child: Row(
         children: [
-          const Icon(Symbols.local_shipping, color: SpdColors.textPrimary),
-          const SizedBox(width: SpdSpacing.s12),
+          // A pulsing dot says the screen is live. A static one looks like a
+          // snapshot that may be minutes old.
+          if (waiting || travelling)
+            Padding(
+              padding: const EdgeInsets.only(right: SpdSpacing.s12),
+              child: SpdPulse(
+                child: Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: tone,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  riderName == null ? 'Your rider' : '$riderName is on the way',
-                  style: SpdText.titleSmall,
+                  headline,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SpdText.titleSmall.copyWith(color: p.textPrimary),
                 ),
-                if (tracking.currentInstruction != null)
+                if (travelling)
+                  Text(
+                    '${formatDuration(remaining)} away, '
+                    '${formatDistance(tracking.distanceRemainingMetres)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SpdText.labelMedium.copyWith(color: p.textSecondary),
+                  )
+                else if (tracking.currentInstruction != null)
                   Text(
                     tracking.currentInstruction!,
-                    style: SpdText.labelMedium.copyWith(
-                      color: SpdColors.textSecondary,
-                    ),
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: SpdText.labelMedium.copyWith(color: p.textSecondary),
                   ),
               ],
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                formatDuration(
-                  Duration(seconds: tracking.durationRemainingSeconds),
-                ),
-                style: SpdText.headlineSmall.copyWith(
-                  fontSize: 20,
-                  color: SpdColors.success,
+          // The number exists only while the job is live, by design, so the
+          // button is only offered when there is something to call.
+          if (tracking.riderPhone != null)
+            Padding(
+              padding: const EdgeInsets.only(left: SpdSpacing.s8),
+              child: Semantics(
+                button: true,
+                label: 'Call your rider',
+                child: SpdScaleTap(
+                  onTap: () => _call(context, tracking.riderPhone!),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: p.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Symbols.call,
+                      size: 18,
+                      fill: 1,
+                      color: p.primaryText,
+                    ),
+                  ),
                 ),
               ),
-              Text(
-                formatDistance(tracking.distanceRemainingMetres),
-                style: SpdText.labelSmall.copyWith(
-                  color: SpdColors.textTertiary,
-                ),
-              ),
-            ],
-          ),
+            ),
         ],
       ),
     );
+  }
+
+  Future<void> _call(BuildContext context, String phone) async {
+    final uri = Uri(scheme: 'tel', path: phone);
+    if (!await launchUrl(uri) && context.mounted) {
+      showSpdError(context, 'Could not open the dialler.');
+    }
   }
 }
 
@@ -437,7 +534,7 @@ class _DetailCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(SpdSpacing.s20),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r20),
       ),
       child: Column(
@@ -469,7 +566,7 @@ class _DetailCard extends StatelessWidget {
           const SizedBox(height: SpdSpacing.s8),
           Text(
             'Reference ${pickup.reference}  ·  ${pickup.paymentMethod.label}',
-            style: SpdText.labelSmall.copyWith(color: SpdColors.textTertiary),
+            style: SpdText.labelSmall.copyWith(color: context.spd.textTertiary),
           ),
         ],
       ),
@@ -508,7 +605,7 @@ class _Rule extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: SpdSpacing.s8),
     child: Container(
       height: 1,
-      color: SpdColors.textPrimary.withValues(alpha: 0.2),
+      color: context.spd.textPrimary.withValues(alpha: 0.2),
     ),
   );
 }
@@ -552,8 +649,8 @@ class _Actions extends ConsumerWidget {
             child: FilledButton(
               onPressed: pickup.status.isCancellable ? onCancel : null,
               style: FilledButton.styleFrom(
-                backgroundColor: SpdColors.textPrimary,
-                foregroundColor: SpdColors.neutral850,
+                backgroundColor: context.spd.textPrimary,
+                foregroundColor: context.spd.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(SpdRadius.r11),
                 ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:starpoint_discard_riderapp/core/core.dart';
 
 /// Address autocomplete.
@@ -12,7 +13,7 @@ import 'package:starpoint_discard_riderapp/core/core.dart';
 /// testing is the request handling underneath it, because that is where an
 /// autocomplete is either a good citizen or a source of wrong answers:
 ///
-///   - typing must not fire one request per keystroke, or Nominatim's usage
+///   - typing must not fire one request per keystroke, or a ten letter street
 ///     policy is broken and the app can be blocked outright
 ///   - a slow response for an old query must never overwrite a newer one, which
 ///     is how an autocomplete ends up showing results for text the user has
@@ -32,6 +33,7 @@ class _FakeGeoService extends GeoService {
   Future<Result<List<GeoPlace>>> search(
     String query, {
     String countryCodes = 'gh',
+    LatLng? proximity,
   }) {
     queries.add(query);
     if (responses.isEmpty) return Future.value(const Ok([]));
@@ -43,7 +45,7 @@ class _FakeGeoService extends GeoService {
       Ok(GeoPlace(position: position, label: 'Reversed place, Accra, Ghana'));
 }
 
-/// Labels carry the comma separated tail Nominatim really returns, because the
+/// Labels carry the comma separated tail a geocoder really returns, because the
 /// widget leads a suggestion with the first part and shows the rest beneath it.
 /// A label with no commas would render the same text twice and make an
 /// assertion on it ambiguous.
@@ -79,6 +81,150 @@ void main() {
       ),
     );
   }
+
+  /// The same field with the current location control showing, which the
+  /// harness above deliberately hides so the suggestion tests are not asserting
+  /// around it.
+  Future<void> pumpWithLocation(
+    WidgetTester tester, {
+    bool enabled = true,
+    double width = 360,
+    double textScale = 1,
+  }) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [geoServiceProvider.overrideWithValue(geo)],
+        child: MaterialApp(
+          theme: SpdTheme.dark,
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: width,
+                    child: SpdAddressField(
+                      label: 'Pickup location',
+                      enabled: enabled,
+                      onSelected: (_) {},
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  group('use my current location', () {
+    // Reported from a real handset: it could not be found. It was a grey
+    // TextButton in textSecondary, wedged between the search field and the
+    // suggestions, and it is by this widget's own reckoning how most people
+    // answer the question. Styled as a hint it read as a footnote, so people
+    // typed a street name instead, which in Ghana is often not how a place is
+    // known at all.
+
+    testWidgets('is offered by default', (tester) async {
+      await pumpWithLocation(tester);
+      expect(find.text('Use my current location'), findsOneWidget);
+    });
+
+    testWidgets('says what it saves you, not just what it does', (
+      tester,
+    ) async {
+      await pumpWithLocation(tester);
+      expect(
+        find.text('The quickest way to set a pickup point'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('leads with the primary text colour, not the muted one', (
+      tester,
+    ) async {
+      // The specific regression: the label was textSecondary, which is the
+      // colour this design system uses for supporting copy. An action painted
+      // in the supporting colour reads as supporting text.
+      await pumpWithLocation(tester);
+      final label = tester.widget<Text>(find.text('Use my current location'));
+      expect(label.style?.color, SpdPalette.dark.textPrimary);
+      expect(label.style?.color, isNot(SpdPalette.dark.textSecondary));
+    });
+
+    testWidgets('carries the brand colour on its glyph', (tester) async {
+      await pumpWithLocation(tester);
+      final icon = tester.widget<Icon>(
+        find.descendant(
+          of: find.byType(InkWell),
+          matching: find.byIcon(Symbols.my_location),
+        ),
+      );
+      expect(icon.color, SpdPalette.dark.primary);
+      // Filled, which is how selection and emphasis are shown everywhere else
+      // in these apps.
+      expect(icon.fill, 1);
+    });
+
+    testWidgets('is a comfortable target, not a line of text', (tester) async {
+      // A bare TextButton gave roughly the height of its label. 48dp is the
+      // floor for something people press while standing at a gate holding a
+      // bag of rubbish.
+      await pumpWithLocation(tester);
+      final size = tester.getSize(
+        find.ancestor(
+          of: find.text('Use my current location'),
+          matching: find.byType(InkWell),
+        ),
+      );
+      expect(size.height, greaterThanOrEqualTo(48));
+      // Full width, so it cannot be mistaken for a caption beside the field.
+      expect(size.width, greaterThan(300));
+    });
+
+    testWidgets('it actually locates when pressed', (tester) async {
+      // Visibility is worthless if the control stopped working. There is no
+      // platform behind Geolocator here, so this asserts that the press is
+      // taken and the control reports that it is working, rather than
+      // asserting a position comes back.
+      await pumpWithLocation(tester);
+      await tester.tap(find.text('Use my current location'));
+      await tester.pump();
+      expect(find.text('Finding you'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('stays legible when disabled rather than fading away', (
+      tester,
+    ) async {
+      await pumpWithLocation(tester, enabled: false);
+      final label = tester.widget<Text>(find.text('Use my current location'));
+      // Tertiary, which is still a text colour, rather than an alpha over the
+      // muted grey it used to be.
+      expect(label.style?.color, SpdPalette.dark.textTertiary);
+    });
+
+    testWidgets('does not overflow on a narrow phone at a large text scale', (
+      tester,
+    ) async {
+      // The worst case these apps allow. Overflow is reported as a framework
+      // error, so any of it fails this test.
+      await pumpWithLocation(tester, width: 320, textScale: 1.3);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Use my current location'), findsOneWidget);
+    });
+
+    testWidgets('can still be turned off where it does not belong', (
+      tester,
+    ) async {
+      await pumpField(tester);
+      expect(find.text('Use my current location'), findsNothing);
+    });
+  });
 
   testWidgets('does not search until there is enough to search for', (
     tester,

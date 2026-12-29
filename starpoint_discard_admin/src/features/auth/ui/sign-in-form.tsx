@@ -60,7 +60,7 @@ export function SignInForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-[15px] bg-[var(--spd-color-surface)] px-4 py-3 outline-none"
+          className="w-full rounded-card bg-surface px-4 py-3 outline-none"
         />
       </label>
       <label className="block">
@@ -71,12 +71,12 @@ export function SignInForm() {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-[15px] bg-[var(--spd-color-surface)] px-4 py-3 outline-none"
+          className="w-full rounded-card bg-surface px-4 py-3 outline-none"
         />
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-[var(--spd-color-danger)]">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -84,7 +84,7 @@ export function SignInForm() {
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-[15px] bg-white px-4 py-3 font-bold text-[var(--spd-color-background)] disabled:opacity-50"
+        className="w-full rounded-card bg-primary px-4 py-3 font-bold text-[var(--spd-color-background)] disabled:opacity-50"
       >
         {busy ? 'Signing in...' : 'Sign In'}
       </button>

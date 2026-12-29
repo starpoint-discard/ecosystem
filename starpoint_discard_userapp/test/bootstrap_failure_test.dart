@@ -86,20 +86,38 @@ void main() {
     expect(retries, 1);
   });
 
-  testWidgets('uses the app theme rather than a bare Material default', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      BootstrapFailurePage(error: Exception('x'), onRetry: () {}),
-    );
-    await tester.pump();
+  // The page installs its own MaterialApp, so it cannot read the theme from a
+  // context above it, and it is reached on a bootstrap failure, which includes
+  // the case where SharedPreferences never loaded and the stored preference
+  // cannot be read at all. The platform's brightness is the one signal
+  // available, and this used to be pinned to dark instead, which put a near
+  // black failure screen in front of a light-mode phone.
+  for (final brightness in Brightness.values) {
+    testWidgets('uses the app theme, following a $brightness platform', (
+      tester,
+    ) async {
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-    final context = tester.element(find.byType(Scaffold));
-    // A failure screen that looks like a different app reads as a crash.
-    expect(Theme.of(context).brightness, Brightness.dark);
-    expect(
-      tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-      SpdColors.background,
-    );
-  });
+      await tester.pumpWidget(
+        BootstrapFailurePage(error: Exception('x'), onRetry: () {}),
+      );
+      await tester.pump();
+
+      final context = tester.element(find.byType(Scaffold));
+      // A failure screen that looks like a different app reads as a crash, so
+      // it has to be one of our two themes and not a Material default.
+      expect(Theme.of(context).brightness, brightness);
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        SpdTheme.paletteFor(brightness).background,
+      );
+      // Which also has to be a palette we authored, rather than whatever
+      // Material would have picked.
+      expect(
+        Theme.of(context).scaffoldBackgroundColor,
+        SpdTheme.paletteFor(brightness).background,
+      );
+    });
+  }
 }

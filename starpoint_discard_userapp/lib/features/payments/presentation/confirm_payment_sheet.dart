@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
 import '../data/payment_repository.dart';
@@ -88,17 +89,48 @@ class _ConfirmPaymentSheetState extends ConsumerState<_ConfirmPaymentSheet> {
     if (!mounted) return;
 
     switch (result) {
-      case Ok(:final value):
-        setState(() {
-          _payment = value;
-          _isSending = false;
-        });
-        _awaitSettlement(value);
       case Err(:final failure):
         setState(() {
           _isSending = false;
           _error = failure.message;
         });
+        return;
+      case Ok(:final value):
+        await _authorise(value);
+    }
+  }
+
+  /// Hands the charge to the provider, then waits on the row.
+  ///
+  /// Starting a charge and waiting was the whole flow before, and nothing in
+  /// the system ever contacted a provider, so the wait could not end. If the
+  /// provider cannot be reached the customer is told and SEND comes back,
+  /// which is safe because `begin_payment` is idempotent and returns the same
+  /// charge rather than billing again.
+  Future<void> _authorise(Payment payment) async {
+    final authorised = await ref
+        .read(paymentRepositoryProvider)
+        .authorisePayment(payment.id);
+    if (!mounted) return;
+
+    switch (authorised) {
+      case Err(:final failure):
+        setState(() {
+          _isSending = false;
+          _error = failure.message;
+        });
+      case Ok(:final value):
+        setState(() {
+          _payment = payment;
+          _isSending = false;
+        });
+        _awaitSettlement(payment);
+        if (value != null) {
+          // Some providers approve on a page rather than on the handset. The
+          // sheet stays open behind it, still watching the row, so the result
+          // arrives whether or not the customer comes back to the app.
+          await launchUrl(value, mode: LaunchMode.externalApplication);
+        }
     }
   }
 
@@ -175,7 +207,7 @@ class _WalletPicker extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(SpdSpacing.s16),
       decoration: BoxDecoration(
-        color: SpdColors.surface,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r20),
       ),
       child: Column(
@@ -187,19 +219,19 @@ class _WalletPicker extends ConsumerWidget {
           ),
           const SizedBox(height: SpdSpacing.s12),
           wallets.when(
-            loading: () => const Padding(
+            loading: () => Padding(
               padding: EdgeInsets.all(SpdSpacing.s16),
-              child: CircularProgressIndicator(color: SpdColors.textPrimary),
+              child: CircularProgressIndicator(color: context.spd.textPrimary),
             ),
             error: (error, _) => Text(
               error is Failure ? error.message : 'Could not load your wallets.',
-              style: SpdText.bodySmall.copyWith(color: SpdColors.danger),
+              style: SpdText.bodySmall.copyWith(color: context.spd.danger),
             ),
             data: (list) => list.isEmpty
                 ? Text(
                     'Add a mobile money wallet in Settings to pay this way.',
                     style: SpdText.bodyMedium.copyWith(
-                      color: SpdColors.textSecondary,
+                      color: context.spd.textSecondary,
                     ),
                   )
                 // RadioGroup owns the selection now; the tiles just declare
@@ -216,7 +248,7 @@ class _WalletPicker extends ConsumerWidget {
                           RadioListTile<String>(
                             contentPadding: EdgeInsets.zero,
                             value: wallet.id,
-                            activeColor: SpdColors.textPrimary,
+                            activeColor: context.spd.textPrimary,
                             title: Text(
                               wallet.accountName.isEmpty
                                   ? wallet.provider.label
@@ -226,7 +258,7 @@ class _WalletPicker extends ConsumerWidget {
                             subtitle: Text(
                               '${wallet.provider.label}  ·  ${GhanaPhone.format(wallet.phone)}',
                               style: SpdText.labelMedium.copyWith(
-                                color: SpdColors.textSecondary,
+                                color: context.spd.textSecondary,
                               ),
                             ),
                           ),
@@ -268,7 +300,7 @@ class _AuthorisationCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(SpdSpacing.s16),
       decoration: BoxDecoration(
-        color: SpdColors.neutral800,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r20),
       ),
       child: Column(
@@ -287,13 +319,13 @@ class _AuthorisationCard extends StatelessWidget {
             const SizedBox(height: SpdSpacing.s8),
             Text(
               error!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ],
           const SizedBox(height: SpdSpacing.s16),
           Container(
             height: 1,
-            color: SpdColors.textPrimary.withValues(alpha: 0.25),
+            color: context.spd.textPrimary.withValues(alpha: 0.25),
           ),
           const SizedBox(height: SpdSpacing.s8),
           Row(
@@ -310,12 +342,12 @@ class _AuthorisationCard extends StatelessWidget {
                 TextButton(
                   onPressed: isSending ? null : onSend,
                   child: isSending
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 16,
                           height: 16,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: SpdColors.textPrimary,
+                            color: context.spd.textPrimary,
                           ),
                         )
                       : Text(
@@ -352,9 +384,9 @@ class _WaitingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, colour) = switch (payment.status) {
-      PaymentStatus.paid => (Symbols.check_circle, SpdColors.success),
-      PaymentStatus.failed => (Symbols.error, SpdColors.danger),
-      _ => (Symbols.hourglass_top, SpdColors.warning),
+      PaymentStatus.paid => (Symbols.check_circle, context.spd.success),
+      PaymentStatus.failed => (Symbols.error, context.spd.danger),
+      _ => (Symbols.hourglass_top, context.spd.warning),
     };
 
     return Padding(

@@ -94,12 +94,8 @@ Future<GoRouter> _pump(WidgetTester tester, {int unread = 0}) async {
 /// Not `currentConfiguration.uri`: with a shell route that reports the first
 /// match, so a screen pushed over a tab still reads as the tab underneath it.
 /// The top of the stack is the last match.
-String _location(GoRouter router) => router
-    .routerDelegate
-    .currentConfiguration
-    .matches
-    .last
-    .matchedLocation;
+String _location(GoRouter router) =>
+    router.routerDelegate.currentConfiguration.matches.last.matchedLocation;
 
 void main() {
   testWidgets('starts on Home with the bar showing', (tester) async {

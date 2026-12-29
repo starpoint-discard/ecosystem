@@ -58,7 +58,7 @@ class _Header extends StatelessWidget {
           const SizedBox(height: SpdSpacing.s4),
           Text(
             '$app  ·  design tokens generated from Figma',
-            style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
+            style: SpdText.bodySmall.copyWith(color: context.spd.textSecondary),
           ),
         ],
       ),
@@ -79,7 +79,7 @@ class _Section extends StatelessWidget {
         Text(
           title.toUpperCase(),
           style: SpdText.labelMedium.copyWith(
-            color: SpdColors.textTertiary,
+            color: context.spd.textTertiary,
             letterSpacing: 1.2,
           ),
         ),
@@ -105,7 +105,7 @@ class _WasteStreams extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(SpdSpacing.s16),
                 decoration: BoxDecoration(
-                  color: SpdColors.surface,
+                  color: context.spd.surface,
                   borderRadius: BorderRadius.circular(SpdRadius.r15),
                 ),
                 child: Row(
@@ -117,9 +117,9 @@ class _WasteStreams extends StatelessWidget {
                         color: stream.accent,
                         borderRadius: BorderRadius.circular(SpdRadius.r12),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Symbols.delete_forever,
-                        color: SpdColors.background,
+                        color: context.spd.background,
                         size: 24,
                       ),
                     ),
@@ -131,7 +131,7 @@ class _WasteStreams extends StatelessWidget {
                       // Rendering the token value makes a bad colour obvious.
                       '#${(stream.accent.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
                       style: SpdText.labelSmall.copyWith(
-                        color: SpdColors.textTertiary,
+                        color: context.spd.textTertiary,
                       ),
                     ),
                   ],
@@ -172,7 +172,7 @@ class _TypeRamp extends StatelessWidget {
                 Text(
                   '$name  ${style.fontSize?.round()}/${style.fontWeight?.value}',
                   style: SpdText.labelSmall.copyWith(
-                    color: SpdColors.textTertiary,
+                    color: context.spd.textTertiary,
                   ),
                 ),
                 Text('Smart waste disposal', style: style),
@@ -189,15 +189,15 @@ class _Surfaces extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const swatches = <(String, Color, Color)>[
-      ('background', SpdColors.background, SpdColors.textPrimary),
-      ('surface', SpdColors.surface, SpdColors.textPrimary),
-      ('textSecondary', SpdColors.background, SpdColors.textSecondary),
-      ('textTertiary', SpdColors.background, SpdColors.textTertiary),
-      ('success', SpdColors.background, SpdColors.success),
-      ('warning', SpdColors.background, SpdColors.warning),
-      ('danger', SpdColors.background, SpdColors.danger),
-      ('info', SpdColors.background, SpdColors.info),
+    final swatches = <(String, Color, Color)>[
+      ('background', context.spd.background, context.spd.textPrimary),
+      ('surface', context.spd.surface, context.spd.textPrimary),
+      ('textSecondary', context.spd.background, context.spd.textSecondary),
+      ('textTertiary', context.spd.background, context.spd.textTertiary),
+      ('success', context.spd.background, context.spd.success),
+      ('warning', context.spd.background, context.spd.warning),
+      ('danger', context.spd.background, context.spd.danger),
+      ('info', context.spd.background, context.spd.info),
     ];
 
     return Wrap(
@@ -212,7 +212,7 @@ class _Surfaces extends StatelessWidget {
               color: bg,
               borderRadius: BorderRadius.circular(SpdRadius.r12),
               border: Border.all(
-                color: SpdColors.textTertiary.withValues(alpha: 0.3),
+                color: context.spd.textTertiary.withValues(alpha: 0.3),
               ),
             ),
             child: Text(name, style: SpdText.bodySmall.copyWith(color: fg)),
@@ -287,7 +287,7 @@ class _Symbols extends StatelessWidget {
       runSpacing: SpdSpacing.s16,
       children: [
         for (final icon in _icons)
-          Icon(icon, size: 28, color: SpdColors.textSecondary),
+          Icon(icon, size: 28, color: context.spd.textSecondary),
       ],
     );
   }

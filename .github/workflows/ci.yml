@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 # A new push supersedes an in flight run for the same branch. Without this the
@@ -26,6 +26,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       # Cheap and fails fast, so it runs on its own rather than behind a build.
       - run: node tools/check-characters.mjs
+      # Each app carries its own copy of lib/core so the folder stays standalone.
+      # That is only safe while the copies are identical, so prove it.
+      - run: node tools/sync-core.mjs --check
 
   flutter:
     name: ${{ matrix.app }}
@@ -60,7 +63,9 @@ jobs:
           JSON
 
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
+      # integration_test is included so the device suites are held to the same
+      # standard as the rest, even though CI has no emulator to run them on.
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
 

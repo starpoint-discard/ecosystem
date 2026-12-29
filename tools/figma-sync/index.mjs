@@ -18,6 +18,10 @@ import { copyNamedAssets, generateAssetsDart } from './src/named-assets.mjs';
 
 const FILE_CACHE = resolve(CACHE_DIR, 'file.json');
 const TOKENS_JSON = resolve(DESIGN_DIR, 'tokens.json');
+// design/tokens.json is authored by hand and is the source of truth for the design
+// system. The Figma extract goes to the file below, as reference only, so a pull can
+// never silently overwrite the authored palette.
+const FIGMA_TOKENS_JSON = resolve(DESIGN_DIR, 'tokens.figma.json');
 const SCREENS_DIR = resolve(DESIGN_DIR, 'screens');
 const ASSETS_DIR = resolve(DESIGN_DIR, 'assets');
 
@@ -58,7 +62,8 @@ async function cmdPull() {
 
 async function cmdTokens() {
   const tokens = extractTokens(await loadFile());
-  await writeFileEnsured(TOKENS_JSON, `${JSON.stringify(tokens, null, 2)}\n`);
+  await writeFileEnsured(FIGMA_TOKENS_JSON, `${JSON.stringify(tokens, null, 2)}\n`);
+  log('wrote design/tokens.figma.json (reference only; design/tokens.json is authored)');
   log(
     `tokens: ${Object.keys(tokens.palette).length} palette, ` +
       `${Object.keys(tokens.typography).length} text styles, ` +
@@ -156,7 +161,12 @@ async function cmdAssets() {
 }
 
 async function cmdGenerate() {
-  if (!existsSync(TOKENS_JSON)) await cmdTokens();
+  if (!existsSync(TOKENS_JSON)) {
+    throw new Error(
+      'design/tokens.json is missing. It is authored by hand, not generated, so it ' +
+        'cannot be rebuilt from Figma. Restore it from git.',
+    );
+  }
   const tokens = JSON.parse(await readFile(TOKENS_JSON, 'utf8'));
 
   for (const app of FLUTTER_APPS) {
@@ -168,11 +178,14 @@ async function cmdGenerate() {
 
   const results = checkContrast(tokens);
   for (const r of results) {
-    log(`  contrast ${r.pass ? 'PASS' : 'FAIL'} ${r.label}: ${r.ratio}:1 (min ${r.min})`);
+    log(`  contrast ${r.pass ? 'PASS' : 'FAIL'} [${r.theme}] ${r.label}: ${r.ratio}:1 (min ${r.min})`);
   }
   const failures = results.filter((r) => !r.pass);
-  if (failures.length && process.argv.includes('--strict')) {
-    throw new Error(`${failures.length} contrast check(s) failed`);
+  if (failures.length && !process.argv.includes('--no-strict')) {
+    throw new Error(
+      `${failures.length} contrast check(s) failed: ` +
+        failures.map((r) => `${r.theme} ${r.label} ${r.ratio}:1 < ${r.min}`).join('; '),
+    );
   }
 }
 

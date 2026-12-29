@@ -6,8 +6,10 @@ import 'router.dart';
 
 /// Root of the rider app.
 ///
-/// Theme mode follows the system while defaulting to dark, because the Figma
-/// design is dark: 126 of its 134 screens sit on [SpdColors.background].
+/// Theme mode comes from [spdThemeModeProvider], which defaults to following
+/// the system and remembers an explicit choice on the handset. A rider works
+/// this app in daylight on a motorbike and again after dark, so of the two apps
+/// this is the one where the choice earns its keep.
 class StarpointRiderApp extends ConsumerWidget {
   const StarpointRiderApp({super.key});
 
@@ -21,7 +23,7 @@ class StarpointRiderApp extends ConsumerWidget {
       routerConfig: router,
       theme: SpdTheme.light,
       darkTheme: SpdTheme.dark,
-      themeMode: ThemeMode.dark,
+      themeMode: ref.watch(spdThemeModeProvider),
       builder: (context, child) {
         // Clamp text scaling so a very large system setting cannot break the
         // fixed 360x800 layouts the design is built on, while still honouring
@@ -34,7 +36,10 @@ class StarpointRiderApp extends ConsumerWidget {
               maxScaleFactor: 1.3,
             ),
           ),
-          child: child ?? const SizedBox.shrink(),
+          // Inside the builder, so it reads the theme MaterialApp resolved
+          // rather than the one above it. Outside, `Theme.of` would return the
+          // default and the status bar would never change.
+          child: SpdSystemBars(child: child ?? const SizedBox.shrink()),
         );
       },
     );

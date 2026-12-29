@@ -7,7 +7,14 @@ enum NotificationCategory {
   payment,
   subscription,
   account,
-  promo;
+  promo,
+
+  /// A job offered to this rider because they were near it and online.
+  ///
+  /// Kept apart from [pickup] because it is something to act on within a
+  /// minute or two rather than news to read later, and the two are presented
+  /// completely differently.
+  jobOffer;
 
   static NotificationCategory fromName(String? value) => switch (value) {
     'pickup' => NotificationCategory.pickup,
@@ -15,6 +22,7 @@ enum NotificationCategory {
     'subscription' => NotificationCategory.subscription,
     'account' => NotificationCategory.account,
     'promo' => NotificationCategory.promo,
+    'job_offer' => NotificationCategory.jobOffer,
     _ => NotificationCategory.general,
   };
 }

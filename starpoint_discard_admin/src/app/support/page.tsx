@@ -2,6 +2,7 @@ import { Card, PageHeader, Table, Row, Cell, Badge, dateTime } from '@/shared/ui
 import { createClient, getCurrentProfile } from '@/shared/supabase/server';
 import { Forbidden } from '@/shared/ui/forbidden';
 import { ResolveIssueButton } from '@/features/support/ui/resolve-issue-button';
+import { QuoteEventButton } from '@/features/support/ui/quote-event-button';
 import type { IssueRow } from '@/shared/types';
 
 export const dynamic = 'force-dynamic';
@@ -62,7 +63,16 @@ export default async function SupportPage() {
 
       <Card title="Event plan requests" className="mb-6">
         <Table
-          headers={['Reference', 'Event', 'Location', 'Starts', 'Contact', 'Quote', 'Status']}
+          headers={[
+            'Reference',
+            'Event',
+            'Location',
+            'Starts',
+            'Contact',
+            'Quote',
+            'Status',
+            '',
+          ]}
           empty="No event requests."
         >
           {(events.data ?? []).map((event) => (
@@ -79,6 +89,15 @@ export default async function SupportPage() {
               </Cell>
               <Cell>
                 <Badge value={event.status} />
+              </Cell>
+              <Cell>
+                <QuoteEventButton
+                  eventId={event.id}
+                  status={event.status}
+                  quotedPrice={
+                    event.quoted_price == null ? null : Number(event.quoted_price)
+                  }
+                />
               </Cell>
             </Row>
           ))}

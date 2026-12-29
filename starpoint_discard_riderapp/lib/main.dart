@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart'
+    show MapboxOptions;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:starpoint_discard_riderapp/core/core.dart';
 
@@ -26,13 +28,15 @@ Future<void> main() async {
     };
 
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    // There is no BuildContext this early and the stored preference has not
+    // been read yet, so the platform's own brightness is the best guess
+    // available. It is the right answer for the default mode, which follows the
+    // system, and SpdSystemBars corrects it on the first frame for anyone who
+    // has chosen otherwise. Guessing dark unconditionally, as this did, left a
+    // light-mode phone with invisible status bar icons until the first route
+    // with an app bar happened to fix them.
     SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
-        systemNavigationBarColor: SpdColors.background,
-        systemNavigationBarIconBrightness: Brightness.light,
-      ),
+      SpdTheme.overlayStyle(PlatformDispatcher.instance.platformBrightness),
     );
 
     await _start();
@@ -48,8 +52,14 @@ Future<void> main() async {
 Future<void> _start() async {
   try {
     // Supabase is required, so a failure here ends the session and has to be
-    // surfaced rather than swallowed.
+    // surfaced rather than swallowed. This also asserts the whole build
+    // configuration, the Mapbox token included.
     await initSupabase();
+
+    // Set before the first MapWidget can be built. The SDK reads the token when
+    // a map is created, so setting it later gives an empty map rather than an
+    // error, and an empty map reads as "nothing here" rather than as broken.
+    MapboxOptions.setAccessToken(SpdEnv.mapboxToken);
 
     // Resolved before the first frame so consumers read the cache
     // synchronously rather than awaiting it in the middle of a build.
@@ -59,6 +69,7 @@ Future<void> _start() async {
       ProviderScope(
         overrides: [
           localCacheProvider.overrideWithValue(LocalCache(preferences)),
+          sharedPreferencesProvider.overrideWithValue(preferences),
         ],
         child: const StarpointRiderApp(),
       ),

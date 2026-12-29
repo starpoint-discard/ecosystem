@@ -10,12 +10,12 @@ export function Forbidden() {
   return (
     <div className="mx-auto max-w-md text-center">
       <h1 className="text-2xl font-extrabold">Administrator access only</h1>
-      <p className="mt-2 text-sm text-[var(--spd-color-text-secondary)]">
+      <p className="mt-2 text-sm text-text-secondary">
         This console is limited to Starpoint Discard operations staff.
       </p>
       <Link
         href="/sign-in"
-        className="mt-6 inline-block rounded-[15px] bg-white px-5 py-3 font-bold text-[var(--spd-color-background)]"
+        className="mt-6 inline-block rounded-card bg-primary px-5 py-3 font-bold text-[var(--spd-color-background)]"
       >
         Sign in with another account
       </Link>

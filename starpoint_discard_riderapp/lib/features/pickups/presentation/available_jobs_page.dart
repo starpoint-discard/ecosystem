@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
 import '../../rider/data/rider_repository.dart';
+import '../../shell/presentation/app_shell.dart';
+import 'claim_job.dart';
+import 'job_card.dart';
 import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
 
@@ -37,13 +39,11 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
     final rider = ref.watch(riderProfileProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-          tooltip: 'Back',
-        ),
+        // No back button: this is a tab root, so there is nothing beneath it
+        // to return to and the arrow popped nothing.
+        automaticallyImplyLeading: false,
         title: const Text('Available Pickups'),
         actions: [
           IconButton(
@@ -54,15 +54,15 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
         ],
       ),
       body: RefreshIndicator(
-        color: SpdColors.textPrimary,
-        backgroundColor: SpdColors.surface,
+        color: context.spd.textPrimary,
+        backgroundColor: context.spd.surface,
         onRefresh: () async {
           await _reportPosition();
           ref.invalidate(nearbyJobsProvider);
         },
         child: jobs.when(
-          loading: () => const Center(
-            child: CircularProgressIndicator(color: SpdColors.textPrimary),
+          loading: () => Center(
+            child: CircularProgressIndicator(color: context.spd.textPrimary),
           ),
           error: (error, _) => _Message(
             icon: Symbols.cloud_off,
@@ -72,16 +72,20 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
           data: (list) => list.isEmpty
               ? _EmptyFeed(rider: rider.valueOrNull, onGoOnline: _goOnline)
               : ListView.separated(
-                  padding: const EdgeInsets.all(SpdSpacing.s20),
+                  // Clears the floating navigation bar, which otherwise sits
+                  // over the last card's Accept button.
+                  padding: const EdgeInsets.all(
+                    SpdSpacing.s20,
+                  ).add(spdShellScrollPadding(context)),
                   itemCount: list.length,
                   separatorBuilder: (_, __) =>
                       const SizedBox(height: SpdSpacing.s12),
                   itemBuilder: (context, index) => SpdFadeIn(
                     delay: SpdMotion.stagger(index),
-                    child: _JobCard(
+                    child: JobCard(
                       job: list[index],
-                      isClaiming: _claimingId == list[index].id,
-                      onClaim: () => _claim(list[index]),
+                      isAccepting: _claimingId == list[index].id,
+                      onAccept: () => _claim(list[index]),
                     ),
                   ),
                 ),
@@ -137,141 +141,8 @@ class _AvailableJobsPageState extends ConsumerState<AvailableJobsPage> {
 
   Future<void> _claim(NearbyJob job) async {
     setState(() => _claimingId = job.id);
-    final result = await ref.read(pickupRepositoryProvider).claimJob(job.id);
-    if (!mounted) return;
-    setState(() => _claimingId = null);
-
-    switch (result) {
-      case Ok(:final value):
-        // The job leaves the open pool the moment it is claimed, so both the
-        // feed and the rider's own list are stale.
-        ref.invalidate(nearbyJobsProvider);
-        ref.invalidate(myJobsProvider);
-        // Straight into navigation: a rider who has just accepted a job wants
-        // directions, not a list to hunt through.
-        context.push('${Routes.navigateJob}/${value.id}');
-      case Err(:final failure):
-        // Losing a race is ordinary, not an error worth alarming anyone about.
-        showSpdError(context, failure.message);
-        ref.invalidate(nearbyJobsProvider);
-    }
-  }
-}
-
-class _JobCard extends StatelessWidget {
-  const _JobCard({
-    required this.job,
-    required this.onClaim,
-    this.isClaiming = false,
-  });
-
-  final NearbyJob job;
-  final VoidCallback onClaim;
-  final bool isClaiming;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SpdSpacing.s16),
-      decoration: BoxDecoration(
-        color: SpdColors.surface,
-        borderRadius: BorderRadius.circular(SpdRadius.r15),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-              child: Text(
-                job.wasteType,
-                style: SpdText.titleSmall,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(width: SpdSpacing.s8),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SpdSpacing.s8,
-                  vertical: SpdSpacing.s4,
-                ),
-                decoration: BoxDecoration(
-                  color: SpdColors.background,
-                  borderRadius: BorderRadius.circular(SpdRadius.r9),
-                ),
-                child: Text(
-                  job.distanceLabel,
-                  style: SpdText.labelMedium.copyWith(color: SpdColors.info),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: SpdSpacing.s8),
-          _DetailRow(icon: Symbols.location_on, text: job.locality),
-          _DetailRow(icon: Symbols.delete, text: job.binSize),
-          _DetailRow(
-            icon: Symbols.schedule,
-            text: DateFormat('h:mma, d MMM').format(job.scheduledFor),
-          ),
-          const SizedBox(height: SpdSpacing.s12),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'GHS ${job.totalPrice.toStringAsFixed(2)}',
-                  style: SpdText.headlineSmall.copyWith(fontSize: 20),
-                ),
-              ),
-              SizedBox(
-                height: 44,
-                child: FilledButton(
-                  onPressed: isClaiming ? null : onClaim,
-                  child: isClaiming
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: SpdColors.background,
-                          ),
-                        )
-                      : const Text('Accept'),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    if (text.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: SpdSpacing.s4),
-      child: Row(
-        children: [
-          Icon(icon, size: 18, color: SpdColors.textTertiary),
-          const SizedBox(width: SpdSpacing.s8),
-          Expanded(
-            child: Text(
-              text,
-              style: SpdText.bodySmall.copyWith(color: SpdColors.textSecondary),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
+    await claimJob(context, ref, job.id);
+    if (mounted) setState(() => _claimingId = null);
   }
 }
 
@@ -288,20 +159,39 @@ class _EmptyFeed extends StatelessWidget {
     final isOnline = (rider?['is_online'] as bool?) ?? false;
 
     if (rider == null) {
-      return const _Message(
+      return _Message(
         icon: Symbols.assignment,
         title: 'Apply to ride',
         body:
             'Submit your vehicle and licence details before you can take jobs.',
+        // This used to say what to do with nowhere to do it, which is the same
+        // dead end the dashboard card had.
+        action: FilledButton(
+          onPressed: () => context.push(Routes.apply),
+          child: const Text('Apply'),
+        ),
       );
     }
     if (status != 'approved') {
+      final documentsMissing =
+          rider!['id_document_path'] == null ||
+          rider!['licence_document_path'] == null;
       return _Message(
         icon: Symbols.hourglass_top,
-        title: 'Not approved yet',
-        body:
-            'Jobs appear here once an administrator approves your account. '
-            'Current status: ${status ?? 'pending'}.',
+        title: documentsMissing ? 'Documents needed' : 'Not approved yet',
+        body: documentsMissing
+            ? 'Nobody can review your application until your identity '
+                  'document and licence are uploaded.'
+            : 'Jobs appear here once an administrator approves your account. '
+                  'Current status: ${status ?? 'pending'}.',
+        action: status == 'suspended'
+            ? null
+            : FilledButton(
+                onPressed: () => context.push(Routes.apply),
+                child: Text(
+                  documentsMissing ? 'Add documents' : 'View application',
+                ),
+              ),
       );
     }
     if (!isOnline) {
@@ -340,10 +230,12 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) {
     // A scrollable so pull to refresh still works on an empty list.
     return ListView(
-      padding: const EdgeInsets.all(SpdSpacing.s32),
+      padding: const EdgeInsets.all(
+        SpdSpacing.s32,
+      ).add(spdShellScrollPadding(context)),
       children: [
         const SizedBox(height: SpdSpacing.s48),
-        Icon(icon, size: 56, color: SpdColors.textTertiary),
+        Icon(icon, size: 56, color: context.spd.textTertiary),
         const SizedBox(height: SpdSpacing.s16),
         Text(title, textAlign: TextAlign.center, style: SpdText.headlineSmall),
         const SizedBox(height: SpdSpacing.s8),
@@ -351,7 +243,7 @@ class _Message extends StatelessWidget {
           body,
           textAlign: TextAlign.center,
           style: SpdText.bodyMedium.copyWith(
-            color: SpdColors.textSecondary,
+            color: context.spd.textSecondary,
             height: 1.5,
           ),
         ),
@@ -381,4 +273,3 @@ final myJobsProvider = FutureProvider.autoDispose<List<Pickup>>((ref) async {
     Err(:final failure) => throw failure,
   };
 });
-

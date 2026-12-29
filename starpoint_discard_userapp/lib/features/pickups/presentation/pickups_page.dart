@@ -37,7 +37,7 @@ class _PickupsPageState extends ConsumerState<PickupsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -107,7 +107,7 @@ class _Segmented extends StatelessWidget {
       height: 44,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: SpdColors.neutral850,
+        color: context.spd.surface,
         borderRadius: BorderRadius.circular(SpdRadius.r15),
       ),
       child: LayoutBuilder(
@@ -125,7 +125,7 @@ class _Segmented extends StatelessWidget {
                 bottom: 0,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: SpdColors.textPrimary,
+                    color: context.spd.textPrimary,
                     borderRadius: BorderRadius.circular(SpdRadius.r12),
                   ),
                 ),
@@ -145,8 +145,8 @@ class _Segmented extends StatelessWidget {
                               label,
                               style: SpdText.titleSmall.copyWith(
                                 color: index == selected
-                                    ? SpdColors.background
-                                    : SpdColors.textSecondary,
+                                    ? context.spd.background
+                                    : context.spd.textSecondary,
                               ),
                             ),
                           ),

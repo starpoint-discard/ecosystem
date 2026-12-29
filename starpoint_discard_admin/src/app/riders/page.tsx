@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Card, PageHeader, Table, Row, Cell, Badge, shortDate } from '@/shared/ui/primitives';
 import { createClient, getCurrentProfile } from '@/shared/supabase/server';
 import { Forbidden } from '@/shared/ui/forbidden';
@@ -28,7 +29,7 @@ export default async function RidersPage() {
     <>
       <PageHeader title="Riders" description="Verification, availability and performance." />
 
-      {error && <p className="mb-4 text-sm text-[var(--spd-color-danger)]">{error.message}</p>}
+      {error && <p className="mb-4 text-sm text-danger">{error.message}</p>}
 
       <Card title={`Awaiting review (${awaiting.length})`} className="mb-6">
         <Table
@@ -37,7 +38,14 @@ export default async function RidersPage() {
         >
           {awaiting.map((rider) => (
             <Row key={rider.id}>
-              <Cell>{rider.profiles?.full_name ?? ''}</Cell>
+              <Cell>
+                  <Link
+                    href={`/riders/${rider.id}`}
+                    className="font-medium text-primary underline-offset-2 hover:underline"
+                  >
+                    {rider.profiles?.full_name ?? ''}
+                  </Link>
+                </Cell>
               <Cell muted>{rider.profiles?.phone ?? rider.profiles?.email ?? ''}</Cell>
               <Cell muted>
                 {rider.vehicle_type}
@@ -60,7 +68,14 @@ export default async function RidersPage() {
         >
           {rest.map((rider) => (
             <Row key={rider.id}>
-              <Cell>{rider.profiles?.full_name ?? ''}</Cell>
+              <Cell>
+                  <Link
+                    href={`/riders/${rider.id}`}
+                    className="font-medium text-primary underline-offset-2 hover:underline"
+                  >
+                    {rider.profiles?.full_name ?? ''}
+                  </Link>
+                </Cell>
               <Cell>
                 <Badge value={rider.status} />
               </Cell>

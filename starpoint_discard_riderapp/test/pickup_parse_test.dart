@@ -153,4 +153,54 @@ void main() {
       expect(address.summary, 'Oxford Street, Osu, Greater Accra');
     });
   });
+
+  group('PostGIS geography as PostgREST really returns it', () {
+    // The shape that matters, and the one this parser did not handle. The app
+    // writes a point as EWKT and the tests asserted that same text, but a
+    // geography column reads back as EWKB hex. Every pickup therefore fell
+    // through to the Accra fallback and was listed, drawn and navigated to at
+    // one hardcoded point. This hex is a real row taken from the database.
+    const realRow = '0101000020E6100000625D26D41DD5C8BF144D56FB2A571640';
+
+    test('decodes the hex a geography column returns', () {
+      final point = Address.parsePoint(realRow);
+      expect(point, isNotNull);
+      expect(point!.latitude, closeTo(5.585125, 0.000001));
+      expect(point.longitude, closeTo(-0.194004, 0.000001));
+    });
+
+    test('is not the Accra fallback, which is the bug it hides', () {
+      final point = Address.parsePoint(realRow)!;
+      // The fallback sits about 3km away, which is the distance a rider would
+      // have been sent wrong by.
+      expect(point.latitude, isNot(closeTo(5.556, 0.0001)));
+      expect(point.longitude, isNot(closeTo(-0.1969, 0.0001)));
+    });
+
+    test('still reads the text forms', () {
+      final wkt = Address.parsePoint('SRID=4326;POINT(-0.187 5.6037)')!;
+      expect(wkt.latitude, closeTo(5.6037, 0.0001));
+
+      final geojson = Address.parsePoint({
+        'type': 'Point',
+        'coordinates': [-0.187, 5.6037],
+      })!;
+      expect(geojson.latitude, closeTo(5.6037, 0.0001));
+    });
+
+    test('refuses rubbish rather than inventing a position', () {
+      // A wrong coordinate is worse than a missing one: the caller falls back
+      // deliberately, instead of routing somebody to a decoded accident.
+      expect(Address.parsePoint('not a point'), isNull);
+      expect(Address.parsePoint('0101000020E610'), isNull);
+      expect(
+        Address.parsePoint(
+          'ZZ01000020E6100000625D26D41DD5C8BF144D56FB2A571640',
+        ),
+        isNull,
+      );
+      expect(Address.parsePoint(null), isNull);
+      expect(Address.parsePoint(42), isNull);
+    });
+  });
 }

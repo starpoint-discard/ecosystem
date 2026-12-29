@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import '../../../core/core.dart';
 import '../data/payment_repository.dart';
 
@@ -153,7 +155,7 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
     final existing = ref.watch(eventPlansProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -163,17 +165,16 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
         title: const Text('Event Plan'),
       ),
       body: ListView(
+        // Side padding was a hardcoded 39 from the fixed Figma canvas; the token
+        // matches every other screen and the text scale.
         padding: const EdgeInsets.fromLTRB(
-          39,
+          SpdSpacing.s24,
           SpdSpacing.s8,
-          39,
+          SpdSpacing.s24,
           SpdSpacing.s40,
         ),
         children: [
-          Text(
-            'Please provide details below',
-            style: SpdText.titleSmall.copyWith(fontSize: 16),
-          ),
+          const _EventIntro(),
           const SizedBox(height: SpdSpacing.s24),
           _Field(
             label: 'Specify event type',
@@ -233,7 +234,9 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
           Text(
             'We will review your event and send a quote. Nothing is charged now.',
             textAlign: TextAlign.center,
-            style: SpdText.labelMedium.copyWith(color: SpdColors.textTertiary),
+            style: SpdText.labelMedium.copyWith(
+              color: context.spd.textTertiary,
+            ),
           ),
           if ((existing.valueOrNull ?? const []).isNotEmpty) ...[
             const SizedBox(height: SpdSpacing.s32),
@@ -248,7 +251,7 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
                 child: Container(
                   padding: const EdgeInsets.all(SpdSpacing.s16),
                   decoration: BoxDecoration(
-                    color: SpdColors.surface,
+                    color: context.spd.surface,
                     borderRadius: BorderRadius.circular(SpdRadius.r13),
                   ),
                   child: Row(
@@ -262,7 +265,7 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
                               '${DateFormat('d MMM yyyy').format(plan.startsAt)}  ·  '
                               '${plan.locationText}',
                               style: SpdText.labelMedium.copyWith(
-                                color: SpdColors.textSecondary,
+                                color: context.spd.textSecondary,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -275,7 +278,7 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
                           Text(
                             plan.statusLabel,
                             style: SpdText.labelMedium.copyWith(
-                              color: SpdColors.info,
+                              color: context.spd.info,
                             ),
                           ),
                           if (plan.quotedPrice != null)
@@ -297,6 +300,66 @@ class _EventPlanPageState extends ConsumerState<EventPlanPage> {
 }
 
 /// A 283x50 field at radius 13 with its label above, as the design draws it.
+/// A gradient banner that frames what an event plan is, so the form does not
+/// open cold on a bare "Please provide details below".
+class _EventIntro extends StatelessWidget {
+  const _EventIntro();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+    return Container(
+      padding: const EdgeInsets.all(SpdSpacing.s20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(SpdRadius.r20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            p.accent.withValues(alpha: 0.20),
+            p.primaryMuted.withValues(alpha: 0.08),
+          ],
+        ),
+        border: Border.all(color: p.accent.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: p.accent.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Symbols.celebration, fill: 1, color: p.accent),
+          ),
+          const SizedBox(width: SpdSpacing.s16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Waste cover for your event',
+                  style: SpdText.titleMedium.copyWith(fontSize: 17),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Weddings, funerals, festivals and conferences. Tell us the '
+                  'details and we will send a quote.',
+                  style: SpdText.bodySmall.copyWith(
+                    color: p.textSecondary,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Field extends StatelessWidget {
   const _Field({
     required this.label,
@@ -329,20 +392,20 @@ class _Field extends StatelessWidget {
             controller: controller,
             enabled: enabled,
             keyboardType: keyboardType,
-            style: SpdText.bodyMedium.copyWith(color: SpdColors.textPrimary),
-            cursorColor: SpdColors.textPrimary,
+            style: SpdText.bodyMedium.copyWith(color: context.spd.textPrimary),
+            cursorColor: context.spd.textPrimary,
             decoration: InputDecoration(
               hintText: hint,
               filled: true,
-              fillColor: SpdColors.neutral850,
+              fillColor: context.spd.surface,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: SpdSpacing.s16,
               ),
               enabledBorder: _border(
-                error == null ? Colors.transparent : SpdColors.danger,
+                error == null ? Colors.transparent : context.spd.danger,
               ),
               focusedBorder: _border(
-                error == null ? SpdColors.textPrimary : SpdColors.danger,
+                error == null ? context.spd.textPrimary : context.spd.danger,
               ),
               disabledBorder: _border(Colors.transparent),
             ),
@@ -353,7 +416,7 @@ class _Field extends StatelessWidget {
             padding: const EdgeInsets.only(top: SpdSpacing.s4),
             child: Text(
               error!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ),
       ],
@@ -384,7 +447,7 @@ class _ScheduleField extends StatelessWidget {
         ),
         const SizedBox(height: SpdSpacing.s8),
         Material(
-          color: SpdColors.neutral850,
+          color: context.spd.surface,
           borderRadius: BorderRadius.circular(SpdRadius.r13),
           child: InkWell(
             onTap: onTap,
@@ -403,15 +466,15 @@ class _ScheduleField extends StatelessWidget {
                             ).format(value!).toLowerCase(),
                       style: SpdText.bodyMedium.copyWith(
                         color: value == null
-                            ? SpdColors.textTertiary
-                            : SpdColors.textPrimary,
+                            ? context.spd.textTertiary
+                            : context.spd.textPrimary,
                       ),
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.calendar_today,
                     size: 18,
-                    color: SpdColors.textTertiary,
+                    color: context.spd.textTertiary,
                   ),
                   const SizedBox(width: SpdSpacing.s16),
                 ],
@@ -424,7 +487,7 @@ class _ScheduleField extends StatelessWidget {
             padding: const EdgeInsets.only(top: SpdSpacing.s4),
             child: Text(
               error!,
-              style: SpdText.labelMedium.copyWith(color: SpdColors.danger),
+              style: SpdText.labelMedium.copyWith(color: context.spd.danger),
             ),
           ),
       ],

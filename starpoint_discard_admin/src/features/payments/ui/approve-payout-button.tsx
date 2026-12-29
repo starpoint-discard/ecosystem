@@ -4,13 +4,20 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { createClient } from '@/shared/supabase/client';
+import { Button } from '@/shared/ui/controls';
+import { PromptDialog } from '@/shared/ui/dialog';
 
 /**
- * Moves a payout along: requested to approved, approved to paid.
+ * Advances a rider payout.
  *
- * Deliberately two steps rather than one. Approving says the amount is right;
- * marking paid says the money actually left. Collapsing them would make the
- * record claim a transfer happened before anyone had made it.
+ * Approve and pay stay two steps on purpose: approving says the amount is
+ * right, marking paid says the money left. Collapsing them would make the
+ * record claim a transfer that had not happened.
+ *
+ * Rejection is new. The `rejected` status and `rejection_reason` column both
+ * existed with nothing able to write them, so a payout that should not be paid
+ * could only be left sitting in `requested` for ever, with the rider never told
+ * why.
  */
 export function ApprovePayoutButton({
   payoutId,
@@ -22,43 +29,68 @@ export function ApprovePayoutButton({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [rejecting, setRejecting] = useState(false);
 
-  const next = status === 'requested' ? 'approved' : status === 'approved' ? 'paid' : null;
-  if (!next) return null;
-
-  async function advance() {
+  async function patch(values: Record<string, unknown>) {
     setBusy(true);
     setError(null);
-
-    const now = new Date().toISOString();
     const { error: updateError } = await createClient()
       .from('rider_payouts')
-      .update(
-        next === 'approved'
-          ? { status: 'approved', approved_at: now }
-          : { status: 'paid', paid_at: now },
-      )
+      .update(values)
       .eq('id', payoutId);
-
     setBusy(false);
     if (updateError) {
       setError(updateError.message);
-      return;
+      throw new Error(updateError.message);
     }
     router.refresh();
   }
 
+  if (status === 'paid' || status === 'rejected') return null;
+
   return (
     <div className="flex flex-col gap-1">
-      <button
-        type="button"
-        disabled={busy}
-        onClick={advance}
-        className="rounded-[9px] bg-[var(--spd-color-success)] px-2 py-1 text-xs font-semibold text-[var(--spd-color-background)] disabled:opacity-50"
-      >
-        {next === 'approved' ? 'Approve' : 'Mark paid'}
-      </button>
-      {error && <span className="text-xs text-[var(--spd-color-danger)]">{error}</span>}
+      <div className="flex flex-wrap gap-2">
+        {status === 'requested' && (
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={busy}
+            onClick={() =>
+              patch({ status: 'approved', approved_at: new Date().toISOString() })
+            }
+          >
+            Approve
+          </Button>
+        )}
+        {status === 'approved' && (
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={busy}
+            onClick={() => patch({ status: 'paid', paid_at: new Date().toISOString() })}
+          >
+            Mark paid
+          </Button>
+        )}
+        <Button size="sm" variant="danger" disabled={busy} onClick={() => setRejecting(true)}>
+          Reject
+        </Button>
+      </div>
+      {error && <span className="text-xs text-danger">{error}</span>}
+
+      <PromptDialog
+        open={rejecting}
+        onClose={() => setRejecting(false)}
+        title="Reject this payout"
+        description="The rider keeps the earnings; only this request is refused. Say why."
+        label="Reason"
+        placeholder="Bank details did not match the registered account."
+        multiline
+        destructive
+        submitLabel="Reject"
+        onSubmit={(reason) => patch({ status: 'rejected', rejection_reason: reason })}
+      />
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -9,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/core.dart';
 import '../data/pickup_repository.dart';
 import '../domain/pickup_models.dart';
+import 'pin_picker_page.dart';
 import 'manage_pickups_controller.dart';
 import 'request_pickup_controller.dart';
 
@@ -27,7 +27,7 @@ class RequestPickupPage extends ConsumerStatefulWidget {
 }
 
 class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
-  final _mapController = MapController();
+  final _mapController = SpdMapController();
 
   @override
   void dispose() {
@@ -52,7 +52,7 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
     });
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -62,8 +62,8 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
         title: const Text('Request Pickup'),
       ),
       body: catalogue.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => _ErrorView(
           message: error is Failure
@@ -72,10 +72,13 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
           onRetry: () => ref.invalidate(catalogueProvider),
         ),
         data: (data) => ListView(
+          // Side padding was a hardcoded 38, left over from the fixed 360x800
+          // Figma canvas the screens were traced against. The token keeps it in
+          // step with every other screen and with the text scale.
           padding: const EdgeInsets.fromLTRB(
-            38,
+            SpdSpacing.s24,
             SpdSpacing.s8,
-            38,
+            SpdSpacing.s24,
             SpdSpacing.s40,
           ),
           children: [
@@ -88,31 +91,24 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
                   .selectAddress(a),
             ),
             const SizedBox(height: SpdSpacing.s24),
-            _Dropdown<WasteType>(
-              label: 'Waste type',
-              hint: 'Select waste type',
-              value: state.wasteType,
+            _WasteTypeSelector(
               items: data.wasteTypes,
-              labelOf: (w) => w.name,
-              leadingOf: (w) => _StreamDot(color: _parseHex(w.accentColor)),
+              selected: state.wasteType,
               onSelected: (w) => ref
                   .read(requestPickupControllerProvider.notifier)
                   .selectWasteType(w),
             ),
-            const SizedBox(height: SpdSpacing.s16),
+            const SizedBox(height: SpdSpacing.s24),
             _ScheduleField(
               value: state.scheduledFor,
               onSelected: (when) => ref
                   .read(requestPickupControllerProvider.notifier)
                   .selectSchedule(when),
             ),
-            const SizedBox(height: SpdSpacing.s16),
-            _Dropdown<BinSize>(
-              label: 'Bin Size',
-              hint: 'Select bin size',
-              value: state.binSize,
+            const SizedBox(height: SpdSpacing.s24),
+            _BinSizeSelector(
               items: data.binSizes,
-              labelOf: (b) => b.name,
+              selected: state.binSize,
               onSelected: (b) => ref
                   .read(requestPickupControllerProvider.notifier)
                   .selectBinSize(b),
@@ -178,18 +174,6 @@ class _RequestPickupPageState extends ConsumerState<RequestPickupPage> {
 Color _parseHex(String hex) =>
     Color(int.parse(hex.replaceFirst('#', 'ff'), radix: 16));
 
-class _StreamDot extends StatelessWidget {
-  const _StreamDot({required this.color});
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 19,
-    height: 19,
-    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-  );
-}
-
 /// Search bar, map and the resolved address, as one block.
 class _AddressPicker extends ConsumerWidget {
   const _AddressPicker({
@@ -201,7 +185,7 @@ class _AddressPicker extends ConsumerWidget {
 
   final AsyncValue<List<Address>> addresses;
   final Address? selected;
-  final MapController mapController;
+  final SpdMapController mapController;
   final ValueChanged<Address> onSelect;
 
   @override
@@ -225,7 +209,9 @@ class _AddressPicker extends ConsumerWidget {
                 SpdMap(
                   centre: centre,
                   controller: mapController,
-                  markers: selected == null ? const [] : [spdPinMarker(centre)],
+                  markers: selected == null
+                      ? const []
+                      : [SpdMapMarker(position: centre)],
                   interactive: true,
                 ),
                 Positioned(
@@ -235,7 +221,7 @@ class _AddressPicker extends ConsumerWidget {
                     controller: mapController,
                     onRecentre: selected == null
                         ? null
-                        : () => mapController.move(centre, 16),
+                        : () => mapController.move(centre, zoom: 16),
                   ),
                 ),
               ],
@@ -246,11 +232,11 @@ class _AddressPicker extends ConsumerWidget {
         addresses.when(
           loading: () => Text(
             'Loading your addresses...',
-            style: SpdText.bodySmall.copyWith(color: SpdColors.textTertiary),
+            style: SpdText.bodySmall.copyWith(color: context.spd.textTertiary),
           ),
           error: (error, _) => Text(
             error is Failure ? error.message : 'Could not load your addresses.',
-            style: SpdText.bodySmall.copyWith(color: SpdColors.danger),
+            style: SpdText.bodySmall.copyWith(color: context.spd.danger),
           ),
           data: (list) => list.isEmpty
               ? _AddFirstAddress(onAdd: () => _showAddressSheet(context, ref))
@@ -266,7 +252,7 @@ class _AddressPicker extends ConsumerWidget {
                       selected?.digitalAddress ?? 'Digital Address',
                       style: SpdText.bodyMedium.copyWith(
                         fontSize: 15,
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
                     ),
                   ],
@@ -277,19 +263,44 @@ class _AddressPicker extends ConsumerWidget {
   }
 
   Future<void> _showAddressSheet(BuildContext context, WidgetRef ref) async {
-    final chosen = await showModalBottomSheet<Address>(
+    final saved = addresses.valueOrNull ?? const <Address>[];
+
+    // With nothing saved there is nothing to choose between, so go straight to
+    // the map rather than opening a sheet whose only option is "set one".
+    if (saved.isEmpty) {
+      await _openPinPicker(context, isFirst: true);
+      return;
+    }
+
+    final chosen = await showModalBottomSheet<Object>(
       context: context,
-      backgroundColor: SpdColors.surface,
+      backgroundColor: context.spd.surface,
       showDragHandle: true,
-      // The sheet holds a search field, so it has to sit above the keyboard
-      // and be able to grow rather than being pinned to half the screen.
       isScrollControlled: true,
-      builder: (sheetContext) => _AddressSheet(
-        saved: addresses.valueOrNull ?? const <Address>[],
-        selectedId: selected?.id,
+      builder: (sheetContext) =>
+          _AddressSheet(saved: saved, selectedId: selected?.id),
+    );
+    if (!context.mounted || chosen == null) return;
+
+    if (chosen is Address) {
+      onSelect(chosen);
+    } else {
+      await _openPinPicker(context, isFirst: false);
+    }
+  }
+
+  Future<void> _openPinPicker(
+    BuildContext context, {
+    required bool isFirst,
+  }) async {
+    final created = await Navigator.of(context).push<Address>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) =>
+            PinPickerPage(initial: selected?.position, isFirstAddress: isFirst),
       ),
     );
-    if (chosen != null) onSelect(chosen);
+    if (created != null) onSelect(created);
   }
 }
 
@@ -299,194 +310,75 @@ class _AddressPicker extends ConsumerWidget {
 /// had, with no way to add one. A new account therefore had no route to its
 /// first address and so could not book at all: the "Add an address" button
 /// opened the same list and reported that it was empty.
-class _AddressSheet extends ConsumerStatefulWidget {
+/// Chooses between the addresses already saved and setting a new one.
+///
+/// The search field and the save form that used to live here moved into
+/// [PinPickerPage]. Everything about placing a point belongs on a map, and
+/// keeping half of it in a sheet meant a customer could save an address they
+/// had never actually seen on one.
+class _AddressSheet extends StatelessWidget {
   const _AddressSheet({required this.saved, required this.selectedId});
 
   final List<Address> saved;
   final String? selectedId;
 
   @override
-  ConsumerState<_AddressSheet> createState() => _AddressSheetState();
-}
-
-class _AddressSheetState extends ConsumerState<_AddressSheet> {
-  final _digitalAddress = TextEditingController();
-
-  GeoPlace? _picked;
-  bool _isSaving = false;
-  String? _error;
-
-  @override
-  void dispose() {
-    _digitalAddress.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    final place = _picked;
-    if (place == null) return;
-
-    setState(() {
-      _isSaving = true;
-      _error = null;
-    });
-
-    final result = await ref
-        .read(pickupRepositoryProvider)
-        .saveAddress(
-          label: place.shortLabel,
-          position: place.position,
-          digitalAddress: _digitalAddress.text,
-          street: place.street ?? '',
-          locality: place.locality ?? '',
-          region: place.region ?? '',
-          // The first address a user saves becomes their default, so the next
-          // booking needs no taps at all.
-          isDefault: widget.saved.isEmpty,
-        );
-    if (!mounted) return;
-
-    switch (result) {
-      case Ok(:final value):
-        // The saved list is stale the moment this returns, and the request
-        // screen reads it to show the address under the map.
-        ref.invalidate(addressesProvider);
-        Navigator.of(context).pop(value);
-      case Err(:final failure):
-        setState(() {
-          _isSaving = false;
-          _error = failure.message;
-        });
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final place = _picked;
+    final p = context.spd;
 
-    return Padding(
-      // Lifts the sheet clear of the keyboard while the search field has focus.
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(
-            SpdSpacing.s24,
-            0,
-            SpdSpacing.s24,
-            SpdSpacing.s24,
-          ),
-          children: [
-            Text('Pickup location', style: SpdText.headlineSmall),
-            const SizedBox(height: SpdSpacing.s16),
-            SpdAddressField(
-              label: '',
-              hint: 'Search for a place or street',
-              enabled: !_isSaving,
-              onSelected: (value) => setState(() {
-                _picked = value;
-                _error = null;
-              }),
-            ),
-            if (place != null) ...[
-              const SizedBox(height: SpdSpacing.s16),
-              _PickedPlace(place: place),
-              const SizedBox(height: SpdSpacing.s16),
-              SpdTextField(
-                label: 'Digital address (optional)',
-                hint: 'GA-183-9425',
-                controller: _digitalAddress,
-                enabled: !_isSaving,
-                errorText: _error,
-                textCapitalization: TextCapitalization.characters,
-              ),
-              const SizedBox(height: SpdSpacing.s16),
-              SpdPrimaryButton(
-                label: 'Save and use this address',
-                isLoading: _isSaving,
-                onPressed: _save,
-              ),
-            ],
-            if (widget.saved.isNotEmpty) ...[
-              const SizedBox(height: SpdSpacing.s24),
-              Text(
-                'Saved addresses',
-                style: SpdText.titleMedium.copyWith(fontSize: 16),
-              ),
-              for (final address in widget.saved)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    address.isDefault ? Symbols.home : Symbols.location_on,
-                    color: SpdColors.textPrimary,
-                  ),
-                  title: Text(address.label, style: SpdText.titleSmall),
-                  subtitle: Text(
-                    address.summary,
-                    style: SpdText.bodySmall.copyWith(
-                      color: SpdColors.textSecondary,
-                    ),
-                  ),
-                  trailing: widget.selectedId == address.id
-                      ? const Icon(
-                          Symbols.check_circle,
-                          fill: 1,
-                          color: SpdColors.success,
-                        )
-                      : null,
-                  onTap: _isSaving
-                      ? null
-                      : () => Navigator.of(context).pop(address),
-                ),
-            ],
-          ],
+    return SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(
+          SpdSpacing.s24,
+          0,
+          SpdSpacing.s24,
+          SpdSpacing.s24,
         ),
-      ),
-    );
-  }
-}
-
-/// Confirmation of what the user just picked, so saving is never a guess.
-class _PickedPlace extends StatelessWidget {
-  const _PickedPlace({required this.place});
-
-  final GeoPlace place;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(SpdSpacing.s16),
-      decoration: BoxDecoration(
-        color: SpdColors.neutral850,
-        borderRadius: BorderRadius.circular(SpdRadius.r15),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Symbols.location_on, fill: 1, color: SpdColors.success),
-          const SizedBox(width: SpdSpacing.s12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(place.shortLabel, style: SpdText.titleSmall),
-                const SizedBox(height: SpdSpacing.s4),
-                Text(
-                  place.label,
-                  style: SpdText.bodySmall.copyWith(
-                    color: SpdColors.textSecondary,
-                  ),
-                ),
-              ],
+          Text(
+            'Pickup location',
+            style: SpdText.headlineSmall.copyWith(color: p.textPrimary),
+          ),
+          const SizedBox(height: SpdSpacing.s16),
+          for (final address in saved)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                address.isDefault ? Symbols.home : Symbols.location_on,
+                fill: 1,
+                color: selectedId == address.id ? p.primary : p.textSecondary,
+              ),
+              title: Text(
+                address.label,
+                style: SpdText.titleSmall.copyWith(color: p.textPrimary),
+              ),
+              subtitle: Text(
+                address.summary,
+                style: SpdText.bodySmall.copyWith(color: p.textSecondary),
+              ),
+              trailing: selectedId == address.id
+                  ? Icon(Symbols.check_circle, fill: 1, color: p.primary)
+                  : null,
+              onTap: () => Navigator.of(context).pop(address),
             ),
+          const SizedBox(height: SpdSpacing.s8),
+          // Popping something that is not an Address is the signal to open the
+          // map. A nullable result alone could not tell "set a new one" apart
+          // from "dismissed the sheet".
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).pop(_setOnMap),
+            icon: const Icon(Symbols.add_location_alt, size: 20),
+            label: const Text('Set a new location on the map'),
           ),
         ],
       ),
     );
   }
 }
+
+/// Sentinel returned by the sheet when the map should be opened.
+const Object _setOnMap = Object();
 
 class _SearchBar extends StatelessWidget {
   const _SearchBar({required this.text, required this.onTap});
@@ -497,7 +389,7 @@ class _SearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: SpdColors.neutral850,
+      color: context.spd.surface,
       borderRadius: BorderRadius.circular(SpdRadius.r15),
       child: InkWell(
         onTap: onTap,
@@ -507,17 +399,13 @@ class _SearchBar extends StatelessWidget {
           child: Row(
             children: [
               const SizedBox(width: SpdSpacing.s12),
-              const Icon(
-                Symbols.search,
-                color: SpdColors.textTertiary,
-                size: 24,
-              ),
+              Icon(Symbols.search, color: context.spd.textTertiary, size: 24),
               const SizedBox(width: SpdSpacing.s16),
               Expanded(
                 child: Text(
                   text,
                   style: SpdText.labelLarge.copyWith(
-                    color: SpdColors.textTertiary,
+                    color: context.spd.textTertiary,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -549,7 +437,7 @@ class _AddFirstAddress extends StatelessWidget {
           'Add where we should collect from to continue.',
           style: SpdText.bodyMedium.copyWith(
             fontSize: 15,
-            color: SpdColors.textSecondary,
+            color: context.spd.textSecondary,
           ),
         ),
         const SizedBox(height: SpdSpacing.s12),
@@ -564,103 +452,284 @@ class _AddFirstAddress extends StatelessWidget {
 }
 
 /// Label above a 284 wide tappable field, matching the Figma dropdown.
-class _Dropdown<T> extends StatelessWidget {
-  const _Dropdown({
-    required this.label,
-    required this.hint,
-    required this.value,
+/// A section heading above a selector.
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: SpdSpacing.s12),
+    child: Text(text, style: SpdText.headlineSmall.copyWith(fontSize: 18)),
+  );
+}
+
+/// Waste type, as a row of cards rather than a dropdown.
+///
+/// The stream decides the price and the kind of rider, so it is the first real
+/// decision on the screen. A dropdown hid every option but one behind a tap; a
+/// row shows them all at once, each in its own colour, which is also how the
+/// rest of the app refers to a stream.
+class _WasteTypeSelector extends StatelessWidget {
+  const _WasteTypeSelector({
     required this.items,
-    required this.labelOf,
+    required this.selected,
     required this.onSelected,
-    this.leadingOf,
   });
 
-  final String label;
-  final String hint;
-  final T? value;
-  final List<T> items;
-  final String Function(T) labelOf;
-  final Widget Function(T)? leadingOf;
-  final ValueChanged<T> onSelected;
+  final List<WasteType> items;
+  final WasteType? selected;
+  final ValueChanged<WasteType> onSelected;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.spd;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: SpdText.headlineSmall.copyWith(fontSize: 20)),
-        const SizedBox(height: SpdSpacing.s8),
-        Material(
-          color: SpdColors.neutral850,
-          borderRadius: BorderRadius.circular(SpdRadius.r15),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(SpdRadius.r15),
-            onTap: items.isEmpty ? null : () => _open(context),
-            child: SizedBox(
-              height: 56,
-              child: Row(
-                children: [
-                  const SizedBox(width: SpdSpacing.s20),
-                  if (value != null && leadingOf != null) ...[
-                    leadingOf!(value as T),
-                    const SizedBox(width: SpdSpacing.s12),
-                  ],
-                  Expanded(
-                    child: Text(
-                      value == null ? hint : labelOf(value as T),
-                      style: SpdText.titleLarge.copyWith(
-                        fontSize: 20,
-                        color: value == null
-                            ? SpdColors.textTertiary
-                            : SpdColors.textPrimary,
+        const _FieldLabel('Waste type'),
+        SizedBox(
+          height: 96,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.zero,
+            itemCount: items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: SpdSpacing.s12),
+            itemBuilder: (context, i) {
+              final item = items[i];
+              final accent = _parseHex(item.accentColor);
+              final isSelected = selected?.id == item.id;
+              return _SelectCard(
+                width: 132,
+                isSelected: isSelected,
+                onTap: () => onSelected(item),
+                child: Padding(
+                  padding: const EdgeInsets.all(SpdSpacing.s12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.18),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              color: accent,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
                       ),
-                      overflow: TextOverflow.ellipsis,
+                      Text(
+                        item.name,
+                        style: SpdText.titleSmall.copyWith(
+                          color: isSelected ? p.textPrimary : p.textSecondary,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Bin size, shown with the real product photo for each.
+///
+/// The operator supplied a photograph of every bin, so a customer can match
+/// what is on the screen to what is by their gate rather than guessing from a
+/// litre figure. The relative price, which the capacity drives, is shown as a
+/// plain multiplier so the jump from one size to the next is legible before the
+/// quote is computed.
+class _BinSizeSelector extends StatelessWidget {
+  const _BinSizeSelector({
+    required this.items,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<BinSize> items;
+  final BinSize? selected;
+  final ValueChanged<BinSize> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _FieldLabel('Bin size'),
+        SizedBox(
+          height: 188,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.zero,
+            itemCount: items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: SpdSpacing.s12),
+            itemBuilder: (context, i) {
+              final item = items[i];
+              final isSelected = selected?.id == item.id;
+              final photo = SpdCatalogueAssets.bin(item.slug);
+              return _SelectCard(
+                width: 148,
+                isSelected: isSelected,
+                onTap: () => onSelected(item),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // The photo tile. Fixed near white ground, the same colour
+                    // the images were composited onto, so there is no seam.
+                    AspectRatio(
+                      aspectRatio: 1,
+                      child: ColoredBox(
+                        color: const Color(SpdCatalogueAssets.binTile),
+                        child: photo == null
+                            ? Icon(
+                                Symbols.delete,
+                                color: p.textTertiary,
+                                size: 40,
+                              )
+                            : Padding(
+                                padding: const EdgeInsets.all(SpdSpacing.s8),
+                                child: Image.asset(photo, fit: BoxFit.contain),
+                              ),
+                      ),
                     ),
-                  ),
-                  const Icon(
-                    Symbols.arrow_drop_down,
-                    color: SpdColors.textPrimary,
-                    size: 32,
-                  ),
-                  const SizedBox(width: SpdSpacing.s8),
-                ],
-              ),
-            ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(SpdSpacing.s12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              item.name,
+                              style: SpdText.titleSmall.copyWith(
+                                color: isSelected
+                                    ? p.textPrimary
+                                    : p.textSecondary,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              _priceHint(item),
+                              style: SpdText.labelMedium.copyWith(
+                                color: p.textTertiary,
+                              ),
+                              maxLines: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ],
     );
   }
 
-  Future<void> _open(BuildContext context) async {
-    final chosen = await showModalBottomSheet<T>(
-      context: context,
-      backgroundColor: SpdColors.surface,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(
-            SpdSpacing.s24,
-            0,
-            SpdSpacing.s24,
-            SpdSpacing.s24,
-          ),
-          children: [
-            Text(label, style: SpdText.headlineSmall),
-            const SizedBox(height: SpdSpacing.s8),
-            for (final item in items)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: leadingOf?.call(item),
-                title: Text(labelOf(item), style: SpdText.titleSmall),
-                onTap: () => Navigator.of(sheetContext).pop(item),
+  /// The smallest bin is the baseline. Everything else is shown relative to it,
+  /// because a bare multiplier means nothing without something to multiply.
+  String _priceHint(BinSize item) {
+    if (item.priceMultiplier <= 1.0001) return 'Base price';
+    final x = item.priceMultiplier;
+    final text = x == x.roundToDouble()
+        ? x.toStringAsFixed(0)
+        : x.toStringAsFixed(1);
+    return '${text}x base price';
+  }
+}
+
+/// A selectable card with the one selected-state treatment used by both
+/// catalogue pickers: a primary border and a check, over the surface.
+class _SelectCard extends StatelessWidget {
+  const _SelectCard({
+    required this.width,
+    required this.isSelected,
+    required this.onTap,
+    required this.child,
+  });
+
+  final double width;
+  final bool isSelected;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.spd;
+    final radius = BorderRadius.circular(SpdRadius.r16);
+
+    return SizedBox(
+      width: width,
+      child: Material(
+        color: p.surface,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            children: [
+              Positioned.fill(child: child),
+              // The border is drawn on top so it is never clipped by the photo
+              // tile beneath it.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedContainer(
+                    duration: SpdMotion.resolve(context, SpdMotion.fast),
+                    decoration: BoxDecoration(
+                      borderRadius: radius,
+                      border: Border.all(
+                        color: isSelected ? p.primary : p.border,
+                        width: isSelected ? 2 : 1,
+                      ),
+                    ),
+                  ),
+                ),
               ),
-          ],
+              if (isSelected)
+                Positioned(
+                  top: SpdSpacing.s8,
+                  right: SpdSpacing.s8,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: p.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(2),
+                    child: Icon(
+                      Symbols.check,
+                      size: 16,
+                      color: p.primaryText,
+                      fill: 1,
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
-    if (chosen != null) onSelected(chosen);
   }
 }
 
@@ -685,7 +754,7 @@ class _ScheduleField extends StatelessWidget {
         ),
         const SizedBox(height: SpdSpacing.s8),
         Material(
-          color: SpdColors.neutral850,
+          color: context.spd.surface,
           borderRadius: BorderRadius.circular(SpdRadius.r15),
           child: InkWell(
             borderRadius: BorderRadius.circular(SpdRadius.r15),
@@ -701,16 +770,16 @@ class _ScheduleField extends StatelessWidget {
                       style: SpdText.titleLarge.copyWith(
                         fontSize: 20,
                         color: value == null
-                            ? SpdColors.textTertiary
-                            : SpdColors.textPrimary,
+                            ? context.spd.textTertiary
+                            : context.spd.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Symbols.arrow_drop_down,
-                    color: SpdColors.textPrimary,
+                    color: context.spd.textPrimary,
                     size: 32,
                   ),
                   const SizedBox(width: SpdSpacing.s8),
@@ -801,14 +870,16 @@ class _RadioRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: isCheckbox ? BoxShape.rectangle : BoxShape.circle,
                   borderRadius: isCheckbox ? BorderRadius.circular(4) : null,
-                  border: Border.all(color: SpdColors.textPrimary, width: 2),
-                  color: selected ? SpdColors.textPrimary : Colors.transparent,
+                  border: Border.all(color: context.spd.textPrimary, width: 2),
+                  color: selected
+                      ? context.spd.textPrimary
+                      : Colors.transparent,
                 ),
                 child: selected
-                    ? const Icon(
+                    ? Icon(
                         Symbols.check,
                         size: 13,
-                        color: SpdColors.background,
+                        color: context.spd.background,
                       )
                     : null,
               ),
@@ -827,7 +898,7 @@ class _RadioRow extends StatelessWidget {
                       Text(
                         subtitle!,
                         style: SpdText.labelMedium.copyWith(
-                          color: SpdColors.textSecondary,
+                          color: context.spd.textSecondary,
                         ),
                       ),
                   ],
@@ -862,7 +933,7 @@ class _QuoteSummary extends StatelessWidget {
                     ? SpdText.titleMedium.copyWith(fontSize: 16)
                     : SpdText.bodyMedium.copyWith(
                         fontSize: 15,
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
               ),
               Text(
@@ -871,7 +942,7 @@ class _QuoteSummary extends StatelessWidget {
                     ? SpdText.titleMedium.copyWith(fontSize: 16)
                     : SpdText.bodyMedium.copyWith(
                         fontSize: 15,
-                        color: SpdColors.textSecondary,
+                        color: context.spd.textSecondary,
                       ),
               ),
             ],
@@ -884,7 +955,7 @@ class _QuoteSummary extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(SpdSpacing.s16),
         decoration: BoxDecoration(
-          color: SpdColors.surface,
+          color: context.spd.surface,
           borderRadius: BorderRadius.circular(SpdRadius.r15),
         ),
         child: Column(
@@ -915,16 +986,14 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Symbols.cloud_off,
-              size: 48,
-              color: SpdColors.textTertiary,
-            ),
+            Icon(Symbols.cloud_off, size: 48, color: context.spd.textTertiary),
             const SizedBox(height: SpdSpacing.s16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: SpdText.bodyLarge.copyWith(color: SpdColors.textSecondary),
+              style: SpdText.bodyLarge.copyWith(
+                color: context.spd.textSecondary,
+              ),
             ),
             const SizedBox(height: SpdSpacing.s16),
             OutlinedButton(onPressed: onRetry, child: const Text('Try again')),

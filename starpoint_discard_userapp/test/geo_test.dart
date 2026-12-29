@@ -105,7 +105,7 @@ void main() {
       expect(decodePolyline(''), isEmpty);
     });
 
-    test('honours precision 6, which is what OSRM is asked for', () {
+    test('honours precision 6, which is what Mapbox is asked for', () {
       // The same encoded string at precision 6 yields coordinates ten times smaller.
       final p5 = decodePolyline('_p~iF~ps|U');
       final p6 = decodePolyline('_p~iF~ps|U', precision: 6);

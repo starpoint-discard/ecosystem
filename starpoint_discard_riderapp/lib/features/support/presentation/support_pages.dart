@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router.dart';
 import '../../../core/core.dart';
+import '../../shell/presentation/app_shell.dart';
 import '../data/support_repository.dart';
 import '../domain/support_models.dart';
 
@@ -37,7 +38,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     final notifications = ref.watch(notificationsProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         // No back button: this is a tab root, so there is nothing beneath it
         // to return to. go_router hides its automatic one for the same reason.
@@ -45,8 +46,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         title: const Text('Notifications'),
       ),
       body: notifications.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => _Empty(
           icon: Symbols.cloud_off,
@@ -61,7 +62,11 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                     'Updates about your pickups and payments will appear here.',
               )
             : ListView.separated(
-                padding: const EdgeInsets.all(SpdSpacing.s20),
+                // Clears the floating navigation bar.
+                padding: const EdgeInsets.symmetric(
+                  horizontal: SpdSpacing.s20,
+                  vertical: SpdSpacing.s20,
+                ).add(spdShellScrollPadding(context)),
                 itemCount: list.length,
                 separatorBuilder: (_, __) =>
                     const SizedBox(height: SpdSpacing.s12),
@@ -80,32 +85,30 @@ class _NotificationCard extends StatelessWidget {
 
   final AppNotification notification;
 
-  (IconData, Color) get _mark => switch (notification.category) {
-    NotificationCategory.pickup => (Symbols.local_shipping, SpdColors.info),
-    NotificationCategory.payment => (Symbols.payments, SpdColors.success),
-    NotificationCategory.subscription => (
-      Symbols.workspace_premium,
-      SpdColors.warning,
-    ),
-    NotificationCategory.account => (Symbols.person, SpdColors.textSecondary),
-    NotificationCategory.promo => (Symbols.campaign, SpdColors.categoryBulky),
-    NotificationCategory.general => (Symbols.info, SpdColors.textSecondary),
+  (IconData, Color) _markIn(SpdPalette p) => switch (notification.category) {
+    NotificationCategory.pickup => (Symbols.local_shipping, p.info),
+    NotificationCategory.payment => (Symbols.payments, p.success),
+    NotificationCategory.subscription => (Symbols.workspace_premium, p.warning),
+    NotificationCategory.account => (Symbols.person, p.textSecondary),
+    NotificationCategory.promo => (Symbols.campaign, p.categoryBulky),
+    NotificationCategory.jobOffer => (Symbols.bolt, p.primary),
+    NotificationCategory.general => (Symbols.info, p.textSecondary),
   };
 
   @override
   Widget build(BuildContext context) {
-    final (icon, colour) = _mark;
+    final (icon, colour) = _markIn(context.spd);
     final pickupId = notification.pickupId;
 
     return Material(
-      color: SpdColors.surface,
+      color: context.spd.surface,
       borderRadius: BorderRadius.circular(SpdRadius.r15),
       child: InkWell(
         borderRadius: BorderRadius.circular(SpdRadius.r15),
         onTap: pickupId == null
-            // A pickup notification opens the job the rider is working, which
-            // is the rider app's equivalent of the customer's tracking screen.
             ? null
+            // A pickup notification opens this app's equivalent
+            // destination, which for a rider is the job they are working.
             : () => context.push('${Routes.navigateJob}/$pickupId'),
         child: Padding(
           padding: const EdgeInsets.all(SpdSpacing.s16),
@@ -135,7 +138,7 @@ class _NotificationCard extends StatelessWidget {
                         Text(
                           notification.ageLabel,
                           style: SpdText.labelSmall.copyWith(
-                            color: SpdColors.textTertiary,
+                            color: context.spd.textTertiary,
                           ),
                         ),
                       ],
@@ -145,7 +148,7 @@ class _NotificationCard extends StatelessWidget {
                       Text(
                         notification.body,
                         style: SpdText.bodySmall.copyWith(
-                          color: SpdColors.textSecondary,
+                          color: context.spd.textSecondary,
                           height: 1.4,
                         ),
                       ),
@@ -222,7 +225,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
     final issues = ref.watch(issuesProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -243,7 +246,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
             'Please use this form to report any issues you are experiencing',
             style: SpdText.bodyMedium.copyWith(
               fontSize: 15,
-              color: SpdColors.textSecondary,
+              color: context.spd.textSecondary,
             ),
           ),
           const SizedBox(height: SpdSpacing.s24),
@@ -263,19 +266,19 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
             controller: _body,
             enabled: !_isSending,
             maxLines: 8,
-            style: SpdText.bodyLarge.copyWith(color: SpdColors.textPrimary),
-            cursorColor: SpdColors.textPrimary,
+            style: SpdText.bodyLarge.copyWith(color: context.spd.textPrimary),
+            cursorColor: context.spd.textPrimary,
             decoration: InputDecoration(
               hintText: 'Tell us what happened',
               filled: true,
-              fillColor: SpdColors.neutral850,
+              fillColor: context.spd.surface,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(SpdRadius.r15),
                 borderSide: BorderSide.none,
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(SpdRadius.r15),
-                borderSide: const BorderSide(color: SpdColors.textPrimary),
+                borderSide: BorderSide(color: context.spd.textPrimary),
               ),
             ),
           ),
@@ -298,7 +301,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                 child: Container(
                   padding: const EdgeInsets.all(SpdSpacing.s16),
                   decoration: BoxDecoration(
-                    color: SpdColors.surface,
+                    color: context.spd.surface,
                     borderRadius: BorderRadius.circular(SpdRadius.r15),
                   ),
                   child: Column(
@@ -318,8 +321,8 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                             issue.status.label,
                             style: SpdText.labelMedium.copyWith(
                               color: issue.status == IssueStatus.resolved
-                                  ? SpdColors.success
-                                  : SpdColors.warning,
+                                  ? context.spd.success
+                                  : context.spd.warning,
                             ),
                           ),
                         ],
@@ -330,7 +333,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: SpdText.bodySmall.copyWith(
-                          color: SpdColors.textSecondary,
+                          color: context.spd.textSecondary,
                         ),
                       ),
                       if (issue.resolution != null) ...[
@@ -338,7 +341,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                         Text(
                           issue.resolution!,
                           style: SpdText.bodySmall.copyWith(
-                            color: SpdColors.success,
+                            color: context.spd.success,
                           ),
                         ),
                       ],
@@ -346,7 +349,7 @@ class _ReportIssuePageState extends ConsumerState<ReportIssuePage> {
                       Text(
                         DateFormat('d MMM yyyy').format(issue.createdAt),
                         style: SpdText.labelSmall.copyWith(
-                          color: SpdColors.textTertiary,
+                          color: context.spd.textTertiary,
                         ),
                       ),
                     ],
@@ -374,7 +377,7 @@ class WasteTypesPage extends ConsumerWidget {
     final types = ref.watch(wasteTypeInfoProvider);
 
     return Scaffold(
-      backgroundColor: SpdColors.background,
+      backgroundColor: context.spd.background,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => context.pop(),
@@ -384,8 +387,8 @@ class WasteTypesPage extends ConsumerWidget {
         title: const Text('Waste Types'),
       ),
       body: types.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: SpdColors.textPrimary),
+        loading: () => Center(
+          child: CircularProgressIndicator(color: context.spd.textPrimary),
         ),
         error: (error, _) => _Empty(
           icon: Symbols.cloud_off,
@@ -415,7 +418,7 @@ class WasteTypesPage extends ConsumerWidget {
                     child: Icon(
                       Symbols.delete_forever,
                       size: 56,
-                      color: SpdColors.background.withValues(alpha: 0.7),
+                      color: context.spd.background.withValues(alpha: 0.7),
                     ),
                   ),
                   const SizedBox(height: SpdSpacing.s12),
@@ -427,7 +430,7 @@ class WasteTypesPage extends ConsumerWidget {
                   Text(
                     type.description,
                     style: SpdText.bodySmall.copyWith(
-                      color: SpdColors.textSecondary,
+                      color: context.spd.textSecondary,
                       height: 1.5,
                     ),
                   ),
@@ -456,7 +459,7 @@ class _Empty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: SpdColors.textTertiary),
+            Icon(icon, size: 56, color: context.spd.textTertiary),
             const SizedBox(height: SpdSpacing.s16),
             Text(
               title,
@@ -468,7 +471,7 @@ class _Empty extends StatelessWidget {
               body,
               textAlign: TextAlign.center,
               style: SpdText.bodyMedium.copyWith(
-                color: SpdColors.textSecondary,
+                color: context.spd.textSecondary,
                 height: 1.5,
               ),
             ),

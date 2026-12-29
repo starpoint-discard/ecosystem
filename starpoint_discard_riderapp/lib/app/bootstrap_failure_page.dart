@@ -28,77 +28,96 @@ class BootstrapFailurePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Both themes, following the platform. This screen is reached when the
+    // bootstrap failed, which includes the case where SharedPreferences never
+    // loaded, so the stored theme preference cannot be read here. ThemeMode.system
+    // needs nothing that could have failed, and it is what the default resolves
+    // to anyway.
+    //
+    // The Builder is load bearing. The colours have to be read from a context
+    // beneath this MaterialApp, because the one passed to this build method
+    // sits above it and carries no theme of ours. Resolving the brightness from
+    // PlatformDispatcher instead would read the real platform rather than the
+    // one MaterialApp resolved, which silently disagrees with it under test and
+    // anywhere the view's brightness is not the process's.
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: SpdTheme.dark,
-      home: Scaffold(
-        backgroundColor: SpdColors.background,
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(SpdSpacing.s32),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    _isConfigurationError
-                        ? Icons.build_outlined
-                        : Icons.cloud_off,
-                    size: 56,
-                    color: SpdColors.textTertiary,
+      theme: SpdTheme.light,
+      darkTheme: SpdTheme.dark,
+      themeMode: ThemeMode.system,
+      home: Builder(builder: _body),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final palette = context.spd;
+    return Scaffold(
+      backgroundColor: palette.background,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(SpdSpacing.s32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  _isConfigurationError
+                      ? Icons.build_outlined
+                      : Icons.cloud_off,
+                  size: 56,
+                  color: palette.textTertiary,
+                ),
+                const SizedBox(height: SpdSpacing.s24),
+                Text(
+                  _isConfigurationError
+                      ? 'This build is not configured'
+                      : 'Could not start',
+                  textAlign: TextAlign.center,
+                  style: SpdText.headlineMedium.copyWith(fontSize: 24),
+                ),
+                const SizedBox(height: SpdSpacing.s12),
+                Text(
+                  _isConfigurationError
+                      ? 'Run the app with its configuration file:\n\n'
+                            'flutter run --dart-define-from-file=env.json\n\n'
+                            'Copy env.example.json to env.json first.'
+                      : 'Check your connection and try again.',
+                  textAlign: TextAlign.center,
+                  style: SpdText.bodyMedium.copyWith(
+                    color: palette.textSecondary,
+                    height: 1.6,
                   ),
-                  const SizedBox(height: SpdSpacing.s24),
-                  Text(
-                    _isConfigurationError
-                        ? 'This build is not configured'
-                        : 'Could not start',
-                    textAlign: TextAlign.center,
-                    style: SpdText.headlineMedium.copyWith(fontSize: 24),
+                ),
+                const SizedBox(height: SpdSpacing.s24),
+                // The raw message is kept, quietly. It is what makes a
+                // support conversation short.
+                Container(
+                  padding: const EdgeInsets.all(SpdSpacing.s12),
+                  decoration: BoxDecoration(
+                    color: palette.surface,
+                    borderRadius: BorderRadius.circular(SpdRadius.r12),
                   ),
+                  child: SelectableText(
+                    '$error',
+                    style: SpdText.labelSmall.copyWith(
+                      color: palette.textTertiary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: SpdSpacing.s24),
+                SpdPrimaryButton(label: 'Try again', onPressed: onRetry),
+                if (_isConfigurationError) ...[
                   const SizedBox(height: SpdSpacing.s12),
-                  Text(
-                    _isConfigurationError
-                        ? 'Run the app with its configuration file:\n\n'
-                              'flutter run --dart-define-from-file=env.json\n\n'
-                              'Copy env.example.json to env.json first.'
-                        : 'Check your connection and try again.',
-                    textAlign: TextAlign.center,
-                    style: SpdText.bodyMedium.copyWith(
-                      color: SpdColors.textSecondary,
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: SpdSpacing.s24),
-                  // The raw message is kept, quietly. It is what makes a
-                  // support conversation short.
-                  Container(
-                    padding: const EdgeInsets.all(SpdSpacing.s12),
-                    decoration: BoxDecoration(
-                      color: SpdColors.surface,
-                      borderRadius: BorderRadius.circular(SpdRadius.r12),
-                    ),
-                    child: SelectableText(
-                      '$error',
-                      style: SpdText.labelSmall.copyWith(
-                        color: SpdColors.textTertiary,
+                  TextButton(
+                    onPressed: () => Clipboard.setData(
+                      const ClipboardData(
+                        text: 'flutter run --dart-define-from-file=env.json',
                       ),
                     ),
+                    child: const Text('Copy the command'),
                   ),
-                  const SizedBox(height: SpdSpacing.s24),
-                  SpdPrimaryButton(label: 'Try again', onPressed: onRetry),
-                  if (_isConfigurationError) ...[
-                    const SizedBox(height: SpdSpacing.s12),
-                    TextButton(
-                      onPressed: () => Clipboard.setData(
-                        const ClipboardData(
-                          text: 'flutter run --dart-define-from-file=env.json',
-                        ),
-                      ),
-                      child: const Text('Copy the command'),
-                    ),
-                  ],
                 ],
-              ),
+              ],
             ),
           ),
         ),

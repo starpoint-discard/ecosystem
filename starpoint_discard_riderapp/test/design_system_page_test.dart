@@ -4,7 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:starpoint_discard_riderapp/core/core.dart';
 import 'package:starpoint_discard_riderapp/features/design_system/presentation/design_system_page.dart';
 
-/// Slice 0 gate: the generated Figma tokens have to survive the trip into a real
+/// Design-system gate: the generated tokens have to survive the trip into a real
 /// widget tree. These assertions fail loudly if a token regenerates to a wrong
 /// value, if the bundled font family stops resolving, or if the theme stops
 /// applying the dark design.
@@ -56,7 +56,7 @@ void main() {
     }
   });
 
-  testWidgets('shows all four waste streams with their Figma accents', (
+  testWidgets('shows all four waste streams with their design-system accents', (
     tester,
   ) async {
     await pumpPage(tester);
@@ -64,12 +64,21 @@ void main() {
     for (final stream in WasteStream.values) {
       expect(find.text(stream.label), findsOneWidget, reason: stream.label);
     }
-    // The accents are read off the Figma Waste Types screen, so a regenerated
-    // token file that reshuffles them must fail here rather than ship.
-    expect(WasteStream.household.accent, const Color(0xFFD5E7F7));
-    expect(WasteStream.bulky.accent, const Color(0xFFF0D5F7));
-    expect(WasteStream.industrial.accent, const Color(0xFFF7F6D5));
-    expect(WasteStream.agricultural.accent, const Color(0xFFD5F7D5));
+    // The mapping of stream to colour role is the invariant worth pinning. If these
+    // are ever reshuffled, every waste-type colour in the product silently swaps,
+    // and nothing else would catch it. The hex values behind the roles are a design
+    // decision already guarded by the contrast gate in tools/figma-sync, so
+    // restating them here would only duplicate that check and break on every
+    // deliberate palette change.
+    expect(WasteStream.household.accent, SpdColors.categoryHousehold);
+    expect(WasteStream.bulky.accent, SpdColors.categoryBulky);
+    expect(WasteStream.industrial.accent, SpdColors.categoryIndustrial);
+    expect(WasteStream.agricultural.accent, SpdColors.categoryAgricultural);
+    // The four streams must also stay distinguishable from one another.
+    expect(
+      WasteStream.values.map((s) => s.accent).toSet(),
+      hasLength(WasteStream.values.length),
+    );
   });
 
   testWidgets('applies the dark design rather than a Material default', (
